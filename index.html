@@ -32,6 +32,8 @@
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    /* Блокируем случайное выделение текста, чтобы Android Chrome не открывал панель Google Поиска внизу экрана */
     html, body {
       margin: 0;
       padding: 0;
@@ -41,13 +43,23 @@
       font-size: 15px;
       line-height: 1.4;
       overscroll-behavior-y: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Разрешаем выделение только там, где пользователь вводит текст или копирует лог */
+    input, textarea, select, .sync-log {
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
     }
 
     body {
       max-width: 560px;
       margin: 0 auto;
       min-height: 100dvh;
-      padding-bottom: calc(164px + var(--safe-bottom));
+      padding-bottom: calc(168px + var(--safe-bottom));
       border-left: 1px solid rgba(17,17,17,0.12);
       border-right: 1px solid rgba(17,17,17,0.12);
     }
@@ -105,7 +117,7 @@
     .view { display: none; padding: 14px; }
     .view.active { display: block; }
 
-    /* CARDS & BRUTALIST PRIMITIVES */
+    /* CARDS */
     .card {
       background: var(--card);
       border: var(--border);
@@ -162,13 +174,56 @@
       text-decoration: none;
       transition: transform 0.06s ease, box-shadow 0.06s ease;
       min-height: 40px;
+      touch-action: manipulation;
     }
     .btn:active { transform: translate(2px, 2px); box-shadow: none; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-dark { background: var(--ink); color: var(--bg); }
     .btn-lime { background: var(--lime); color: var(--ink); }
     .btn-orange { background: var(--orange); color: var(--ink); }
     .btn-sm { font-size: 12px; padding: 6px 10px; min-height: 34px; }
     .btn-block { width: 100%; }
+
+    /* HOLD-TO-ACT 3-SECOND BUTTONS */
+    .hold-btn {
+      position: relative;
+      overflow: hidden;
+      min-height: 52px;
+      touch-action: none;
+    }
+    .hold-btn .hold-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: rgba(17, 17, 17, 0.22);
+      pointer-events: none;
+    }
+    .hold-btn.btn-danger-outline {
+      background: #FFF0EB;
+      border-color: var(--orange);
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--orange);
+    }
+    .hold-btn.btn-danger-outline .hold-fill {
+      background: rgba(255, 59, 0, 0.42);
+    }
+    .hold-btn .hold-label {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.15;
+    }
+    .hold-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
 
     /* SESSION SELECTOR */
     .session-bar {
@@ -221,7 +276,7 @@
       transition: width 0.2s ease;
     }
 
-    /* EXERCISE CARD */
+    /* EXERCISE CARD + COLLAPSED COMPLETED STATE */
     .ex-card {
       background: var(--card);
       border: var(--border);
@@ -232,6 +287,9 @@
       border-color: var(--orange);
       box-shadow: 4px 4px 0 var(--orange);
     }
+    .ex-card.is-done {
+      border-color: var(--ink);
+    }
     .ex-top {
       display: flex;
       justify-content: space-between;
@@ -240,8 +298,50 @@
       padding: 7px 10px;
       background: var(--sand);
       border-bottom: var(--border);
+      cursor: pointer;
     }
-    .ex-card.pain-active .ex-top { background: var(--orange); color: var(--ink); }
+    .ex-card.is-cooldown .ex-top {
+      background: #E2F1E8;
+    }
+    .ex-card.is-done .ex-top {
+      background: var(--lime);
+    }
+    .ex-card.pain-active .ex-top {
+      background: var(--orange);
+      color: var(--ink);
+    }
+    .ex-card.is-collapsed .ex-top {
+      border-bottom: none;
+    }
+    .ex-card.is-collapsed .ex-body {
+      display: none;
+    }
+    .ex-collapsed-summary {
+      display: none;
+      padding: 8px 10px;
+      background: var(--card);
+      border-top: 1.5px solid var(--ink);
+      cursor: pointer;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ex-card.is-collapsed .ex-collapsed-summary {
+      display: flex;
+    }
+    .ex-collapsed-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .ex-collapsed-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     .ex-body { padding: 11px; }
     .ex-title-row {
       display: flex;
@@ -274,6 +374,36 @@
       flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 10px;
+    }
+
+    /* ERG UNIT SWITCHER */
+    .erg-unit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg);
+      border: 1.5px solid var(--ink);
+      padding: 6px 8px;
+      margin-bottom: 10px;
+    }
+    .erg-unit-pills {
+      display: flex;
+      gap: 4px;
+    }
+    .erg-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border: 1.5px solid var(--ink);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .erg-pill.active {
+      background: var(--ink);
+      color: var(--lime);
     }
 
     /* PAIN ALERT BANNER */
@@ -334,11 +464,17 @@
       background: var(--card);
     }
     .set-box.done .set-check { background: var(--ink); color: var(--lime); }
+    .set-input-wrap {
+      display: flex;
+      align-items: center;
+      border-top: 1.5px solid var(--ink);
+      background: rgba(255,255,255,0.9);
+    }
     .set-weight {
       width: 100%;
+      min-width: 0;
       border: none;
-      border-top: 1.5px solid var(--ink);
-      background: rgba(255,255,255,0.85);
+      background: transparent;
       padding: 5px 6px;
       font-family: var(--font-mono);
       font-size: 11px;
@@ -346,6 +482,35 @@
       outline: none;
     }
     .set-weight::placeholder { color: #8A867E; }
+    .set-unit-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      padding-right: 5px;
+      white-space: nowrap;
+    }
+
+    /* EXERCISE COMMENT LINE */
+    .ex-comment-wrap {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1.5px dashed rgba(17,17,17,0.35);
+    }
+    .ex-comment-input {
+      width: 100%;
+      border: 1.5px solid var(--ink);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 13px;
+      padding: 7px 9px;
+      outline: none;
+    }
+    .ex-comment-input:focus {
+      background: var(--card);
+      border-color: var(--ink);
+    }
 
     /* PLAN & LIBRARY */
     .week-block { margin-bottom: 14px; }
@@ -496,15 +661,33 @@
       padding: 8px 12px;
     }
     .timer-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .timer-center-tap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border: 1px dashed rgba(200, 255, 0, 0.25);
+      min-height: 44px;
+    }
+    .timer-center-tap:active { background: rgba(200, 255, 0, 0.12); }
     .timer-digits {
       font-family: var(--font-display);
       font-size: 32px;
       line-height: 1;
       letter-spacing: 0.04em;
       color: var(--lime);
-      min-width: 90px;
+      min-width: 84px;
     }
     .timer-digits.warn { color: var(--orange); }
+    .timer-fs-hint {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #A8A49B;
+      text-align: right;
+    }
     .timer-controls { display: flex; align-items: center; gap: 6px; }
     .t-btn {
       font-family: var(--font-mono);
@@ -515,7 +698,7 @@
       color: var(--bg);
       padding: 6px 8px;
       cursor: pointer;
-      min-height: 34px;
+      min-height: 36px;
     }
     .t-btn.active { background: var(--lime); color: var(--ink); border-color: var(--lime); }
     .t-btn.go { background: var(--orange); color: var(--ink); border-color: var(--orange); }
@@ -530,6 +713,98 @@
       justify-content: space-between;
     }
     .timer-dock.expanded .timer-extra { display: flex; }
+
+    /* FULLSCREEN TIMER OVERLAY */
+    .fs-timer {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: #0D0D0D;
+      color: var(--bg);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 18px calc(22px + var(--safe-bottom));
+    }
+    .fs-timer.open { display: flex; }
+    .fs-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid #2A2A2A;
+      padding-bottom: 12px;
+    }
+    .fs-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 0;
+    }
+    .fs-mode-label {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--bg);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .fs-digits {
+      font-family: var(--font-display);
+      font-size: clamp(92px, 26vw, 172px);
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      color: var(--lime);
+      font-variant-numeric: tabular-nums;
+    }
+    .fs-digits.warn { color: var(--orange); }
+    .fs-wake-pill {
+      margin-top: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border: 1.5px solid var(--lime);
+      color: var(--lime);
+      text-transform: uppercase;
+    }
+    .fs-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .fs-main-btns {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+    }
+    .fs-big-btn {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 16px 12px;
+      border: 2px solid var(--bg);
+      background: transparent;
+      color: var(--bg);
+      cursor: pointer;
+    }
+    .fs-big-btn.go { background: var(--orange); color: var(--ink); border-color: var(--orange); }
+    .fs-big-btn.running { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+    .fs-row-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
 
     /* BOTTOM NAV */
     .bottom-nav {
@@ -568,7 +843,7 @@
     .nav-btn.active { background: var(--lime); }
     .nav-sub { font-family: var(--font-mono); font-size: 9px; font-weight: 700; }
 
-    /* TECHNIQUE & MEDIA MODAL */
+    /* MODALS (TECHNIQUE DOSSIER + CONFIRM POPUP) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -577,7 +852,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 14px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
@@ -590,53 +865,6 @@
       box-shadow: 6px 6px 0 var(--ink);
     }
 
-    /* UNIVERSAL MEDIA STAGE */
-    .media-stage {
-      background: #111111;
-      border-bottom: var(--border);
-      position: relative;
-    }
-    .media-stage.empty { display: none; }
-    .yt-wrap {
-      position: relative;
-      width: 100%;
-      padding-top: 56.25%;
-      background: #000;
-    }
-    .yt-wrap.shorts { padding-top: 120%; max-height: 420px; }
-    .yt-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-    .media-frame-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 10px;
-      gap: 8px;
-    }
-    .media-frame-box img, .media-frame-box video {
-      max-width: 100%;
-      max-height: 290px;
-      border: 2px solid var(--lime);
-      background: #000;
-      display: block;
-    }
-    .media-frame-box img.brut-bw {
-      filter: grayscale(100%) contrast(1.28);
-    }
-    .frame-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
     /* SWISS TECHNICAL DOSSIER */
     .dossier-grid {
       display: grid;
@@ -644,46 +872,19 @@
       border-bottom: var(--border);
       background: var(--card);
     }
-    .dossier-cell {
-      padding: 8px 10px;
-      border-right: var(--border);
-    }
+    .dossier-cell { padding: 8px 10px; border-right: var(--border); }
     .dossier-cell:last-child { border-right: none; }
-    .dossier-k {
-      font-family: var(--font-mono);
-      font-size: 9px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-    .dossier-v {
-      font-family: var(--font-display);
-      font-size: 15px;
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
+    .dossier-k { font-family: var(--font-mono); font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .dossier-v { font-family: var(--font-display); font-size: 15px; text-transform: uppercase; margin-top: 2px; }
     .pain-watch-strip {
       background: #FFF0EB;
       border-bottom: var(--border);
       padding: 8px 12px;
       font-size: 12px;
     }
-    .pain-watch-strip strong {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--orange);
-      text-transform: uppercase;
-    }
-    .checklist-box {
-      background: var(--card);
-      border: var(--border);
-      margin-bottom: 10px;
-    }
-    .check-item {
-      display: grid;
-      grid-template-columns: 36px 1fr;
-      border-bottom: 1.5px solid var(--ink);
-    }
+    .pain-watch-strip strong { font-family: var(--font-mono); font-size: 10px; color: var(--orange); text-transform: uppercase; }
+    .checklist-box { background: var(--card); border: var(--border); margin-bottom: 10px; }
+    .check-item { display: grid; grid-template-columns: 36px 1fr; border-bottom: 1.5px solid var(--ink); }
     .check-item:last-child { border-bottom: none; }
     .check-num {
       background: var(--ink);
@@ -694,36 +895,11 @@
       align-items: center;
       justify-content: center;
     }
-    .check-txt {
-      padding: 8px 10px;
-      font-size: 13px;
-    }
-    .avoid-box {
-      background: #FFF0EB;
-      border: 2px solid var(--orange);
-      padding: 8px 10px;
-      font-size: 12.5px;
-      margin-bottom: 10px;
-    }
-    .avoid-box strong {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--orange);
-      text-transform: uppercase;
-    }
-    .alt-box {
-      background: var(--sand);
-      border: var(--border);
-      padding: 8px 10px;
-      font-size: 12.5px;
-      margin-bottom: 10px;
-    }
-    .yt-launch-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .check-txt { padding: 8px 10px; font-size: 13px; }
+    .avoid-box { background: #FFF0EB; border: 2px solid var(--orange); padding: 8px 10px; font-size: 12.5px; margin-bottom: 10px; }
+    .avoid-box strong { font-family: var(--font-mono); font-size: 10px; color: var(--orange); text-transform: uppercase; }
+    .alt-box { background: var(--sand); border: var(--border); padding: 8px 10px; font-size: 12.5px; margin-bottom: 12px; }
+    .yt-launch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     /* TOAST */
     .toast {
@@ -788,9 +964,27 @@
 
     <div id="exerciseList"></div>
 
-    <div class="card card-pad" style="display:flex;flex-direction:column;gap:8px;">
-      <button class="btn btn-lime btn-block" id="finishWorkoutBtn">ЗАВЕРШИТЬ ТРЕНИРОВКУ → В ДНЕВНИК</button>
-      <button class="btn btn-sm btn-block" id="resetSessionBtn">СБРОСИТЬ ОТМЕТКИ ЭТОЙ СЕССИИ</button>
+    <!-- ЗАВЕРШЕНИЕ ТРЕНИРОВКИ (Удержание 3 сек) -->
+    <div class="card card-pad">
+      <button class="btn btn-lime btn-block hold-btn" id="finishWorkoutBtn" type="button">
+        <span class="hold-fill"></span>
+        <span class="hold-label">
+          <span class="hold-main">ЗАВЕРШИТЬ ТРЕНИРОВКУ → В ДНЕВНИК</span>
+          <span class="hold-sub">УДЕРЖИВАЙТЕ 3 СЕК</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- ОПАСНАЯ ЗОНА: СБРОС ОТДЕЛЁН ОТ ЗАВЕРШЕНИЯ + Удержание 3 сек -->
+    <div class="card card-pad" style="margin-top:26px;border-color:var(--orange);background:#FFF8F6;">
+      <div class="section-label" style="color:var(--orange);margin-bottom:8px;">СБРОС СЕССИИ (ОСТОРОЖНО)</div>
+      <button class="btn btn-danger-outline btn-block hold-btn" id="resetSessionBtn" type="button">
+        <span class="hold-fill"></span>
+        <span class="hold-label">
+          <span class="hold-main">СБРОСИТЬ ВСЕ ОТМЕТКИ ЭТОЙ СЕССИИ</span>
+          <span class="hold-sub">УДЕРЖИВАЙТЕ 3 СЕК</span>
+        </span>
+      </button>
     </div>
   </main>
 
@@ -821,25 +1015,17 @@
       </div>
     </div>
 
-    <div id="planSourceBar" class="card card-pad" style="display:none;margin-bottom:14px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <span class="section-label">СИНХРОНИЗИРОВАН ЛИСТ App_Plan</span>
-        <button class="btn btn-sm btn-lime" id="toggleSheetPlanBtn">Использовать App_Plan</button>
-      </div>
-    </div>
-
     <div id="planWeeksContainer"></div>
 
-    <!-- BUILT-IN EXERCISE DOSSIER & MEDIA LIBRARY -->
+    <!-- BUILT-IN EXERCISE REFERENCE -->
     <div class="card">
       <div class="card-header dark" id="libToggle" style="cursor:pointer;">
-        <span class="section-label" id="libHeaderTitle">БАЗА УПРАЖНЕНИЙ И МЕДИА (32)</span>
+        <span class="section-label" id="libHeaderTitle">СПРАВОЧНИК ТЕХНИКИ (35 УПР.)</span>
         <span class="section-label" id="libArrow">▼</span>
       </div>
       <div id="libBody" style="display:none;">
         <div class="card-pad" style="border-bottom:var(--border);background:var(--bg);">
-          <input type="text" id="libSearch" placeholder="Найти упражнение (Landmine, мост, сани...)" style="margin-bottom:8px;" />
-          <button class="btn btn-sm btn-lime btn-block" id="copyAppExTsvBtn">КОПИРОВАТЬ ВСЮ БАЗУ ДЛЯ App_Exercises (TSV)</button>
+          <input type="text" id="libSearch" placeholder="Найти упражнение (Landmine, мост, сани, заминка...)" />
         </div>
         <div id="libList"></div>
       </div>
@@ -869,10 +1055,13 @@
 
     <div class="card">
       <div class="card-header dark">
-        <span class="section-label">НОВАЯ ЗАПИСЬ В ДНЕВНИК (B:L)</span>
+        <span class="section-label">ЗАПИСЬ В ДНЕВНИК (B:L • БЕЗ ДУБЛЕЙ ПО ДАТЕ)</span>
         <button class="btn btn-sm btn-lime" id="clearFormBtn" style="min-height:26px;padding:3px 7px;">Очистить</button>
       </div>
       <div class="card-pad">
+        <div id="dupDateNotice" style="display:none;background:#FAFFD6;border:1.5px solid var(--ink);padding:7px 9px;font-size:12px;margin-bottom:10px;">
+          <strong>↻ Запись за эту дату уже есть:</strong> при сохранении она <strong>перезапишется</strong> (дубликат не создастся).
+        </div>
         <div class="form-grid-2 form-row">
           <div>
             <label for="fDate">Дата (B)</label>
@@ -901,8 +1090,8 @@
         </div>
 
         <div class="form-row">
-          <label for="fResult">Результат / Веса (F)</label>
-          <textarea id="fResult" placeholder="Рабочие веса, время, калории, заметки..."></textarea>
+          <label for="fResult">Результат / Веса / Комментарии (F)</label>
+          <textarea id="fResult" placeholder="Рабочие веса, ватты/калории/метры, заметки..."></textarea>
         </div>
 
         <div class="form-row">
@@ -941,8 +1130,8 @@
         </div>
 
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
-          <button class="btn btn-lime btn-block" id="submitDiaryBtn">СОХРАНИТЬ И ОТПРАВИТЬ В ТАБЛИЦУ</button>
-          <button class="btn btn-dark btn-block" id="copyTsvBtn">КОПИРОВАТЬ СТРОКУ TSV (ВСТАВКА В B:L)</button>
+          <button class="btn btn-lime btn-block" id="submitDiaryBtn" type="button">СОХРАНИТЬ И ОТПРАВИТЬ В ТАБЛИЦУ</button>
+          <button class="btn btn-dark btn-block" id="copyTsvBtn" type="button">КОПИРОВАТЬ СТРОКУ TSV (ВСТАВКА В B:L)</button>
         </div>
       </div>
     </div>
@@ -972,7 +1161,7 @@
       </div>
       <div class="card-pad">
         <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">
-          URL и токен хранятся <strong>только в памяти этого устройства</strong> (localStorage) и не вшиты в код. Отправка идёт через <code>POST</code> с <code>text/plain</code> без CORS-ошибок.
+          URL и токен хранятся <strong>только на этом устройстве</strong>. Запись за одну и ту же дату автоматически <strong>перезаписывается</strong> (без дубликатов).
         </p>
         <div class="form-row">
           <label for="cfgUrl">Web App URL (/exec)</label>
@@ -988,7 +1177,7 @@
         <div style="display:grid;gap:8px;margin-top:10px;">
           <button class="btn btn-dark btn-block" id="saveCfgBtn">СОХРАНИТЬ НАСТРОЙКИ НА УСТРОЙСТВЕ</button>
           <button class="btn btn-lime btn-block" id="pingBtn">1. ПРОВЕРИТЬ СВЯЗЬ (PING)</button>
-          <button class="btn btn-block" id="pullBtn">2. ЗАГРУЗИТЬ ДНЕВНИК И БАЗУ (PULL)</button>
+          <button class="btn btn-block" id="pullBtn">2. ЗАГРУЗИТЬ ДНЕВНИК (PULL)</button>
           <button class="btn btn-orange btn-block" id="flushQueueBtn">3. ОТПРАВИТЬ ОФЛАЙН-ОЧЕРЕДЬ (SYNC BATCH)</button>
         </div>
       </div>
@@ -999,7 +1188,7 @@
         <span class="section-label">SYNC LOG</span>
         <button class="btn btn-sm" id="clearLogBtn" style="min-height:26px;padding:2px 8px;">Очистить</button>
       </div>
-      <div class="sync-log" id="syncLogBox">[INIT] Готов к работе (v2). База из 32 упражнений встроена.</div>
+      <div class="sync-log" id="syncLogBox">[INIT] Версия v3 готова. Антидубль по дате активен.</div>
     </div>
 
     <div class="card">
@@ -1019,17 +1208,17 @@
   <!-- FLOATING TIMER -->
   <div id="timerDock" class="timer-dock">
     <div class="timer-row">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <button class="t-btn" id="timerExpandBtn" title="Настройки таймера">▲</button>
+      <button class="t-btn" id="timerExpandBtn" title="Настройки таймера">▲</button>
+      <div class="timer-center-tap" id="timerCenterTap" title="Нажмите для полноэкранного таймера">
         <div>
           <div id="timerDigits" class="timer-digits">01:30</div>
           <div id="timerModeSub" style="font-family:var(--font-mono);font-size:9px;color:#CFCBC2;">ОТДЫХ • 90С</div>
         </div>
+        <div class="timer-fs-hint">⛶ НА ВЕСЬ<br/>ЭКРАН</div>
       </div>
       <div class="timer-controls">
         <button class="t-btn go" id="timerStartBtn">СТАРТ</button>
         <button class="t-btn" id="timerResetBtn">СБРОС</button>
-        <button class="t-btn" id="wakeLockBtn" title="Не гасить экран">ЭКРАН</button>
       </div>
     </div>
     <div class="timer-extra">
@@ -1038,6 +1227,7 @@
         <button class="t-btn" data-tmode="emom">EMOM</button>
         <button class="t-btn" data-tmode="stopwatch">СЕК</button>
         <button class="t-btn active" id="soundToggleBtn">ЗВУК ON</button>
+        <button class="t-btn" id="wakeLockBtn">ЭКРАН</button>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
         <button class="t-btn" data-preset="45">45с</button>
@@ -1046,6 +1236,44 @@
         <button class="t-btn" data-preset="120">2м</button>
         <button class="t-btn" data-delta="-15">-15</button>
         <button class="t-btn" data-delta="15">+15</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN TIMER OVERLAY -->
+  <div id="fsTimer" class="fs-timer" role="dialog" aria-modal="true">
+    <div class="fs-top">
+      <div>
+        <div class="section-label" style="color:var(--lime);">FULLSCREEN TIMER</div>
+        <div style="font-family:var(--font-mono);font-size:10px;color:#A8A49B;">ЭКРАН НЕ ГАСНЕТ АВТОМАТИЧЕСКИ</div>
+      </div>
+      <button class="btn btn-sm btn-orange" id="fsCloseBtn" type="button">✕ СВЕРНУТЬ</button>
+    </div>
+
+    <div class="fs-center">
+      <div id="fsModeLabel" class="fs-mode-label">ОТДЫХ • 90С</div>
+      <div id="fsDigits" class="fs-digits">01:30</div>
+      <div id="fsWakePill" class="fs-wake-pill">WAKE LOCK: АКТИВЕН</div>
+    </div>
+
+    <div class="fs-controls">
+      <div class="fs-main-btns">
+        <button class="fs-big-btn go" id="fsStartBtn" type="button">СТАРТ</button>
+        <button class="fs-big-btn" id="fsResetBtn" type="button">СБРОС</button>
+      </div>
+      <div class="fs-row-btns">
+        <button class="t-btn active" data-tmode="rest">ОТДЫХ</button>
+        <button class="t-btn" data-tmode="emom">EMOM</button>
+        <button class="t-btn" data-tmode="stopwatch">СЕКУНДОМЕР</button>
+        <button class="t-btn active" id="fsSoundBtn">ЗВУК ON</button>
+      </div>
+      <div class="fs-row-btns">
+        <button class="t-btn" data-preset="45">45с</button>
+        <button class="t-btn" data-preset="60">60с</button>
+        <button class="t-btn" data-preset="90">90с</button>
+        <button class="t-btn" data-preset="120">2м</button>
+        <button class="t-btn" data-delta="-15">-15с</button>
+        <button class="t-btn" data-delta="15">+15с</button>
       </div>
     </div>
   </div>
@@ -1070,7 +1298,7 @@
     </button>
   </nav>
 
-  <!-- TECHNIQUE DOSSIER & UNIVERSAL MEDIA MODAL -->
+  <!-- TECHNIQUE DOSSIER MODAL (CLEAN, NO CUSTOM VIDEO EMBEDDING) -->
   <div id="demoModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="card-header dark">
@@ -1078,10 +1306,6 @@
         <button class="btn btn-sm btn-orange" id="closeDemoModal" style="min-height:28px;padding:2px 8px;">✕</button>
       </div>
 
-      <!-- Universal Player (YouTube / Shorts / MP4 / GIF / 2-Frame Photo) -->
-      <div class="media-stage empty" id="mediaStage"></div>
-
-      <!-- Swiss Technical Strip -->
       <div class="dossier-grid">
         <div class="dossier-cell">
           <div class="dossier-k">ТЕМП / РИТМ</div>
@@ -1096,36 +1320,31 @@
       <div class="pain-watch-strip" id="dPainWatch"></div>
 
       <div class="card-pad">
-        <!-- Target Muscles -->
         <div id="dMuscles" style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;"></div>
-
-        <!-- 3-Point Checklist -->
         <div class="checklist-box" id="dChecklist"></div>
-
-        <!-- Common Mistake -->
         <div class="avoid-box" id="dAvoid"></div>
-
-        <!-- Safe Alternative -->
         <div class="alt-box" id="dAlt"></div>
 
-        <!-- 1-Tap YouTube Video Launchers -->
         <div class="yt-launch-row">
           <a id="ytShortsLink" class="btn btn-sm btn-orange" target="_blank" rel="noopener">▶ SHORTS (30С)</a>
           <a id="ytFullLink" class="btn btn-sm btn-dark" target="_blank" rel="noopener">▶ РАЗБОР YOUTUBE</a>
         </div>
+      </div>
+    </div>
+  </div>
 
-        <!-- Attach Custom Media URL -->
-        <div class="form-row" style="margin-bottom:6px;border-top:2px solid var(--ink);padding-top:10px;">
-          <label for="demoCustomUrl">Встроить медиа: YouTube / Shorts / GIF / MP4 / «url1 | url2»</label>
-          <div style="display:flex;gap:6px;">
-            <input type="text" id="demoCustomUrl" placeholder="Вставьте ссылку YouTube, .mp4, .gif или 2 фото через |" />
-            <button class="btn btn-sm btn-lime" id="saveDemoUrlBtn">OK</button>
-          </div>
+  <!-- CONFIRMATION POPUP MODAL (AFTER 3-SEC HOLD) -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:420px;">
+      <div id="confirmHeader" class="card-header dark">
+        <span class="section-label" id="confirmTitle">ПОДТВЕРЖДЕНИЕ</span>
+      </div>
+      <div class="card-pad">
+        <p id="confirmMessage" style="margin:0 0 16px;font-size:15px;font-weight:500;"></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button class="btn" id="confirmCancelBtn" type="button">ОТМЕНА</button>
+          <button class="btn btn-lime" id="confirmOkBtn" type="button">ПОДТВЕРДИТЬ</button>
         </div>
-        <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">
-          Ссылка привяжется ко всем дням цикла с этим упражнением (и синхронизируется с листом <code>App_Exercises</code>).
-        </div>
-        <button class="btn btn-sm btn-block" id="clearDemoUrlBtn">Убрать прикреплённое медиа</button>
       </div>
     </div>
   </div>
@@ -1134,7 +1353,6 @@
   (() => {
     'use strict';
 
-    // ==================== BUILT-IN 32-EXERCISE TECHNICAL DATABASE ====================
     const EXERCISE_LIBRARY = {
   "bike_erg": {
     "name": "BikeErg (велоэргометр)",
@@ -1153,7 +1371,9 @@
     ],
     "avoid": "Высокий демпфер (8–10) на низком каденсе — перегружает поясницу и колени.",
     "alt": "Эллипс или спокойная ходьба в горку в разговорном темпе",
-    "ytQuery": "concept2 bikeerg proper setup technique posture"
+    "ytQuery": "concept2 bikeerg proper setup technique posture",
+    "isErg": true,
+    "defaultErgUnit": "W"
   },
   "ski_erg": {
     "name": "SkiErg (лыжный эргометр)",
@@ -1173,7 +1393,9 @@
     ],
     "avoid": "Глубокое складывание с круглой поясницей и резкие рывки руками на старте.",
     "alt": "BikeErg в ровном темпе (та же длительность)",
-    "ytQuery": "concept2 skierg proper technique form"
+    "ytQuery": "concept2 skierg proper technique form",
+    "isErg": true,
+    "defaultErgUnit": "m"
   },
   "hip_9090": {
     "name": "90/90 мобильность таза + перекаты",
@@ -1730,7 +1952,7 @@
   },
   "erg_mix_wod": {
     "name": "Безопасный Open Gym комплекс (Erg + Мост + Сани + Фермер)",
-    "equipment": "BikeErg, Сани, Гири/Гантели",
+    "equipment": "BikeErg, SkiErg, Сани, Гири",
     "muscles": [
       "Всё тело",
       "Выносливость",
@@ -1742,15 +1964,73 @@
     "checklist": [
       "Начните первые 2 круга с запасом (~75% усилия), чтобы удержать ровные сплиты.",
       "На переходе от BikeErg к мосту и саням делайте 2 глубоких выдоха для контроля кора.",
-      "Запишите точное число раундов и повторений в дневник для оценки прогресса за 4 недели."
+      "Запишите точное число раундов/калорий/метров в дневник для оценки прогресса за 4 недели."
     ],
     "avoid": "Стартовый спринт на 1-м круге, после которого «плывёт» техника на санях и прогулке.",
     "alt": "EMOM 16 мин: BikeErg / Ягодичный мост / Планка / Отдых",
-    "ytQuery": "crossfit pacing strategy amrap erg sled"
+    "ytQuery": "crossfit pacing strategy amrap erg sled",
+    "isErg": true,
+    "defaultErgUnit": "cal"
+  },
+  "breathing_9090": {
+    "name": "Декомпрессия поясницы + дыхание 90/90",
+    "equipment": "Коврик, тумба или скамья",
+    "muscles": [
+      "Поясница (разгрузка)",
+      "Диафрагма",
+      "Парасимпатика"
+    ],
+    "tempo": "Вдох 4с • Выдох 6–8с",
+    "painWatch": "Полное расслабление поясницы (0/10), никаких резких движений",
+    "checklist": [
+      "Лягте на спину, положите голени на тумбу/скамью под углом 90° в коленях и тазу.",
+      "Слегка подкрутите таз, ощущая, как вся поясница мягко «растекается» по полу.",
+      "Сделайте 12–15 медленных циклов дыхания: спокойный вдох носом, длинный мягкий выдох ртом."
+    ],
+    "avoid": "Форсированные глубокие вдохи грудью с подъёмом плеч.",
+    "alt": "Поза ребёнка (Child's Pose) с мягким дыханием 2–3 мин",
+    "ytQuery": "90 90 breathing lumbar decompression exercise"
+  },
+  "thoracic_open": {
+    "name": "Раскрытие грудного отдела (Open Book) + растяжка широчайших",
+    "equipment": "Коврик / ролл",
+    "muscles": [
+      "Грудной отдел",
+      "Грудные",
+      "Широчайшие",
+      "Плечи"
+    ],
+    "tempo": "Медленно, пауза 5с на выдохе",
+    "painWatch": "Колени плотно зафиксированы — вращается только грудной отдел, поясница 0/10",
+    "checklist": [
+      "Лягте на бок, согните колени под 90° (можно подложить валик/ролл под верхнее колено).",
+      "На длинном выдохе раскрывайте верхнюю руку в противоположную сторону, провожая её взглядом.",
+      "Затем выполните мягкую растяжку широчайших с опорой локтей на тумбу (60–90 сек)."
+    ],
+    "avoid": "Отрыв верхнего колена от пола и скручивание в поясничном отделе.",
+    "alt": "Мягкая растяжка грудных в дверном проёме/у стойки 2×45с/стор",
+    "ytQuery": "open book thoracic rotation stretch proper form"
+  },
+  "figure4_glute": {
+    "name": "Заминка таза: Figure-4 (ягодичные) + лёгкая растяжка бёдер",
+    "equipment": "Коврик",
+    "muscles": [
+      "Грушевидная и ягодичные",
+      "Задняя поверхность бедра",
+      "Поясница"
+    ],
+    "tempo": "Статика 60–90 сек/сторону",
+    "painWatch": "Правая ягодичная 0/10: тянуть мягко до ощущения 4/10, без острой боли в сухожилии",
+    "checklist": [
+      "Лёжа на спине положите щиколотку одной ноги на колено другой (позиция «четвёрки»).",
+      "Аккуратно подтяните нижнее бедро к себе, удерживая крестец и поясницу на полу.",
+      "Дышите ровно 60–90 сек на сторону, затем сделайте 5 мин спокойной заминки/ходьбы."
+    ],
+    "avoid": "Чрезмерное сильное подтягивание через боль в области правой средней ягодичной.",
+    "alt": "Декомпрессия 90/90 с голенями на тумбе 3 мин",
+    "ytQuery": "supine figure 4 glute stretch proper form"
   }
 };
-
-    // ==================== 4-WEEK SAFE OPEN GYM PLAN (15 SESSIONS) ====================
     const DEFAULT_PLAN = [
   {
     "id": "w1d1",
@@ -1770,7 +2050,9 @@
         "name": "BikeErg спокойный темп + 90/90 таз",
         "sets": 1,
         "rx": "8 мин + 2×8/стор",
-        "rest": 45
+        "rest": 45,
+        "isErg": true,
+        "defaultErgUnit": "W"
       },
       {
         "id": "dead_bug",
@@ -1816,6 +2098,15 @@
         "sets": 4,
         "rx": "30 м",
         "rest": 75
+      },
+      {
+        "id": "cd_w1d1",
+        "exKey": "breathing_9090",
+        "block": "ЗАМИНКА",
+        "name": "Декомпрессия поясницы 90/90 + Couch Stretch",
+        "sets": 2,
+        "rx": "90с/ногу + 2м дыхание",
+        "rest": 30
       }
     ]
   },
@@ -1837,7 +2128,9 @@
         "name": "SkiErg лёгкий + Band Pull-Aparts",
         "sets": 2,
         "rx": "3 мин + 15 повт",
-        "rest": 45
+        "rest": 45,
+        "isErg": true,
+        "defaultErgUnit": "m"
       },
       {
         "id": "pallof_press",
@@ -1882,7 +2175,18 @@
         "name": "BikeErg интервалы Zone 2–3",
         "sets": 5,
         "rx": "2м работа / 1м легко",
-        "rest": 60
+        "rest": 60,
+        "isErg": true,
+        "defaultErgUnit": "W"
+      },
+      {
+        "id": "cd_w1d2",
+        "exKey": "thoracic_open",
+        "block": "ЗАМИНКА",
+        "name": "Open Book (грудной отдел) + мягкий BikeErg 4м",
+        "sets": 2,
+        "rx": "6/стор + 4м легко",
+        "rest": 30
       }
     ]
   },
@@ -1962,7 +2266,9 @@
         "name": "BikeErg + мягкая мобилизация таза",
         "sets": 1,
         "rx": "8 мин + 5/стор",
-        "rest": 45
+        "rest": 45,
+        "isErg": true,
+        "defaultErgUnit": "W"
       },
       {
         "id": "hip_thrust_bench",
@@ -2007,7 +2313,18 @@
         "name": "EMOM 12 мин: BikeErg / Планка 30с",
         "sets": 6,
         "rx": "12–15 кал / 30с",
-        "rest": 60
+        "rest": 60,
+        "isErg": true,
+        "defaultErgUnit": "cal"
+      },
+      {
+        "id": "cd_w2d1",
+        "exKey": "figure4_glute",
+        "block": "ЗАМИНКА",
+        "name": "Figure-4 (ягодичные) + декомпрессия 90/90",
+        "sets": 2,
+        "rx": "60–90с/стор + 2м",
+        "rest": 30
       }
     ]
   },
@@ -2024,12 +2341,14 @@
     "exercises": [
       {
         "id": "skierg_band_2",
-        "exKey": "face_pull",
+        "exKey": "ski_erg",
         "block": "РАЗМИНКА",
         "name": "SkiErg + Face Pull с резиной",
         "sets": 2,
         "rx": "4 мин + 15 повт",
-        "rest": 45
+        "rest": 45,
+        "isErg": true,
+        "defaultErgUnit": "m"
       },
       {
         "id": "db_neutral_floor_press",
@@ -2075,6 +2394,15 @@
         "sets": 4,
         "rx": "25 м",
         "rest": 75
+      },
+      {
+        "id": "cd_w2d2",
+        "exKey": "thoracic_open",
+        "block": "ЗАМИНКА",
+        "name": "Open Book + растяжка широчайших на тумбе",
+        "sets": 2,
+        "rx": "8/стор + 60с",
+        "rest": 30
       }
     ]
   },
@@ -2105,7 +2433,9 @@
         "name": "3 раунда: 4м BikeErg + 3м SkiErg / 2м отдых",
         "sets": 3,
         "rx": "7м работа / 2м отдых",
-        "rest": 120
+        "rest": 120,
+        "isErg": true,
+        "defaultErgUnit": "cal"
       },
       {
         "id": "copenhagen_knee",
@@ -2124,6 +2454,15 @@
         "sets": 3,
         "rx": "25 м/руку",
         "rest": 60
+      },
+      {
+        "id": "cd_w2d3",
+        "exKey": "breathing_9090",
+        "block": "ЗАМИНКА",
+        "name": "Лёгкая ходьба 3м + дыхание 90/90 + Couch Stretch",
+        "sets": 2,
+        "rx": "90с/ногу + 2м дыхание",
+        "rest": 30
       }
     ]
   },
@@ -2182,6 +2521,15 @@
         "sets": 3,
         "rx": "35–45 сек",
         "rest": 60
+      },
+      {
+        "id": "cd_w2d4",
+        "exKey": "figure4_glute",
+        "block": "ЗАМИНКА",
+        "name": "Figure-4 (ягодичные) + 90/90 перекаты таза",
+        "sets": 2,
+        "rx": "60с/стор + 6 перекатов",
+        "rest": 30
       }
     ]
   },
@@ -2249,6 +2597,15 @@
         "sets": 3,
         "rx": "40 сек/стор",
         "rest": 45
+      },
+      {
+        "id": "cd_w3d1",
+        "exKey": "couch_stretch",
+        "block": "ЗАМИНКА",
+        "name": "Couch Stretch + декомпрессия поясницы 90/90",
+        "sets": 2,
+        "rx": "90с/ногу + 2м дыхание",
+        "rest": 30
       }
     ]
   },
@@ -2306,7 +2663,18 @@
         "name": "BikeErg интервалы 6 × (90с темп / 60с легко)",
         "sets": 6,
         "rx": "90с / 60с (RPE 8)",
-        "rest": 60
+        "rest": 60,
+        "isErg": true,
+        "defaultErgUnit": "W"
+      },
+      {
+        "id": "cd_w3d2",
+        "exKey": "thoracic_open",
+        "block": "ЗАМИНКА",
+        "name": "Закатка BikeErg 4м + Open Book + плечи",
+        "sets": 2,
+        "rx": "4м легко + 6/стор",
+        "rest": 30
       }
     ]
   },
@@ -2337,7 +2705,9 @@
         "name": "EMOM 24 мин (4 круга × 6м): Bike / Ski / Carry / Отдых",
         "sets": 4,
         "rx": "6 мин круг",
-        "rest": 60
+        "rest": 60,
+        "isErg": true,
+        "defaultErgUnit": "cal"
       },
       {
         "id": "split_squat_w3",
@@ -2356,6 +2726,15 @@
         "sets": 3,
         "rx": "8/стор",
         "rest": 60
+      },
+      {
+        "id": "cd_w3d3",
+        "exKey": "figure4_glute",
+        "block": "ЗАМИНКА",
+        "name": "Figure-4 (ягодичные) + дыхание 90/90",
+        "sets": 2,
+        "rx": "60–90с/стор + 2м",
+        "rest": 30
       }
     ]
   },
@@ -2481,6 +2860,15 @@
         "sets": 4,
         "rx": "35–40 м",
         "rest": 75
+      },
+      {
+        "id": "cd_w4d1",
+        "exKey": "breathing_9090",
+        "block": "ЗАМИНКА",
+        "name": "Декомпрессия поясницы 90/90 + Figure-4",
+        "sets": 2,
+        "rx": "60с/стор + 3м дыхание",
+        "rest": 30
       }
     ]
   },
@@ -2538,7 +2926,18 @@
         "name": "BikeErg тест: 5 × (2м темп / 1м легко)",
         "sets": 5,
         "rx": "Сравнить с Н1",
-        "rest": 60
+        "rest": 60,
+        "isErg": true,
+        "defaultErgUnit": "W"
+      },
+      {
+        "id": "cd_w4d2",
+        "exKey": "thoracic_open",
+        "block": "ЗАМИНКА",
+        "name": "Закатка BikeErg 5м + Open Book + плечи",
+        "sets": 2,
+        "rx": "5м легко + 8/стор",
+        "rest": 30
       }
     ]
   },
@@ -2569,15 +2968,17 @@
         "name": "AMRAP 20м: 18 кал Bike • 12 мостов • 20м Sled • 30м Carry",
         "sets": 1,
         "rx": "20 мин (раунды)",
-        "rest": 120
+        "rest": 120,
+        "isErg": true,
+        "defaultErgUnit": "cal"
       },
       {
         "id": "dead_bug_fin",
-        "exKey": "dead_bug",
-        "block": "КОР / ЗАМИНКА",
-        "name": "Dead Bug медленный + дыхание 90/90",
-        "sets": 3,
-        "rx": "8/стор + 2 мин",
+        "exKey": "breathing_9090",
+        "block": "ЗАМИНКА",
+        "name": "Dead Bug медленный + дыхание 90/90 + Couch Stretch",
+        "sets": 2,
+        "rx": "8/стор + 3 мин",
         "rest": 45
       }
     ]
@@ -2600,7 +3001,9 @@
         "name": "BikeErg Zone 1–2 (восстановление)",
         "sets": 1,
         "rx": "18 мин (легко)",
-        "rest": 60
+        "rest": 60,
+        "isErg": true,
+        "defaultErgUnit": "W"
       },
       {
         "id": "bridge_ctrl",
@@ -2623,8 +3026,8 @@
       {
         "id": "mob_final",
         "exKey": "couch_stretch",
-        "block": "МОБИЛЬНОСТЬ",
-        "name": "90/90 таз + Couch Stretch + итоги цикла",
+        "block": "ЗАМИНКА",
+        "name": "90/90 таз + Couch Stretch + дыхание (итоги цикла)",
         "sets": 2,
         "rx": "2 мин/стор",
         "rest": 30
@@ -2632,8 +3035,12 @@
     ]
   }
 ];
-
     const PAIN_CHIPS = ['Нет', 'Поясница', 'Сгиб левой руки', 'Запястье', 'Ягодица/таз', 'Плечо'];
+    const ERG_UNITS = [
+      { id: 'm', label: 'МЕТРЫ (м)', short: 'м', placeholder: 'метры' },
+      { id: 'W', label: 'ВАТТЫ (Вт)', short: 'Вт', placeholder: 'ватты' },
+      { id: 'cal', label: 'КАЛ (cal)', short: 'кал', placeholder: 'кал' }
+    ];
 
     // ==================== STORAGE KEYS & STATE ====================
     const KEYS = {
@@ -2641,10 +3048,6 @@
       diary: 'cf_brut_diary_v1',
       queue: 'cf_brut_queue_v1',
       syncCfg: 'cf_sync_config',
-      customMedia: 'cf_brut_media_v1',
-      sheetPlan: 'cf_brut_sheet_plan_v1',
-      sheetExercises: 'cf_brut_sheet_ex_v1',
-      useSheetPlan: 'cf_brut_use_sheet_plan_v1',
       lastSession: 'cf_brut_last_session_v1'
     };
 
@@ -2661,14 +3064,11 @@
       diary: loadJSON(KEYS.diary, []),
       queue: loadJSON(KEYS.queue, []),
       syncCfg: loadJSON(KEYS.syncCfg, { url: '', token: '' }),
-      customMedia: loadJSON(KEYS.customMedia, {}),
-      sheetPlanRaw: loadJSON(KEYS.sheetPlan, []),
-      sheetExercises: loadJSON(KEYS.sheetExercises, []),
-      useSheetPlan: loadJSON(KEYS.useSheetPlan, false),
       currentSessionIdx: 0,
       diaryFilter: 'all',
       diarySearch: '',
-      libSearch: ''
+      libSearch: '',
+      isSubmitting: false
     };
 
     // ==================== HELPERS ====================
@@ -2699,121 +3099,86 @@
     }
     const escapeAttr = escapeHtml;
 
+    function normalizeDateKey(val) {
+      const s = String(val || '').trim();
+      const iso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (iso) return `${iso[1]}-${iso[2].padStart(2,'0')}-${iso[3].padStart(2,'0')}`;
+      const ru = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+      if (ru) return `${ru[3]}-${ru[2].padStart(2,'0')}-${ru[1].padStart(2,'0')}`;
+      return s;
+    }
+
     function getExerciseMeta(ex) {
       const key = ex.exKey || ex.id;
       const builtIn = EXERCISE_LIBRARY[key];
-      const sheetRow = state.sheetExercises.find(
-        e => String(e.exercise_id) === key || String(e.exercise_id) === ex.id ||
-             (ex.name && String(e.name).toLowerCase() === ex.name.toLowerCase())
-      );
-
       if (builtIn) {
         return {
           key,
           name: ex.name || builtIn.name,
           equipment: builtIn.equipment,
-          muscles: sheetRow && sheetRow.muscle_group
-            ? String(sheetRow.muscle_group).split(',').map(x => x.trim()).filter(Boolean)
-            : builtIn.muscles,
+          muscles: builtIn.muscles,
           tempo: builtIn.tempo,
           painWatch: builtIn.painWatch,
           checklist: builtIn.checklist,
           avoid: builtIn.avoid,
-          alt: (sheetRow && sheetRow.safe_alternative) ? String(sheetRow.safe_alternative) : builtIn.alt,
+          alt: builtIn.alt,
           ytQuery: builtIn.ytQuery,
-          sheetMediaUrl: sheetRow && sheetRow.media_url ? String(sheetRow.media_url).trim() : ''
+          isErg: Boolean(ex.isErg || builtIn.isErg),
+          defaultErgUnit: ex.defaultErgUnit || builtIn.defaultErgUnit || 'cal'
         };
       }
-
       return {
         key,
         name: ex.name || 'Упражнение',
         equipment: 'Open Gym',
-        muscles: sheetRow && sheetRow.muscle_group
-          ? String(sheetRow.muscle_group).split(',').map(x => x.trim()).filter(Boolean)
-          : ['Контроль техники'],
-        tempo: ex.tempo || 'Контроль',
+        muscles: ['Контроль техники'],
+        tempo: 'Контроль',
         painWatch: 'Поясница и сгиб левой руки строго 0/10',
         checklist: [
-          ex.cues || (sheetRow && sheetRow.cues) || 'Соблюдайте нейтральное положение позвоночника и ровное дыхание.',
+          'Соблюдайте нейтральное положение позвоночника и ровное дыхание.',
           'Держите кисть нейтрально, без скручивания под нагрузкой.',
           'При появлении дискомфорта выше 0/10 сразу остановите подход.'
         ],
         avoid: 'Рывки и потеря контроля поясницы на фоне усталости.',
-        alt: ex.alt || (sheetRow && sheetRow.safe_alternative) || 'Остановить упражнение или заменить на спокойный BikeErg / дыхание 90/90',
+        alt: 'Остановить упражнение или заменить на спокойный BikeErg / дыхание 90/90',
         ytQuery: (ex.name || 'exercise') + ' proper form',
-        sheetMediaUrl: sheetRow && sheetRow.media_url ? String(sheetRow.media_url).trim() : ''
+        isErg: Boolean(ex.isErg),
+        defaultErgUnit: ex.defaultErgUnit || 'cal'
       };
-    }
-
-    function getExerciseMediaUrl(ex) {
-      const key = ex.exKey || ex.id;
-      if (state.customMedia[key]) return state.customMedia[key];
-      if (ex.id && state.customMedia[ex.id]) return state.customMedia[ex.id];
-      const meta = getExerciseMeta(ex);
-      if (meta.sheetMediaUrl) return meta.sheetMediaUrl;
-      return '';
-    }
-
-    function getActivePlan() {
-      if (state.useSheetPlan && Array.isArray(state.sheetPlanRaw) && state.sheetPlanRaw.length > 0) {
-        const built = buildPlanFromSheet(state.sheetPlanRaw);
-        if (built.length > 0) return built;
-      }
-      return DEFAULT_PLAN;
-    }
-
-    function buildPlanFromSheet(rows) {
-      const map = new Map();
-      let seq = 1;
-      rows.forEach((r) => {
-        const dayId = String(r.day_id || r.date || ('day_' + seq));
-        if (!map.has(dayId)) {
-          map.set(dayId, {
-            id: dayId,
-            week: Number(r.week) || 1,
-            num: seq++,
-            date: String(r.date || ''),
-            dayName: '',
-            title: String(r.title || ('Сессия ' + dayId)),
-            type: 'Open Gym',
-            duration: '65 мин',
-            muscles: 'Из App_Plan',
-            exercises: []
-          });
-        }
-        const exKey = String(r.exercise_id || ('ex_' + map.get(dayId).exercises.length));
-        map.get(dayId).exercises.push({
-          id: dayId + '_' + map.get(dayId).exercises.length,
-          exKey,
-          block: String(r.block || 'БЛОК'),
-          name: String(r.exercise_name || 'Упражнение'),
-          sets: Math.max(1, Number(r.sets) || 3),
-          rx: String(r.reps_or_time || '') + (r.target_load ? ' • ' + r.target_load : ''),
-          rest: Number(r.rest_sec) || 75,
-          cues: String(r.notes || '')
-        });
-      });
-      return Array.from(map.values());
     }
 
     function getSessionState(session) {
       if (!state.progress[session.id]) {
-        state.progress[session.id] = { completed: false, sets: {}, pain: {}, swapped: {} };
+        state.progress[session.id] = { completed: false, sets: {}, pain: {}, swapped: {}, comments: {}, units: {}, collapsed: {} };
       }
       const st = state.progress[session.id];
+      if (!st.sets) st.sets = {};
+      if (!st.pain) st.pain = {};
+      if (!st.swapped) st.swapped = {};
+      if (!st.comments) st.comments = {};
+      if (!st.units) st.units = {};
+      if (!st.collapsed) st.collapsed = {};
+
       session.exercises.forEach(ex => {
         if (!Array.isArray(st.sets[ex.id]) || st.sets[ex.id].length !== ex.sets) {
           const prev = Array.isArray(st.sets[ex.id]) ? st.sets[ex.id] : [];
           st.sets[ex.id] = Array.from({ length: ex.sets }, (_, i) => prev[i] || { done: false, weight: '' });
         }
+        const meta = getExerciseMeta(ex);
+        if (meta.isErg && !st.units[ex.id]) {
+          st.units[ex.id] = meta.defaultErgUnit;
+        }
       });
       return st;
     }
 
+    function getErgUnitInfo(unitId) {
+      return ERG_UNITS.find(u => u.id === unitId) || ERG_UNITS[2];
+    }
+
     // ==================== RENDER WORKOUT ====================
     function renderSessionSelector() {
-      const plan = getActivePlan();
+      const plan = DEFAULT_PLAN;
       if (state.currentSessionIdx >= plan.length) state.currentSessionIdx = 0;
       const sel = $('sessionSelect');
       sel.innerHTML = plan.map((s, i) => {
@@ -2825,7 +3190,7 @@
     }
 
     function renderWorkout() {
-      const plan = getActivePlan();
+      const plan = DEFAULT_PLAN;
       renderSessionSelector();
       const session = plan[state.currentSessionIdx];
       const st = getSessionState(session);
@@ -2846,37 +3211,78 @@
 
       session.exercises.forEach((ex) => {
         const meta = getExerciseMeta(ex);
-        const mediaUrl = getExerciseMediaUrl(ex);
         const exSets = st.sets[ex.id];
         const isPain = !!st.pain[ex.id];
         const isSwapped = !!st.swapped[ex.id];
+        const commentText = st.comments[ex.id] || '';
+        const ergUnit = meta.isErg ? getErgUnitInfo(st.units[ex.id]) : null;
         if (isPain) anyPain = true;
 
+        const exDoneCount = exSets.filter(x => x.done).length;
+        const isAllDone = exDoneCount === exSets.length && exSets.length > 0;
+        const isCollapsed = st.collapsed[ex.id] !== undefined ? Boolean(st.collapsed[ex.id]) : isAllDone;
+
         totalSets += exSets.length;
-        doneSets += exSets.filter(x => x.done).length;
+        doneSets += exDoneCount;
 
         const displayName = isSwapped ? `ЗАМЕНА: ${meta.alt}` : ex.name;
         const card = document.createElement('article');
-        card.className = 'ex-card' + (isPain ? ' pain-active' : '');
+        card.className = 'ex-card'
+          + (isPain ? ' pain-active' : '')
+          + (isAllDone ? ' is-done' : '')
+          + (isCollapsed ? ' is-collapsed' : '')
+          + (ex.block === 'ЗАМИНКА' ? ' is-cooldown' : '');
+
+        const loggedValues = exSets.map(s => (s.weight || '').trim()).filter(Boolean);
+        const summaryVals = loggedValues.length
+          ? (ergUnit ? loggedValues.map(v => `${v} ${ergUnit.short}`).join(', ') : loggedValues.join(', '))
+          : '';
+        const summaryMetaParts = [`${exDoneCount}/${exSets.length} подх.`];
+        if (summaryVals) summaryMetaParts.push(summaryVals);
+        if (commentText.trim()) summaryMetaParts.push('💬 ' + commentText.trim());
+
+        const ergBarHtml = meta.isErg ? `
+          <div class="erg-unit-bar">
+            <span class="section-label">ТРЕНАЖЁР:</span>
+            <div class="erg-unit-pills">
+              ${ERG_UNITS.map(u => `
+                <button type="button" class="erg-pill ${ergUnit.id === u.id ? 'active' : ''}"
+                        data-erg-ex="${ex.id}" data-erg-unit="${u.id}">${u.short.toUpperCase()}</button>
+              `).join('')}
+            </div>
+          </div>
+        ` : '';
 
         const setsHtml = exSets.map((s, idx) => {
           const num = String(idx + 1).padStart(2, '0');
+          const ph = ergUnit ? ergUnit.placeholder : 'вес / рез.';
+          const inpMode = ergUnit ? 'decimal' : 'text';
           return `
             <div class="set-box ${s.done ? 'done' : ''}">
-              <button class="set-trigger" data-ex="${ex.id}" data-set="${idx}">
+              <button class="set-trigger" type="button" data-ex="${ex.id}" data-set="${idx}">
                 <span class="set-num">${num}</span>
                 <span class="set-check">${s.done ? 'OK' : '—'}</span>
               </button>
-              <input class="set-weight" type="text" data-wex="${ex.id}" data-wset="${idx}"
-                     value="${escapeAttr(s.weight || '')}" placeholder="вес / рез." />
+              <div class="set-input-wrap">
+                <input class="set-weight" type="text" inputmode="${inpMode}" data-wex="${ex.id}" data-wset="${idx}"
+                       value="${escapeAttr(s.weight || '')}" placeholder="${ph}" />
+                ${ergUnit ? `<span class="set-unit-tag">${ergUnit.short}</span>` : ''}
+              </div>
             </div>
           `;
         }).join('');
 
         card.innerHTML = `
-          <div class="ex-top">
-            <span class="section-label">${escapeHtml(ex.block)}</span>
-            <span class="section-label">ОТДЫХ ${ex.rest}С</span>
+          <div class="ex-top" data-toggle-collapse="${ex.id}">
+            <span class="section-label">${isAllDone ? '✓ ' : ''}${escapeHtml(ex.block)}</span>
+            <span class="section-label">${isAllDone ? (isCollapsed ? 'ГОТОВО ▼' : 'ГОТОВО ▲') : ('ОТДЫХ ' + ex.rest + 'С')}</span>
+          </div>
+          <div class="ex-collapsed-summary" data-toggle-collapse="${ex.id}">
+            <div>
+              <div class="ex-collapsed-title">${escapeHtml(displayName)}</div>
+              <div class="ex-collapsed-meta">${escapeHtml(summaryMetaParts.join(' • '))}</div>
+            </div>
+            <span class="tag tag-lime">РАЗВЕРНУТЬ</span>
           </div>
           <div class="ex-body">
             <div class="ex-title-row">
@@ -2885,26 +3291,30 @@
             </div>
             <div class="ex-quick-meta">
               <span class="tag">ТЕМП: ${escapeHtml(meta.tempo)}</span>
-              ${mediaUrl ? '<span class="tag tag-lime">МЕДИА ✓</span>' : ''}
+              ${ergUnit ? `<span class="tag tag-dark">ЕД.: ${escapeHtml(ergUnit.label)}</span>` : ''}
             </div>
             <div class="ex-cues">${escapeHtml(meta.checklist[0])}</div>
             <div class="ex-actions">
-              <button class="btn btn-sm ${mediaUrl ? 'btn-lime' : ''}" data-demo-ex="${ex.id}">
-                ${mediaUrl ? '▶ ВИДЕО / ТЕХНИКА' : 'ТЕХНИКА / YOUTUBE'}
-              </button>
-              <button class="btn btn-sm ${isPain ? 'btn-orange' : ''}" data-pain-ex="${ex.id}">
+              <button class="btn btn-sm" type="button" data-demo-ex="${ex.id}">ТЕХНИКА / YOUTUBE</button>
+              <button class="btn btn-sm ${isPain ? 'btn-orange' : ''}" type="button" data-pain-ex="${ex.id}">
                 ${isPain ? '⚠ БОЛЬ > 0/10' : 'БОЛЬ: 0/10'}
               </button>
-              ${isSwapped ? `<button class="btn btn-sm btn-dark" data-unswap-ex="${ex.id}">ВЕРНУТЬ ОСНОВНОЕ</button>` : ''}
+              ${isSwapped ? `<button class="btn btn-sm btn-dark" type="button" data-unswap-ex="${ex.id}">ВЕРНУТЬ ОСНОВНОЕ</button>` : ''}
             </div>
             <div class="pain-banner">
               <div class="pain-banner-title">СТОП! ПРАВИЛО БОЛИ 0/10</div>
               <div class="pain-alt-text"><strong>Безопасная замена:</strong> ${escapeHtml(meta.alt)}</div>
-              <button class="btn btn-sm btn-orange btn-block" data-swap-ex="${ex.id}">
+              <button class="btn btn-sm btn-orange btn-block" type="button" data-swap-ex="${ex.id}">
                 ${isSwapped ? 'АЛЬТЕРНАТИВА АКТИВНА ✓' : 'ЗАМЕНИТЬ НА БЕЗОПАСНУЮ АЛЬТЕРНАТИВУ'}
               </button>
             </div>
+            ${ergBarHtml}
             <div class="sets-grid">${setsHtml}</div>
+            <div class="ex-comment-wrap">
+              <input class="ex-comment-input" type="text" data-cex="${ex.id}"
+                     value="${escapeAttr(commentText)}"
+                     placeholder="Комментарий к упражнению (резинка, дискомфорт, демпфер...)" />
+            </div>
           </div>
         `;
         container.appendChild(card);
@@ -2916,22 +3326,55 @@
       $('sessionPainStatus').textContent = anyPain ? '⚠ ЗАФИКСИРОВАНА БОЛЬ' : 'БОЛЬ: 0/10 OK';
       $('sessionPainStatus').style.color = anyPain ? '#FF3B00' : '#111111';
 
+      // Collapse / Expand completed or any card header
+      container.querySelectorAll('[data-toggle-collapse]').forEach(el => {
+        el.addEventListener('click', () => {
+          const exId = el.dataset.toggleCollapse;
+          const sets = st.sets[exId] || [];
+          const allDone = sets.length > 0 && sets.every(x => x.done);
+          const currentlyCollapsed = st.collapsed[exId] !== undefined ? Boolean(st.collapsed[exId]) : allDone;
+          st.collapsed[exId] = !currentlyCollapsed;
+          saveJSON(KEYS.progress, state.progress);
+          renderWorkout();
+        });
+      });
+
+      // Set completion + auto-collapse on last set
       container.querySelectorAll('.set-trigger').forEach(btn => {
         btn.addEventListener('click', () => {
           const exId = btn.dataset.ex;
           const idx = Number(btn.dataset.set);
           const cur = st.sets[exId][idx];
           cur.done = !cur.done;
+
+          const allDoneNow = st.sets[exId].every(x => x.done);
+          if (allDoneNow) {
+            st.collapsed[exId] = true;
+            showToast('Упражнение выполнено и свёрнуто ✓');
+          } else {
+            st.collapsed[exId] = false;
+          }
+
           saveJSON(KEYS.progress, state.progress);
           if (cur.done) {
             const ex = session.exercises.find(e => e.id === exId);
             startRestFor(ex ? ex.rest : 75);
-            vibrate(35);
+            vibrate(allDoneNow ? [40, 40, 60] : 35);
           }
           renderWorkout();
         });
       });
 
+      // Erg unit switchers
+      container.querySelectorAll('[data-erg-ex]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          st.units[btn.dataset.ergEx] = btn.dataset.ergUnit;
+          saveJSON(KEYS.progress, state.progress);
+          renderWorkout();
+        });
+      });
+
+      // Weight / Erg metric inputs
       container.querySelectorAll('.set-weight').forEach(inp => {
         inp.addEventListener('input', () => {
           st.sets[inp.dataset.wex][Number(inp.dataset.wset)].weight = inp.value;
@@ -2939,6 +3382,15 @@
         });
       });
 
+      // Per-exercise comments
+      container.querySelectorAll('.ex-comment-input').forEach(inp => {
+        inp.addEventListener('input', () => {
+          st.comments[inp.dataset.cex] = inp.value;
+          saveJSON(KEYS.progress, state.progress);
+        });
+      });
+
+      // Pain toggle
       container.querySelectorAll('[data-pain-ex]').forEach(btn => {
         btn.addEventListener('click', () => {
           const exId = btn.dataset.painEx;
@@ -2951,8 +3403,7 @@
 
       container.querySelectorAll('[data-swap-ex]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const exId = btn.dataset.swapEx;
-          st.swapped[exId] = true;
+          st.swapped[btn.dataset.swapEx] = true;
           saveJSON(KEYS.progress, state.progress);
           showToast('Упражнение заменено на безопасную альтернативу');
           renderWorkout();
@@ -2961,8 +3412,7 @@
 
       container.querySelectorAll('[data-unswap-ex]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const exId = btn.dataset.unswapEx;
-          st.swapped[exId] = false;
+          st.swapped[btn.dataset.unswapEx] = false;
           saveJSON(KEYS.progress, state.progress);
           renderWorkout();
         });
@@ -2976,199 +3426,203 @@
       });
     }
 
-    // ==================== UNIVERSAL MEDIA PLAYER + SWISS DOSSIER MODAL ====================
-    let activeDemoEx = null;
-    let frameAnimTimer = null;
-    let frameAnimPaused = false;
-    let frameBwFilter = false;
+    // ==================== 3-SECOND HOLD BUTTONS + CONFIRMATION POPUP ====================
+    let pendingConfirmAction = null;
 
-    function stopFrameAnim() {
-      if (frameAnimTimer) {
-        clearInterval(frameAnimTimer);
-        frameAnimTimer = null;
-      }
+    function openConfirmModal({ title, message, okLabel, danger, onConfirm }) {
+      $('confirmTitle').textContent = title;
+      $('confirmMessage').textContent = message;
+      $('confirmOkBtn').textContent = okLabel;
+      $('confirmHeader').className = 'card-header ' + (danger ? 'orange' : 'dark');
+      $('confirmOkBtn').className = 'btn ' + (danger ? 'btn-orange' : 'btn-lime');
+      pendingConfirmAction = onConfirm;
+      $('confirmModal').classList.add('open');
     }
 
-    function parseYouTube(url) {
-      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-      if (!m) return null;
-      return { id: m[1], isShorts: /\/shorts\//i.test(url) };
+    function closeConfirmModal() {
+      pendingConfirmAction = null;
+      $('confirmModal').classList.remove('open');
     }
 
-    function renderMediaStage(rawUrl, exName) {
-      stopFrameAnim();
-      const stage = $('mediaStage');
-      const cleaned = (rawUrl || '').trim();
+    $('confirmCancelBtn').addEventListener('click', closeConfirmModal);
+    $('confirmModal').addEventListener('click', (e) => {
+      if (e.target === $('confirmModal')) closeConfirmModal();
+    });
+    $('confirmOkBtn').addEventListener('click', () => {
+      const fn = pendingConfirmAction;
+      closeConfirmModal();
+      if (fn) fn();
+    });
 
-      if (!cleaned) {
-        stage.innerHTML = '';
-        stage.classList.add('empty');
-        return;
-      }
+    function setupHoldButton(btnId, durationMs, onComplete) {
+      const btn = $(btnId);
+      const fill = btn.querySelector('.hold-fill');
+      const sub = btn.querySelector('.hold-sub');
+      const defaultSub = sub.textContent;
 
-      stage.classList.remove('empty');
+      let rafId = null;
+      let startTs = 0;
+      let holding = false;
+      let completed = false;
 
-      // 1. Two-frame animation: url1 | url2
-      if (cleaned.includes('|')) {
-        const parts = cleaned.split('|').map(s => s.trim()).filter(Boolean);
-        if (parts.length >= 2) {
-          let curFrame = 0;
-          frameAnimPaused = false;
-          stage.innerHTML = `
-            <div class="media-frame-box">
-              <img id="twoFrameImg" class="${frameBwFilter ? 'brut-bw' : ''}" src="${escapeAttr(parts[0])}" alt="${escapeAttr(exName)}" />
-              <div class="frame-toolbar">
-                <span class="pill pill-lime" id="frameIndicator">КАДР 01 / 02</span>
-                <div style="display:flex;gap:6px;">
-                  <button class="t-btn" id="framePlayPauseBtn" type="button">ПАУЗА</button>
-                  <button class="t-btn ${frameBwFilter ? 'active' : ''}" id="frameBwBtn" type="button">Ч/Б SWISS</button>
-                </div>
-              </div>
-            </div>
-          `;
-          const imgEl = $('twoFrameImg');
-          const indEl = $('frameIndicator');
-          imgEl.onerror = () => {
-            stage.innerHTML = `<div class="card-pad" style="color:#FFD400;font-family:var(--font-mono);font-size:12px;">⚠ Не удалось загрузить кадры (офлайн или неверная ссылка). Полная карточка техники ниже.</div>`;
-            stopFrameAnim();
-          };
-          frameAnimTimer = setInterval(() => {
-            if (frameAnimPaused) return;
-            curFrame = (curFrame + 1) % parts.length;
-            imgEl.src = parts[curFrame];
-            indEl.textContent = `КАДР 0${curFrame + 1} / 0${parts.length}`;
-          }, 950);
-
-          $('framePlayPauseBtn').addEventListener('click', () => {
-            frameAnimPaused = !frameAnimPaused;
-            $('framePlayPauseBtn').textContent = frameAnimPaused ? 'ПУСК' : 'ПАУЗА';
-          });
-          $('frameBwBtn').addEventListener('click', () => {
-            frameBwFilter = !frameBwFilter;
-            imgEl.classList.toggle('brut-bw', frameBwFilter);
-            $('frameBwBtn').classList.toggle('active', frameBwFilter);
-          });
-          return;
+      function cancelHold(showHint) {
+        if (!holding) return;
+        holding = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+        fill.style.width = '0%';
+        sub.textContent = defaultSub;
+        if (showHint && !completed) {
+          showToast('Удерживайте кнопку 3 секунды для защиты от случайного нажатия');
         }
       }
 
-      // 2. YouTube / YouTube Shorts
-      const yt = parseYouTube(cleaned);
-      if (yt) {
-        const embedUrl = `https://www.youtube-nocookie.com/embed/${yt.id}?rel=0&modestbranding=1&playsinline=1&loop=1&playlist=${yt.id}`;
-        stage.innerHTML = `
-          <div class="yt-wrap ${yt.isShorts ? 'shorts' : ''}">
-            <iframe src="${embedUrl}" title="${escapeAttr(exName)}"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen></iframe>
-          </div>
-          <div style="padding:6px 10px;display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-family:var(--font-mono);font-size:10px;color:#CFCBC2;">YOUTUBE EMBED</span>
-            <a href="${escapeAttr(cleaned)}" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:10px;color:var(--lime);">ОТКРЫТЬ В YOUTUBE ↗</a>
-          </div>
-        `;
-        return;
+      function tick(now) {
+        if (!holding) return;
+        const elapsed = now - startTs;
+        const ratio = Math.min(1, elapsed / durationMs);
+        fill.style.width = (ratio * 100).toFixed(1) + '%';
+        const left = Math.max(0, (durationMs - elapsed) / 1000).toFixed(1);
+        sub.textContent = `УДЕРЖИВАЙТЕ ЕЩЁ ${left}С...`;
+
+        if (ratio >= 1) {
+          completed = true;
+          holding = false;
+          fill.style.width = '0%';
+          sub.textContent = defaultSub;
+          vibrate([60, 40, 90]);
+          onComplete();
+          return;
+        }
+        rafId = requestAnimationFrame(tick);
       }
 
-      // 3. Direct MP4 / WebM video loop
-      if (/\.(mp4|webm|mov)(\?|$)/i.test(cleaned)) {
-        stage.innerHTML = `
-          <div class="media-frame-box">
-            <video src="${escapeAttr(cleaned)}" autoplay loop muted playsinline controls></video>
-          </div>
-        `;
-        return;
-      }
+      btn.addEventListener('pointerdown', (e) => {
+        if (e.button && e.button !== 0) return;
+        e.preventDefault();
+        holding = true;
+        completed = false;
+        startTs = performance.now();
+        vibrate(20);
+        try { btn.setPointerCapture(e.pointerId); } catch {}
+        rafId = requestAnimationFrame(tick);
+      });
 
-      // 4. GIF / WebP / PNG / JPG image
-      stage.innerHTML = `
-        <div class="media-frame-box">
-          <img id="singleMediaImg" src="${escapeAttr(cleaned)}" alt="${escapeAttr(exName)}" />
-        </div>
-      `;
-      const sImg = $('singleMediaImg');
-      sImg.onerror = () => {
-        stage.innerHTML = `<div class="card-pad" style="color:#FFD400;font-family:var(--font-mono);font-size:12px;">⚠ Не удалось загрузить изображение (офлайн или ссылка недоступна). Карточка техники работает офлайн ниже.</div>`;
-      };
+      btn.addEventListener('pointerup', () => cancelHold(true));
+      btn.addEventListener('pointercancel', () => cancelHold(false));
+      btn.addEventListener('pointerleave', () => cancelHold(false));
+      btn.addEventListener('contextmenu', (e) => e.preventDefault());
     }
 
-    function openDemoModal(ex) {
-      activeDemoEx = ex;
-      const meta = getExerciseMeta(ex);
-      const mediaUrl = getExerciseMediaUrl(ex);
+    function executeFinishWorkout() {
+      const session = DEFAULT_PLAN[state.currentSessionIdx];
+      const st = getSessionState(session);
+      st.completed = true;
+      saveJSON(KEYS.progress, state.progress);
 
+      const wodLines = [];
+      const resLines = [];
+      const painExNames = [];
+
+      session.exercises.forEach(ex => {
+        const meta = getExerciseMeta(ex);
+        const sets = st.sets[ex.id] || [];
+        const doneCount = sets.filter(x => x.done).length;
+        const name = st.swapped[ex.id] ? `${meta.alt} (замена ${ex.name})` : ex.name;
+        const ergUnit = meta.isErg ? getErgUnitInfo(st.units[ex.id]) : null;
+        const comment = (st.comments[ex.id] || '').trim();
+
+        wodLines.push(`${ex.block}: ${name} — ${ex.sets}×${ex.rx}`);
+
+        const rawVals = sets.map(x => (x.weight || '').trim()).filter(Boolean);
+        const formattedVals = rawVals.length
+          ? (ergUnit ? rawVals.map(v => `${v} ${ergUnit.short}`).join(', ') : rawVals.join(', '))
+          : '';
+        let line = `${name}: ${doneCount}/${ex.sets} подх.`;
+        if (formattedVals) line += ` [${formattedVals}]`;
+        if (comment) line += ` (${comment})`;
+        resLines.push(line);
+
+        if (st.pain[ex.id]) painExNames.push(ex.name);
+      });
+
+      $('fDate').value = todayISO();
+      $('fType').value = session.type;
+      $('fMuscles').value = session.muscles;
+      $('fWod').value = `${session.title}\n` + wodLines.join('\n');
+      $('fResult').value = resLines.join('\n');
+      $('fPainAfter').value = painExNames.length ? `Дискомфорт на: ${painExNames.join(', ')}` : 'Нет';
+      $('fWins').value = painExNames.length ? 'Сработал контроль боли 0/10, использована замена.' : 'Сессия выполнена строго в правиле боли 0/10.';
+      $('fFails').value = painExNames.length ? `Появился дискомфорт на: ${painExNames.join(', ')}` : '';
+      syncPainChipsFromInputs();
+      updateDupDateNotice();
+
+      switchView('diary');
+      renderPlan();
+      showToast('Отчёт заполнен! Проверьте RPE и отправьте в таблицу');
+    }
+
+    function executeResetSession() {
+      const session = DEFAULT_PLAN[state.currentSessionIdx];
+      delete state.progress[session.id];
+      saveJSON(KEYS.progress, state.progress);
+      renderWorkout();
+      renderPlan();
+      showToast('Все отметки и комментарии сессии сброшены');
+    }
+
+    setupHoldButton('finishWorkoutBtn', 3000, () => {
+      openConfirmModal({
+        title: 'ЗАВЕРШИТЬ ТРЕНИРОВКУ?',
+        message: 'Ты хочешь закончить тренировку и перенести все выполненные подходы, показания и комментарии в дневник?',
+        okLabel: 'ДА, ЗАВЕРШИТЬ',
+        danger: false,
+        onConfirm: executeFinishWorkout
+      });
+    });
+
+    setupHoldButton('resetSessionBtn', 3000, () => {
+      openConfirmModal({
+        title: 'СБРОСИТЬ ВСЕ ДАННЫЕ?',
+        message: 'Ты хочешь сбросить все отметки подходов, введённые веса и комментарии для этой тренировки?',
+        okLabel: 'ДА, СБРОСИТЬ',
+        danger: true,
+        onConfirm: executeResetSession
+      });
+    });
+
+    // ==================== TECHNIQUE DOSSIER MODAL ====================
+    function openDemoModal(ex) {
+      const meta = getExerciseMeta(ex);
       $('demoModalTitle').textContent = meta.name;
       $('dTempo').textContent = meta.tempo;
       $('dEquip').textContent = meta.equipment;
       $('dPainWatch').innerHTML = `<strong>КОНТРОЛЬ 0/10:</strong> ${escapeHtml(meta.painWatch)}`;
-
       $('dMuscles').innerHTML = meta.muscles.map(m => `<span class="tag tag-dark">${escapeHtml(m)}</span>`).join('');
-
       $('dChecklist').innerHTML = meta.checklist.map((step, i) => `
         <div class="check-item">
           <div class="check-num">0${i + 1}</div>
           <div class="check-txt">${escapeHtml(step)}</div>
         </div>
       `).join('');
-
       $('dAvoid').innerHTML = `<strong>НЕ ДЕЛАТЬ:</strong> ${escapeHtml(meta.avoid)}`;
       $('dAlt').innerHTML = `<strong>ЗАМЕНА ПРИ БОЛИ &gt; 0/10:</strong> ${escapeHtml(meta.alt)}`;
 
       const qEnc = encodeURIComponent(meta.ytQuery);
       $('ytShortsLink').href = `https://www.youtube.com/results?search_query=${qEnc}+shorts`;
       $('ytFullLink').href = `https://www.youtube.com/results?search_query=${qEnc}`;
-
-      $('demoCustomUrl').value = state.customMedia[meta.key] || mediaUrl || '';
-      renderMediaStage(mediaUrl, meta.name);
-
       $('demoModal').classList.add('open');
     }
 
-    function closeDemoModal() {
-      stopFrameAnim();
-      $('mediaStage').innerHTML = '';
-      $('demoModal').classList.remove('open');
-    }
-
-    $('closeDemoModal').addEventListener('click', closeDemoModal);
+    $('closeDemoModal').addEventListener('click', () => $('demoModal').classList.remove('open'));
     $('demoModal').addEventListener('click', (e) => {
-      if (e.target === $('demoModal')) closeDemoModal();
+      if (e.target === $('demoModal')) $('demoModal').classList.remove('open');
     });
 
-    $('saveDemoUrlBtn').addEventListener('click', () => {
-      if (!activeDemoEx) return;
-      const meta = getExerciseMeta(activeDemoEx);
-      const url = $('demoCustomUrl').value.trim();
-      if (!url) {
-        showToast('Вставьте ссылку YouTube, .gif, .mp4 или url1 | url2');
-        return;
-      }
-      state.customMedia[meta.key] = url;
-      saveJSON(KEYS.customMedia, state.customMedia);
-      renderMediaStage(url, meta.name);
-      renderWorkout();
-      renderLibrary();
-      showToast('Медиа сохранено для этого упражнения ✓');
-    });
-
-    $('clearDemoUrlBtn').addEventListener('click', () => {
-      if (!activeDemoEx) return;
-      const meta = getExerciseMeta(activeDemoEx);
-      delete state.customMedia[meta.key];
-      if (activeDemoEx.id) delete state.customMedia[activeDemoEx.id];
-      saveJSON(KEYS.customMedia, state.customMedia);
-      $('demoCustomUrl').value = '';
-      renderMediaStage(meta.sheetMediaUrl || '', meta.name);
-      renderWorkout();
-      renderLibrary();
-      showToast('Локальное медиа удалено');
-    });
-
-    // ==================== BUILT-IN EXERCISE LIBRARY (IN PLAN TAB) ====================
+    // ==================== BUILT-IN EXERCISE REFERENCE ====================
     function renderLibrary() {
       const keys = Object.keys(EXERCISE_LIBRARY);
-      const withMedia = keys.filter(k => Boolean(getExerciseMediaUrl({ id: k, exKey: k }))).length;
-      $('libHeaderTitle').textContent = `БАЗА УПРАЖНЕНИЙ (${keys.length}) • МЕДИА: ${withMedia}`;
+      $('libHeaderTitle').textContent = `СПРАВОЧНИК ТЕХНИКИ (${keys.length} УПР.)`;
 
       const q = state.libSearch.trim().toLowerCase();
       const filtered = keys.filter(k => {
@@ -3180,14 +3634,13 @@
       const box = $('libList');
       box.innerHTML = filtered.map(k => {
         const it = EXERCISE_LIBRARY[k];
-        const hasMed = Boolean(getExerciseMediaUrl({ id: k, exKey: k }));
         return `
           <div class="lib-row" data-lib-key="${k}">
             <div>
               <div style="font-weight:700;font-size:13.5px;">${escapeHtml(it.name)}</div>
               <div style="font-size:11px;color:var(--muted);">${escapeHtml(it.tempo)} • ${escapeHtml(it.muscles.slice(0,2).join(', '))}</div>
             </div>
-            <span class="tag ${hasMed ? 'tag-lime' : ''}">${hasMed ? 'МЕДИА ✓' : 'ТЕХНИКА'}</span>
+            <span class="tag">ТЕХНИКА</span>
           </div>
         `;
       }).join('');
@@ -3210,81 +3663,15 @@
       state.libSearch = e.target.value;
       renderLibrary();
     });
-    $('copyAppExTsvBtn').addEventListener('click', async () => {
-      const clean = v => String(v ?? '').replace(/\t/g, ' ').replace(/\r?\n/g, ' ');
-      const lines = Object.keys(EXERCISE_LIBRARY).map(k => {
-        const it = EXERCISE_LIBRARY[k];
-        const media = getExerciseMediaUrl({ id: k, exKey: k });
-        const cues = `Темп: ${it.tempo}. ${it.checklist.join(' | ')} НЕ ДЕЛАТЬ: ${it.avoid}`;
-        return [k, it.name, media, cues, it.alt, it.muscles.join(', ')].map(clean).join('\t');
-      });
-      const tsv = lines.join('\n');
-      try {
-        await navigator.clipboard.writeText(tsv);
-        showToast('32 строки скопированы — вставляйте в A2 листа App_Exercises');
-      } catch {
-        prompt('Скопируйте строки для App_Exercises (начиная с ячейки A2):', tsv);
-      }
-    });
 
-    // ==================== FINISH WORKOUT -> DIARY ====================
-    $('finishWorkoutBtn').addEventListener('click', () => {
-      const plan = getActivePlan();
-      const session = plan[state.currentSessionIdx];
-      const st = getSessionState(session);
-      st.completed = true;
-      saveJSON(KEYS.progress, state.progress);
-
-      const wodLines = [];
-      const resLines = [];
-      const painExNames = [];
-
-      session.exercises.forEach(ex => {
-        const meta = getExerciseMeta(ex);
-        const sets = st.sets[ex.id] || [];
-        const doneCount = sets.filter(x => x.done).length;
-        const name = st.swapped[ex.id] ? `${meta.alt} (замена ${ex.name})` : ex.name;
-        wodLines.push(`${ex.block}: ${name} — ${ex.sets}×${ex.rx}`);
-        const weights = sets.map(x => x.weight.trim()).filter(Boolean);
-        resLines.push(`${name}: ${doneCount}/${ex.sets} подх.${weights.length ? ' [' + weights.join(', ') + ']' : ''}`);
-        if (st.pain[ex.id]) painExNames.push(ex.name);
-      });
-
-      $('fDate').value = todayISO();
-      $('fType').value = session.type;
-      $('fMuscles').value = session.muscles;
-      $('fWod').value = `${session.title}\n` + wodLines.join('\n');
-      $('fResult').value = resLines.join('\n');
-      $('fPainAfter').value = painExNames.length ? `Дискомфорт на: ${painExNames.join(', ')}` : 'Нет';
-      $('fWins').value = painExNames.length ? 'Сработал контроль боли 0/10, использована замена.' : 'Сессия выполнена строго в правиле боли 0/10.';
-      $('fFails').value = painExNames.length ? `Появился дискомфорт на: ${painExNames.join(', ')}` : '';
-      syncPainChipsFromInputs();
-
-      switchView('diary');
-      renderPlan();
-      showToast('Отчёт заполнен! Проверьте RPE и отправьте в таблицу');
-    });
-
-    $('resetSessionBtn').addEventListener('click', () => {
-      const plan = getActivePlan();
-      const session = plan[state.currentSessionIdx];
-      if (!confirm('Сбросить отметки подходов для этой сессии?')) return;
-      delete state.progress[session.id];
-      saveJSON(KEYS.progress, state.progress);
-      renderWorkout();
-      renderPlan();
-      showToast('Отметки сессии сброшены');
-    });
-
+    // Session navigation
     $('prevSessionBtn').addEventListener('click', () => {
-      const plan = getActivePlan();
-      state.currentSessionIdx = (state.currentSessionIdx - 1 + plan.length) % plan.length;
+      state.currentSessionIdx = (state.currentSessionIdx - 1 + DEFAULT_PLAN.length) % DEFAULT_PLAN.length;
       saveJSON(KEYS.lastSession, state.currentSessionIdx);
       renderWorkout();
     });
     $('nextSessionBtn').addEventListener('click', () => {
-      const plan = getActivePlan();
-      state.currentSessionIdx = (state.currentSessionIdx + 1) % plan.length;
+      state.currentSessionIdx = (state.currentSessionIdx + 1) % DEFAULT_PLAN.length;
       saveJSON(KEYS.lastSession, state.currentSessionIdx);
       renderWorkout();
     });
@@ -3296,18 +3683,13 @@
 
     // ==================== RENDER PLAN TAB ====================
     function renderPlan() {
-      const plan = getActivePlan();
+      const plan = DEFAULT_PLAN;
       const completedCount = plan.filter(s => state.progress[s.id] && state.progress[s.id].completed).length;
       const pct = plan.length ? Math.round((completedCount / plan.length) * 100) : 0;
 
       $('cycleProgressPct').textContent = pct + '%';
       $('cycleProgressFill').style.width = pct + '%';
       $('cycleProgressCounts').textContent = `Завершено ${completedCount} из ${plan.length} тренировок цикла`;
-
-      if (state.sheetPlanRaw && state.sheetPlanRaw.length > 0) {
-        $('planSourceBar').style.display = 'block';
-        $('toggleSheetPlanBtn').textContent = state.useSheetPlan ? 'Вернуть встроенный план' : 'Использовать App_Plan';
-      }
 
       const byWeek = {};
       plan.forEach((s, idx) => {
@@ -3328,7 +3710,7 @@
               <div>
                 <div class="day-date">${escapeHtml(s.dayName ? s.dayName + ' • ' : '')}${escapeHtml(s.date)} • ${escapeHtml(s.type)}</div>
                 <div class="day-title">${escapeHtml(s.title)}</div>
-                <div class="day-meta">${s.exercises.length} упр. • ${escapeHtml(s.duration)}</div>
+                <div class="day-meta">${s.exercises.length} упр. (с заминкой) • ${escapeHtml(s.duration)}</div>
               </div>
               <div>
                 ${isDone ? '<span class="tag tag-lime">OK</span>' : '<span class="tag">ОТКРЫТЬ</span>'}
@@ -3365,16 +3747,27 @@
       $('rulesArrow').textContent = open ? '▲' : '▼';
     });
 
-    $('toggleSheetPlanBtn').addEventListener('click', () => {
-      state.useSheetPlan = !state.useSheetPlan;
-      state.currentSessionIdx = 0;
-      saveJSON(KEYS.useSheetPlan, state.useSheetPlan);
-      renderPlan();
-      renderWorkout();
-      showToast(state.useSheetPlan ? 'Активен план из App_Plan' : 'Активен встроенный 4-недельный план');
-    });
+    // ==================== DIARY TAB (UPSERT BY DATE — NO DUPLICATES) ====================
+    function upsertByDate(list, entry) {
+      const key = normalizeDateKey(entry.date);
+      const idx = list.findIndex(item => normalizeDateKey(item.date) === key);
+      if (idx !== -1) {
+        list[idx] = { ...list[idx], ...entry, date: key };
+        return 'updated';
+      }
+      list.unshift({ ...entry, date: key });
+      return 'inserted';
+    }
 
-    // ==================== DIARY TAB ====================
+    function updateDupDateNotice() {
+      const d = normalizeDateKey($('fDate').value);
+      const exists = Boolean(d && state.diary.some(e => normalizeDateKey(e.date) === d));
+      $('dupDateNotice').style.display = exists ? 'block' : 'none';
+      $('submitDiaryBtn').textContent = exists
+        ? 'ОБНОВИТЬ ЗАПИСЬ ЗА ЭТУ ДАТУ В ТАБЛИЦЕ'
+        : 'СОХРАНИТЬ И ОТПРАВИТЬ В ТАБЛИЦУ';
+    }
+
     function initPainChips() {
       const makeChips = (containerId, inputId) => {
         const box = $(containerId);
@@ -3414,6 +3807,7 @@
       sync('chipsPainAfter', 'fPainAfter');
     }
 
+    $('fDate').addEventListener('change', updateDupDateNotice);
     $('fRpe').addEventListener('input', () => { $('fRpeVal').textContent = $('fRpe').value; });
     $('fPainBefore').addEventListener('input', syncPainChipsFromInputs);
     $('fPainAfter').addEventListener('input', syncPainChipsFromInputs);
@@ -3432,12 +3826,13 @@
       $('fFails').value = '';
       $('fAiNotes').value = '';
       syncPainChipsFromInputs();
+      updateDupDateNotice();
     });
 
     function readDiaryForm() {
       return {
-        localId: 'loc_' + Date.now(),
-        date: $('fDate').value || todayISO(),
+        localId: 'loc_' + normalizeDateKey($('fDate').value || todayISO()),
+        date: normalizeDateKey($('fDate').value || todayISO()),
         type: $('fType').value || 'Open Gym',
         muscles: $('fMuscles').value.trim(),
         wod: $('fWod').value.trim(),
@@ -3472,33 +3867,51 @@
     });
 
     $('submitDiaryBtn').addEventListener('click', async () => {
+      if (state.isSubmitting) return;
       const entry = readDiaryForm();
       if (!entry.wod && !entry.result) {
         showToast('Заполните хотя бы Описание WOD или Результат');
         return;
       }
 
-      const entryRecord = { ...entry, synced: false };
-      state.diary.unshift(entryRecord);
-      saveJSON(KEYS.diary, state.diary);
+      state.isSubmitting = true;
+      $('submitDiaryBtn').disabled = true;
 
-      if (hasSyncConfig() && navigator.onLine) {
-        showToast('Отправка в Google Таблицу...');
-        const ok = await pushSingleEntry(entryRecord);
-        if (ok) {
-          entryRecord.synced = true;
-          saveJSON(KEYS.diary, state.diary);
-          renderDiary();
-          showToast('Запись добавлена в Google Таблицу ✓');
-          return;
+      try {
+        const entryRecord = { ...entry, synced: false };
+        // Локальный UPSERT по дате (перезаписывает, а не дублирует)
+        upsertByDate(state.diary, entryRecord);
+        saveJSON(KEYS.diary, state.diary);
+
+        if (hasSyncConfig() && navigator.onLine) {
+          showToast('Отправка в Google Таблицу...');
+          const res = await pushSingleEntry(entryRecord);
+          if (res && res.ok) {
+            // Убираем из очереди эту дату, если она там была
+            state.queue = state.queue.filter(q => normalizeDateKey(q.date) !== entryRecord.date);
+            upsertByDate(state.diary, { ...entryRecord, synced: true });
+            saveJSON(KEYS.diary, state.diary);
+            saveJSON(KEYS.queue, state.queue);
+            renderDiary();
+            updateSyncUI();
+            updateDupDateNotice();
+            const verb = res.mode === 'updated' ? 'перезаписана' : 'добавлена';
+            showToast(`Запись за ${entryRecord.date} ${verb} (строка #${res.row}) ✓`);
+            return;
+          }
         }
-      }
 
-      state.queue.push(entryRecord);
-      saveJSON(KEYS.queue, state.queue);
-      renderDiary();
-      updateSyncUI();
-      showToast('Сохранено локально в офлайн-очередь (В ОЧЕРЕДИ)');
+        // Офлайн-очередь тоже с UPSERT по дате
+        upsertByDate(state.queue, entryRecord);
+        saveJSON(KEYS.queue, state.queue);
+        renderDiary();
+        updateSyncUI();
+        updateDupDateNotice();
+        showToast('Сохранено в офлайн-очередь (без дублей)');
+      } finally {
+        state.isSubmitting = false;
+        $('submitDiaryBtn').disabled = false;
+      }
     });
 
     function renderDiary() {
@@ -3629,11 +4042,11 @@
     async function pushSingleEntry(entry) {
       try {
         const res = await apiPost({ action: 'add_entry', entry });
-        addLog(`POST add_entry OK → строка #${res.row}`);
-        return true;
+        addLog(`POST add_entry (${res.mode || 'ok'}) → строка #${res.row} (${entry.date})`);
+        return res;
       } catch (err) {
         addLog(`POST add_entry ERROR: ${err.message}`);
-        return false;
+        return null;
       }
     }
 
@@ -3641,17 +4054,18 @@
       if (!state.queue.length) { showToast('Офлайн-очередь пуста'); return; }
       if (!hasSyncConfig() || !navigator.onLine) { showToast('Нет сети или настроек синхронизации'); return; }
       try {
-        addLog(`Отправка пакета sync_batch (${state.queue.length} шт.)...`);
+        addLog(`Отправка sync_batch (${state.queue.length} шт.)...`);
         const res = await apiPost({ action: 'sync_batch', entries: state.queue });
-        const sentIds = new Set(state.queue.map(q => q.localId));
-        state.diary.forEach(d => { if (sentIds.has(d.localId)) d.synced = true; });
+        const sentDates = new Set(state.queue.map(q => normalizeDateKey(q.date)));
+        state.diary.forEach(d => { if (sentDates.has(normalizeDateKey(d.date))) d.synced = true; });
         state.queue = [];
         saveJSON(KEYS.diary, state.diary);
         saveJSON(KEYS.queue, state.queue);
         renderDiary();
         updateSyncUI();
-        addLog(`sync_batch OK → добавлено ${res.addedCount} строк (${(res.rows || []).join(', ')})`);
-        showToast(`Отправлено ${res.addedCount} записей в таблицу ✓`);
+        updateDupDateNotice();
+        addLog(`sync_batch OK → новых: ${res.addedCount || 0}, обновлено: ${res.updatedCount || 0}`);
+        showToast('Очередь синхронизирована без дубликатов ✓');
       } catch (err) {
         addLog(`sync_batch ERROR: ${err.message}`);
         showToast('Ошибка отправки очереди: ' + err.message);
@@ -3662,8 +4076,8 @@
       try {
         addLog('PING → запрос к серверу...');
         const data = await apiGet('ping');
-        addLog(`PING OK → лист «${data.sheetName}», записей: ${data.totalEntries}`);
-        showToast(`Подключено! Записей в таблице: ${data.totalEntries}`);
+        addLog(`PING OK → лист «${data.sheetName}», записей: ${data.totalEntries} (${data.version || 'v1'})`);
+        showToast(`Подключено! Записей: ${data.totalEntries}`);
       } catch (err) {
         addLog(`PING ERROR: ${err.message}`);
         showToast('Ошибка PING: ' + err.message);
@@ -3672,27 +4086,26 @@
 
     $('pullBtn').addEventListener('click', async () => {
       try {
-        addLog('PULL → загрузка дневника, App_Plan и App_Exercises...');
+        addLog('PULL → загрузка дневника из таблицы...');
         const data = await apiGet('all');
-        const remoteDiary = (data.diary || []).map(d => ({ ...d, synced: true })).reverse();
-        const unsyncedLocal = state.queue.map(q => ({ ...q, synced: false }));
-        state.diary = [...unsyncedLocal, ...remoteDiary];
+        // Дедупликация по дате при загрузке (оставляем самую свежую строку на дату)
+        const remoteMap = new Map();
+        (data.diary || []).forEach(d => {
+          const k = normalizeDateKey(d.date) || ('row_' + d.rowNumber);
+          remoteMap.set(k, { ...d, date: normalizeDateKey(d.date), synced: true });
+        });
+        const merged = Array.from(remoteMap.values()).reverse();
+        // Накатываем поверх несинхронизированные записи из очереди без дублей
+        state.queue.forEach(q => {
+          upsertByDate(merged, { ...q, synced: false });
+        });
+
+        state.diary = merged;
         saveJSON(KEYS.diary, state.diary);
-
-        if (Array.isArray(data.plan) && data.plan.length) {
-          state.sheetPlanRaw = data.plan;
-          saveJSON(KEYS.sheetPlan, data.plan);
-        }
-        if (Array.isArray(data.exercises) && data.exercises.length) {
-          state.sheetExercises = data.exercises;
-          saveJSON(KEYS.sheetExercises, data.exercises);
-        }
-
         renderDiary();
-        renderPlan();
-        renderWorkout();
-        addLog(`PULL OK → дневник: ${remoteDiary.length}, App_Plan: ${(data.plan || []).length}, App_Exercises: ${(data.exercises || []).length}`);
-        showToast(`Загружено ${remoteDiary.length} записей из таблицы ✓`);
+        updateDupDateNotice();
+        addLog(`PULL OK → загружено уникальных дней: ${state.diary.length}`);
+        showToast(`Загружено ${state.diary.length} записей ✓`);
       } catch (err) {
         addLog(`PULL ERROR: ${err.message}`);
         showToast('Ошибка PULL: ' + err.message);
@@ -3707,8 +4120,7 @@
         exportedAt: new Date().toISOString(),
         progress: state.progress,
         diary: state.diary,
-        queue: state.queue,
-        customMedia: state.customMedia
+        queue: state.queue
       };
       const blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -3729,12 +4141,10 @@
           if (parsed.progress) state.progress = parsed.progress;
           if (Array.isArray(parsed.diary)) state.diary = parsed.diary;
           if (Array.isArray(parsed.queue)) state.queue = parsed.queue;
-          if (parsed.customMedia) state.customMedia = parsed.customMedia;
           saveJSON(KEYS.progress, state.progress);
           saveJSON(KEYS.diary, state.diary);
           saveJSON(KEYS.queue, state.queue);
-          saveJSON(KEYS.customMedia, state.customMedia);
-          renderWorkout(); renderPlan(); renderDiary(); updateSyncUI();
+          renderWorkout(); renderPlan(); renderDiary(); updateSyncUI(); updateDupDateNotice();
           showToast('Бэкап восстановлен ✓');
         } catch {
           showToast('Неверный JSON файл');
@@ -3743,10 +4153,78 @@
       reader.readAsText(file);
     });
 
-    // ==================== TIMER + AUDIO + WAKE LOCK ====================
+    // ==================== TIMER + FULLSCREEN + WAKE LOCK ====================
     let timer = {
-      mode: 'rest', running: false, preset: 90, seconds: 90, emomRound: 1, sound: true, interval: null
+      mode: 'rest', running: false, preset: 90, seconds: 90, emomRound: 1, sound: true, interval: null,
+      isFullscreen: false
     };
+
+    let wakeLock = null;
+    let manualWakeLock = false;
+
+    async function requestWakeLockSafe() {
+      if (!('wakeLock' in navigator)) return false;
+      if (wakeLock) return true;
+      try {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => {
+          wakeLock = null;
+          updateWakeLockUI();
+        });
+        updateWakeLockUI();
+        return true;
+      } catch {
+        updateWakeLockUI();
+        return false;
+      }
+    }
+
+    async function releaseWakeLockSafe() {
+      if (wakeLock) {
+        try { await wakeLock.release(); } catch {}
+        wakeLock = null;
+      }
+      updateWakeLockUI();
+    }
+
+    function updateWakeLockUI() {
+      const active = Boolean(wakeLock);
+      $('wakeLockBtn').classList.toggle('active', manualWakeLock || active);
+      $('fsWakePill').textContent = active
+        ? 'WAKE LOCK: ЭКРАН НЕ ГАСНЕТ ✓'
+        : 'ЭКРАН: НАЖМИТЕ ДЛЯ БЛОКИРОВКИ СНА';
+    }
+
+    // Автоматически восстанавливаем Wake Lock при возврате на вкладку в полноэкранном режиме
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && (timer.isFullscreen || manualWakeLock)) {
+        requestWakeLockSafe();
+      }
+    });
+
+    async function openFullscreenTimer() {
+      timer.isFullscreen = true;
+      $('fsTimer').classList.add('open');
+      await requestWakeLockSafe();
+      renderTimer();
+      vibrate(25);
+    }
+
+    async function closeFullscreenTimer() {
+      timer.isFullscreen = false;
+      $('fsTimer').classList.remove('open');
+      if (!manualWakeLock) {
+        await releaseWakeLockSafe();
+      }
+      vibrate(20);
+    }
+
+    $('timerCenterTap').addEventListener('click', openFullscreenTimer);
+    $('fsCloseBtn').addEventListener('click', closeFullscreenTimer);
+    $('fsWakePill').addEventListener('click', requestWakeLockSafe);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && timer.isFullscreen) closeFullscreenTimer();
+    });
 
     let audioCtx = null;
     function beep(freq = 880, dur = 0.12) {
@@ -3775,13 +4253,31 @@
     }
 
     function renderTimer() {
-      const dig = $('timerDigits');
-      dig.textContent = fmtTime(timer.seconds);
-      dig.classList.toggle('warn', timer.running && timer.mode !== 'stopwatch' && timer.seconds <= 5);
+      const tStr = fmtTime(timer.seconds);
+      const isWarn = timer.running && timer.mode !== 'stopwatch' && timer.seconds <= 5;
+      const modeText = timer.mode === 'rest'
+        ? `ОТДЫХ • ${timer.preset}С`
+        : (timer.mode === 'emom' ? `EMOM • РАУНД ${timer.emomRound}` : 'СЕКУНДОМЕР');
+
+      $('timerDigits').textContent = tStr;
+      $('timerDigits').classList.toggle('warn', isWarn);
+      $('timerModeSub').textContent = modeText;
       $('timerStartBtn').textContent = timer.running ? 'ПАУЗА' : 'СТАРТ';
-      if (timer.mode === 'rest') $('timerModeSub').textContent = `ОТДЫХ • ${timer.preset}С`;
-      else if (timer.mode === 'emom') $('timerModeSub').textContent = `EMOM • РАУНД ${timer.emomRound}`;
-      else $('timerModeSub').textContent = 'СЕКУНДОМЕР';
+
+      // Синхронизируем полноэкранный таймер
+      $('fsDigits').textContent = tStr;
+      $('fsDigits').classList.toggle('warn', isWarn);
+      $('fsModeLabel').textContent = modeText;
+      $('fsStartBtn').textContent = timer.running ? 'ПАУЗА' : 'СТАРТ';
+      $('fsStartBtn').className = 'fs-big-btn ' + (timer.running ? 'running' : 'go');
+
+      const soundLbl = timer.sound ? 'ЗВУК ON' : 'ЗВУК OFF';
+      $('soundToggleBtn').textContent = soundLbl;
+      $('soundToggleBtn').classList.toggle('active', timer.sound);
+      $('fsSoundBtn').textContent = soundLbl;
+      $('fsSoundBtn').classList.toggle('active', timer.sound);
+
+      updateWakeLockUI();
     }
 
     function startTimer() {
@@ -3821,6 +4317,14 @@
       renderTimer();
     }
 
+    function resetTimer() {
+      stopTimer();
+      if (timer.mode === 'rest') timer.seconds = timer.preset;
+      else if (timer.mode === 'emom') { timer.seconds = 60; timer.emomRound = 1; }
+      else timer.seconds = 0;
+      renderTimer();
+    }
+
     function startRestFor(sec) {
       stopTimer();
       timer.mode = 'rest';
@@ -3837,23 +4341,19 @@
     }
 
     $('timerStartBtn').addEventListener('click', () => timer.running ? stopTimer() : startTimer());
-    $('timerResetBtn').addEventListener('click', () => {
-      stopTimer();
-      if (timer.mode === 'rest') timer.seconds = timer.preset;
-      else if (timer.mode === 'emom') { timer.seconds = 60; timer.emomRound = 1; }
-      else timer.seconds = 0;
-      renderTimer();
-    });
+    $('fsStartBtn').addEventListener('click', () => timer.running ? stopTimer() : startTimer());
+    $('timerResetBtn').addEventListener('click', resetTimer);
+    $('fsResetBtn').addEventListener('click', resetTimer);
+
     $('timerExpandBtn').addEventListener('click', () => {
       const dock = $('timerDock');
       const exp = dock.classList.toggle('expanded');
       $('timerExpandBtn').textContent = exp ? '▼' : '▲';
     });
-    $('soundToggleBtn').addEventListener('click', () => {
-      timer.sound = !timer.sound;
-      $('soundToggleBtn').textContent = timer.sound ? 'ЗВУК ON' : 'ЗВУК OFF';
-      $('soundToggleBtn').classList.toggle('active', timer.sound);
-    });
+
+    const toggleSound = () => { timer.sound = !timer.sound; renderTimer(); };
+    $('soundToggleBtn').addEventListener('click', toggleSound);
+    $('fsSoundBtn').addEventListener('click', toggleSound);
 
     document.querySelectorAll('[data-tmode]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -3887,27 +4387,18 @@
       });
     });
 
-    let wakeLock = null;
     $('wakeLockBtn').addEventListener('click', async () => {
       if (!('wakeLock' in navigator)) { showToast('Wake Lock не поддерживается этим браузером'); return; }
-      if (wakeLock) {
-        await wakeLock.release();
-        wakeLock = null;
-        $('wakeLockBtn').classList.remove('active');
+      if (manualWakeLock) {
+        manualWakeLock = false;
+        if (!timer.isFullscreen) await releaseWakeLockSafe();
         showToast('Автоотключение экрана возвращено');
       } else {
-        try {
-          wakeLock = await navigator.wakeLock.request('screen');
-          $('wakeLockBtn').classList.add('active');
-          showToast('Экран не будет гаснуть во время тренировки');
-          wakeLock.addEventListener('release', () => {
-            wakeLock = null;
-            $('wakeLockBtn').classList.remove('active');
-          });
-        } catch {
-          showToast('Не удалось активировать Wake Lock');
-        }
+        manualWakeLock = true;
+        const ok = await requestWakeLockSafe();
+        showToast(ok ? 'Экран не будет гаснуть' : 'Не удалось активировать Wake Lock');
       }
+      updateWakeLockUI();
     });
 
     // ==================== NAVIGATION & NETWORK ====================
@@ -3950,6 +4441,7 @@
     renderWorkout();
     renderPlan();
     renderDiary();
+    updateDupDateNotice();
     renderTimer();
   })();
   </script>
