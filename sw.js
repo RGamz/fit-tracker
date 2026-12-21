@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cf-tracker-v1';
+const CACHE_NAME = 'cf-tracker-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -29,11 +29,14 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
 
-  // Никогда не перехватываем POST и API-запросы к Google Apps Script
+  // Никогда не перехватываем POST, Google Apps Script и YouTube-плееры
   if (
     req.method !== 'GET' ||
     url.hostname.includes('script.google.com') ||
-    url.hostname.includes('googleusercontent.com')
+    url.hostname.includes('googleusercontent.com') ||
+    url.hostname.includes('youtube.com') ||
+    url.hostname.includes('youtube-nocookie.com') ||
+    url.hostname.includes('youtu.be')
   ) {
     return;
   }
@@ -52,14 +55,20 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Внешние шрифты (Google Fonts): сначала кеш, затем сеть
-  if (url.hostname.includes('fonts.googleapis.com') || url.hostname.includes('fonts.gstatic.com')) {
+  // Внешние шрифты и картинки упражнений: сначала кеш, затем сеть
+  if (
+    url.hostname.includes('fonts.googleapis.com') ||
+    url.hostname.includes('fonts.gstatic.com') ||
+    /\.(gif|webp|png|jpe?g)(\?|$)/i.test(url.pathname)
+  ) {
     event.respondWith(
       caches.match(req).then((cached) => {
         if (cached) return cached;
         return fetch(req).then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
           return res;
         });
       })

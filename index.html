@@ -66,11 +66,7 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .brand {
-      display: flex;
-      flex-direction: column;
-      line-height: 1;
-    }
+    .brand { display: flex; flex-direction: column; line-height: 1; }
     .brand-title {
       font-family: var(--font-display);
       font-size: 22px;
@@ -163,6 +159,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      text-decoration: none;
       transition: transform 0.06s ease, box-shadow 0.06s ease;
       min-height: 40px;
     }
@@ -194,12 +191,7 @@
     }
 
     /* SESSION HERO */
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .tag {
       font-family: var(--font-mono);
       font-size: 10px;
@@ -208,6 +200,7 @@
       padding: 3px 6px;
       border: 1.5px solid var(--ink);
       background: var(--bg);
+      display: inline-block;
     }
     .tag-dark { background: var(--ink); color: var(--bg); }
     .tag-lime { background: var(--lime); color: var(--ink); }
@@ -248,10 +241,7 @@
       background: var(--sand);
       border-bottom: var(--border);
     }
-    .ex-card.pain-active .ex-top {
-      background: var(--orange);
-      color: var(--ink);
-    }
+    .ex-card.pain-active .ex-top { background: var(--orange); color: var(--ink); }
     .ex-body { padding: 11px; }
     .ex-title-row {
       display: flex;
@@ -268,8 +258,14 @@
       padding: 3px 7px;
       white-space: nowrap;
     }
+    .ex-quick-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 7px 0 6px;
+    }
     .ex-cues {
-      margin: 7px 0 10px;
+      margin: 0 0 10px;
       font-size: 13px;
       color: var(--muted);
     }
@@ -311,9 +307,7 @@
       flex-direction: column;
       overflow: hidden;
     }
-    .set-box.done {
-      background: var(--lime);
-    }
+    .set-box.done { background: var(--lime); }
     .set-trigger {
       border: none;
       background: transparent;
@@ -339,10 +333,7 @@
       border: 1.5px solid var(--ink);
       background: var(--card);
     }
-    .set-box.done .set-check {
-      background: var(--ink);
-      color: var(--lime);
-    }
+    .set-box.done .set-check { background: var(--ink); color: var(--lime); }
     .set-weight {
       width: 100%;
       border: none;
@@ -356,7 +347,7 @@
     }
     .set-weight::placeholder { color: #8A867E; }
 
-    /* PLAN TAB */
+    /* PLAN & LIBRARY */
     .week-block { margin-bottom: 14px; }
     .day-row {
       display: flex;
@@ -370,14 +361,21 @@
     }
     .day-row:last-child { border-bottom: none; }
     .day-row.active-day { background: #FAFFD6; }
-    .day-date {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-    }
+    .day-date { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--muted); }
     .day-title { font-weight: 700; font-size: 14px; }
     .day-meta { font-size: 12px; color: var(--muted); }
+
+    .lib-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-bottom: 1.5px solid var(--ink);
+      background: var(--card);
+      cursor: pointer;
+    }
+    .lib-row:last-child { border-bottom: none; }
 
     /* KPI GRID */
     .kpi-grid {
@@ -393,18 +391,8 @@
       padding: 8px 6px;
       text-align: center;
     }
-    .kpi-val {
-      font-family: var(--font-display);
-      font-size: 24px;
-      line-height: 1.05;
-    }
-    .kpi-lbl {
-      font-family: var(--font-mono);
-      font-size: 9px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .kpi-val { font-family: var(--font-display); font-size: 24px; line-height: 1.05; }
+    .kpi-lbl { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
 
     /* FORMS */
     .form-row { margin-bottom: 10px; }
@@ -445,11 +433,7 @@
     .chip.selected { background: var(--ink); color: var(--lime); }
     .chip.selected-orange { background: var(--orange); color: var(--ink); }
 
-    .rpe-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .rpe-wrap { display: flex; align-items: center; gap: 10px; }
     .rpe-badge {
       font-family: var(--font-display);
       font-size: 26px;
@@ -511,12 +495,7 @@
       z-index: 45;
       padding: 8px 12px;
     }
-    .timer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .timer-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .timer-digits {
       font-family: var(--font-display);
       font-size: 32px;
@@ -526,11 +505,7 @@
       min-width: 90px;
     }
     .timer-digits.warn { color: var(--orange); }
-    .timer-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .timer-controls { display: flex; align-items: center; gap: 6px; }
     .t-btn {
       font-family: var(--font-mono);
       font-size: 11px;
@@ -593,55 +568,162 @@
     .nav-btn.active { background: var(--lime); }
     .nav-sub { font-family: var(--font-mono); font-size: 9px; font-weight: 700; }
 
-    /* MODAL */
+    /* TECHNIQUE & MEDIA MODAL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(17,17,17,0.72);
+      background: rgba(17,17,17,0.78);
       z-index: 80;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
       width: 100%;
-      max-width: 480px;
-      max-height: 88dvh;
+      max-width: 500px;
+      max-height: 90dvh;
       overflow-y: auto;
       background: var(--bg);
       border: 3px solid var(--ink);
       box-shadow: 6px 6px 0 var(--ink);
     }
-    .demo-stage {
-      background: var(--ink);
+
+    /* UNIVERSAL MEDIA STAGE */
+    .media-stage {
+      background: #111111;
       border-bottom: var(--border);
-      padding: 16px;
+      position: relative;
+    }
+    .media-stage.empty { display: none; }
+    .yt-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #000;
+    }
+    .yt-wrap.shorts { padding-top: 120%; max-height: 420px; }
+    .yt-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .media-frame-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+      gap: 8px;
+    }
+    .media-frame-box img, .media-frame-box video {
+      max-width: 100%;
+      max-height: 290px;
+      border: 2px solid var(--lime);
+      background: #000;
+      display: block;
+    }
+    .media-frame-box img.brut-bw {
+      filter: grayscale(100%) contrast(1.28);
+    }
+    .frame-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* SWISS TECHNICAL DOSSIER */
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: var(--border);
+      background: var(--card);
+    }
+    .dossier-cell {
+      padding: 8px 10px;
+      border-right: var(--border);
+    }
+    .dossier-cell:last-child { border-right: none; }
+    .dossier-k {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .dossier-v {
+      font-family: var(--font-display);
+      font-size: 15px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .pain-watch-strip {
+      background: #FFF0EB;
+      border-bottom: var(--border);
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+    .pain-watch-strip strong {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--orange);
+      text-transform: uppercase;
+    }
+    .checklist-box {
+      background: var(--card);
+      border: var(--border);
+      margin-bottom: 10px;
+    }
+    .check-item {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      border-bottom: 1.5px solid var(--ink);
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-num {
+      background: var(--ink);
+      color: var(--lime);
+      font-family: var(--font-display);
+      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 200px;
     }
-    .demo-stage img, .demo-stage video {
-      max-width: 100%;
-      max-height: 260px;
-      border: 2px solid var(--lime);
+    .check-txt {
+      padding: 8px 10px;
+      font-size: 13px;
     }
-
-    /* SVG ANIMATIONS */
-    @keyframes bridgeMove { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
-    @keyframes pressMove { 0%,100% { transform: translateY(14px); } 50% { transform: translateY(-20px); } }
-    @keyframes corePulse { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(1.06); } }
-    @keyframes carryWalk { 0%,100% { transform: translateX(-8px); } 50% { transform: translateX(8px); } }
-    @keyframes ergSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes lungeDrop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(14px); } }
-    .anim-bridge { animation: bridgeMove 1.8s ease-in-out infinite; }
-    .anim-press { animation: pressMove 1.6s ease-in-out infinite; }
-    .anim-core { animation: corePulse 2s ease-in-out infinite; transform-origin: center; }
-    .anim-carry { animation: carryWalk 1.4s ease-in-out infinite; }
-    .anim-erg { animation: ergSpin 1.2s linear infinite; transform-origin: 120px 85px; }
-    .anim-lunge { animation: lungeDrop 1.7s ease-in-out infinite; }
+    .avoid-box {
+      background: #FFF0EB;
+      border: 2px solid var(--orange);
+      padding: 8px 10px;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+    }
+    .avoid-box strong {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--orange);
+      text-transform: uppercase;
+    }
+    .alt-box {
+      background: var(--sand);
+      border: var(--border);
+      padding: 8px 10px;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+    }
+    .yt-launch-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
 
     /* TOAST */
     .toast {
@@ -712,7 +794,7 @@
     </div>
   </main>
 
-  <!-- VIEW 2: PLAN -->
+  <!-- VIEW 2: PLAN + EXERCISE LIBRARY -->
   <section id="view-plan" class="view">
     <div class="card">
       <div class="card-header lime">
@@ -734,7 +816,7 @@
       </div>
       <div id="rulesBody" class="card-pad" style="display:none;font-size:13px;">
         <p style="margin:0 0 8px;"><strong>Цели:</strong> сила и выносливость, кор, ягодичный мост и мобильность таза, плечи, хват.</p>
-        <p style="margin:0 0 8px;"><strong>Исключено до осмотра врача/физиотерапевта:</strong> тяжелая осевая нагрузка на поясницу (становые с пола, тяжелые приседания со штангой, рывки/кластеры), висы и киппинг (подтягивания, T2B), пронация/скручивание кисти под нагрузкой.</p>
+        <p style="margin:0 0 8px;"><strong>Исключено до осмотра врача/физиотерапевта:</strong> тяжёлая осевая нагрузка на поясницу (становые с пола, тяжёлые приседания со штангой, рывки/кластеры), висы и киппинг (подтягивания, T2B), пронация/скручивание кисти под нагрузкой.</p>
         <p style="margin:0;"><strong>Правило боли:</strong> дискомфорт в пояснице и сгибе левой руки строго <strong>0/10</strong>. При малейшей боли — мгновенный стоп или замена на безопасную альтернативу.</p>
       </div>
     </div>
@@ -747,6 +829,21 @@
     </div>
 
     <div id="planWeeksContainer"></div>
+
+    <!-- BUILT-IN EXERCISE DOSSIER & MEDIA LIBRARY -->
+    <div class="card">
+      <div class="card-header dark" id="libToggle" style="cursor:pointer;">
+        <span class="section-label" id="libHeaderTitle">БАЗА УПРАЖНЕНИЙ И МЕДИА (32)</span>
+        <span class="section-label" id="libArrow">▼</span>
+      </div>
+      <div id="libBody" style="display:none;">
+        <div class="card-pad" style="border-bottom:var(--border);background:var(--bg);">
+          <input type="text" id="libSearch" placeholder="Найти упражнение (Landmine, мост, сани...)" style="margin-bottom:8px;" />
+          <button class="btn btn-sm btn-lime btn-block" id="copyAppExTsvBtn">КОПИРОВАТЬ ВСЮ БАЗУ ДЛЯ App_Exercises (TSV)</button>
+        </div>
+        <div id="libList"></div>
+      </div>
+    </div>
   </section>
 
   <!-- VIEW 3: DIARY -->
@@ -875,7 +972,7 @@
       </div>
       <div class="card-pad">
         <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">
-          URL и токен хранятся <strong>только в памяти этого устройства</strong> (localStorage) и не вшиты в код. Запросы отправки идут через <code>POST</code> с <code>text/plain</code> без CORS-ошибок.
+          URL и токен хранятся <strong>только в памяти этого устройства</strong> (localStorage) и не вшиты в код. Отправка идёт через <code>POST</code> с <code>text/plain</code> без CORS-ошибок.
         </p>
         <div class="form-row">
           <label for="cfgUrl">Web App URL (/exec)</label>
@@ -902,7 +999,7 @@
         <span class="section-label">SYNC LOG</span>
         <button class="btn btn-sm" id="clearLogBtn" style="min-height:26px;padding:2px 8px;">Очистить</button>
       </div>
-      <div class="sync-log" id="syncLogBox">[INIT] Готов к работе. Настройте URL и API_TOKEN.</div>
+      <div class="sync-log" id="syncLogBox">[INIT] Готов к работе (v2). База из 32 упражнений встроена.</div>
     </div>
 
     <div class="card">
@@ -973,24 +1070,62 @@
     </button>
   </nav>
 
-  <!-- DEMO / GIF MODAL -->
+  <!-- TECHNIQUE DOSSIER & UNIVERSAL MEDIA MODAL -->
   <div id="demoModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="card-header dark">
-        <span class="section-label" id="demoModalTitle">ДЕМО УПРАЖНЕНИЯ</span>
+        <span class="section-label" id="demoModalTitle">ТЕХНИКА УПРАЖНЕНИЯ</span>
         <button class="btn btn-sm btn-orange" id="closeDemoModal" style="min-height:28px;padding:2px 8px;">✕</button>
       </div>
-      <div class="demo-stage" id="demoStage"></div>
+
+      <!-- Universal Player (YouTube / Shorts / MP4 / GIF / 2-Frame Photo) -->
+      <div class="media-stage empty" id="mediaStage"></div>
+
+      <!-- Swiss Technical Strip -->
+      <div class="dossier-grid">
+        <div class="dossier-cell">
+          <div class="dossier-k">ТЕМП / РИТМ</div>
+          <div class="dossier-v" id="dTempo">—</div>
+        </div>
+        <div class="dossier-cell">
+          <div class="dossier-k">ОБОРУДОВАНИЕ</div>
+          <div class="dossier-v" id="dEquip">—</div>
+        </div>
+      </div>
+
+      <div class="pain-watch-strip" id="dPainWatch"></div>
+
       <div class="card-pad">
-        <div id="demoCues" style="font-size:13px;margin-bottom:10px;"></div>
-        <div class="form-row">
-          <label for="demoCustomUrl">Своя ссылка на GIF / MP4 / WebP</label>
+        <!-- Target Muscles -->
+        <div id="dMuscles" style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;"></div>
+
+        <!-- 3-Point Checklist -->
+        <div class="checklist-box" id="dChecklist"></div>
+
+        <!-- Common Mistake -->
+        <div class="avoid-box" id="dAvoid"></div>
+
+        <!-- Safe Alternative -->
+        <div class="alt-box" id="dAlt"></div>
+
+        <!-- 1-Tap YouTube Video Launchers -->
+        <div class="yt-launch-row">
+          <a id="ytShortsLink" class="btn btn-sm btn-orange" target="_blank" rel="noopener">▶ SHORTS (30С)</a>
+          <a id="ytFullLink" class="btn btn-sm btn-dark" target="_blank" rel="noopener">▶ РАЗБОР YOUTUBE</a>
+        </div>
+
+        <!-- Attach Custom Media URL -->
+        <div class="form-row" style="margin-bottom:6px;border-top:2px solid var(--ink);padding-top:10px;">
+          <label for="demoCustomUrl">Встроить медиа: YouTube / Shorts / GIF / MP4 / «url1 | url2»</label>
           <div style="display:flex;gap:6px;">
-            <input type="url" id="demoCustomUrl" placeholder="https://.../exercise.mp4 или .gif" />
+            <input type="text" id="demoCustomUrl" placeholder="Вставьте ссылку YouTube, .mp4, .gif или 2 фото через |" />
             <button class="btn btn-sm btn-lime" id="saveDemoUrlBtn">OK</button>
           </div>
         </div>
-        <button class="btn btn-sm btn-block" id="clearDemoUrlBtn">Вернуть встроенную SVG-схему</button>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">
+          Ссылка привяжется ко всем дням цикла с этим упражнением (и синхронизируется с листом <code>App_Exercises</code>).
+        </div>
+        <button class="btn btn-sm btn-block" id="clearDemoUrlBtn">Убрать прикреплённое медиа</button>
       </div>
     </div>
   </div>
@@ -999,213 +1134,1504 @@
   (() => {
     'use strict';
 
+    // ==================== BUILT-IN 32-EXERCISE TECHNICAL DATABASE ====================
+    const EXERCISE_LIBRARY = {
+  "bike_erg": {
+    "name": "BikeErg (велоэргометр)",
+    "equipment": "Concept2 BikeErg",
+    "muscles": [
+      "Квадрицепсы",
+      "Ягодицы",
+      "Сердце/аэробика"
+    ],
+    "tempo": "Каденс 75–90 RPM",
+    "painWatch": "Поясница: не сутулиться на руле; левая кисть: опора мягкая, без залома",
+    "checklist": [
+      "Высота седла: в нижней точке педали колено слегка согнуто (15–20°).",
+      "Корпус слегка наклонён от тазобедренного сустава, грудь открыта, плечи опущены.",
+      "Крутите педали ровно по кругу, удерживая ровное дыхание под целевой RPE."
+    ],
+    "avoid": "Высокий демпфер (8–10) на низком каденсе — перегружает поясницу и колени.",
+    "alt": "Эллипс или спокойная ходьба в горку в разговорном темпе",
+    "ytQuery": "concept2 bikeerg proper setup technique posture"
+  },
+  "ski_erg": {
+    "name": "SkiErg (лыжный эргометр)",
+    "equipment": "Concept2 SkiErg",
+    "muscles": [
+      "Широчайшие",
+      "Кор",
+      "Трицепс",
+      "Аэробика"
+    ],
+    "tempo": "Ритм 32–38 гребков/мин",
+    "painWatch": "Поясница: не сгибать спину резко внизу; левая кисть: тянуть лямкой/нейтрально",
+    "checklist": [
+      "Старт высокий: руки перед лбом, кор собран, рёбра не задирать вверх.",
+      "Тяните рукояти вниз за счёт опускания корпуса и широчайших, а не одних рук.",
+      "В нижней точке колени мягкие, спина ровная — завершайте гребок у бёдер."
+    ],
+    "avoid": "Глубокое складывание с круглой поясницей и резкие рывки руками на старте.",
+    "alt": "BikeErg в ровном темпе (та же длительность)",
+    "ytQuery": "concept2 skierg proper technique form"
+  },
+  "hip_9090": {
+    "name": "90/90 мобильность таза + перекаты",
+    "equipment": "Коврик",
+    "muscles": [
+      "Тазобедренные суставы",
+      "Ягодицы",
+      "Поясница"
+    ],
+    "tempo": "Медленно, пауза 2–3с",
+    "painWatch": "Таз и поясница: строго без щелчков с болью (0/10)",
+    "checklist": [
+      "Оба колена согнуты под 90°: передняя голень перед собой, задняя — сбоку.",
+      "Держите спину длинной; при необходимости опирайтесь руками сзади для контроля.",
+      "Плавно перекатывайте колени на другую сторону через раскрытие таза, без рывка."
+    ],
+    "avoid": "Скругление поясницы и попытка «дожать» амплитуду через боль в паху или колене.",
+    "alt": "Мягкие наклоны таза (Pelvic Tilts) лёжа на спине 3×12",
+    "ytQuery": "90 90 hip mobility switches proper form"
+  },
+  "dead_bug": {
+    "name": "Dead Bug (Мёртвый жук)",
+    "equipment": "Коврик / резина или фитбол",
+    "muscles": [
+      "Глубокий кор",
+      "Поперечная мышца",
+      "Стабилизаторы таза"
+    ],
+    "tempo": "3-2-1 (пауза 2с внизу)",
+    "painWatch": "Поясница: должна оставаться плотно прижатой к полу на 100% движения",
+    "checklist": [
+      "Лягте на спину, подкрутите таз и прижмите поясницу к полу (между ней и полом нет зазора).",
+      "На длинном выдохе медленно опускайте противоположную ногу и руку.",
+      "Останавливайте ногу там, где поясница ещё не отрывается, держите паузу 2 сек."
+    ],
+    "avoid": "Прогиб в пояснице при опускании ноги и задержка дыхания.",
+    "alt": "Изометрический Dead Bug: только плавное скольжение пяткой по полу",
+    "ytQuery": "dead bug core exercise proper form tutorial"
+  },
+  "glute_bridge_band": {
+    "name": "Ягодичный мост с пола (с лентой/паузой)",
+    "equipment": "Коврик, мини-лента / блин",
+    "muscles": [
+      "Большая и средняя ягодичные",
+      "Задняя поверхность бедра",
+      "Кор"
+    ],
+    "tempo": "2-2-1 (пауза 2с наверху)",
+    "painWatch": "Поясница: движение только за счёт ягодиц, без переразгибания спины",
+    "checklist": [
+      "Стопы на ширине таза, голени почти вертикальны в верхней точке, колени мягко давят в ленту.",
+      "Перед подъёмом слегка подкрутите таз и опустите рёбра к тазу.",
+      "Толкнитесь пятками вверх, сожмите ягодицы на 2 сек и плавно опуститесь."
+    ],
+    "avoid": "Задирание таза выше прямой линии с прогибом в пояснице и уходом нагрузки в бицепс бедра.",
+    "alt": "Изометрическое удержание ягодичного моста без веса 4×30 сек",
+    "ytQuery": "banded glute bridge proper form technique"
+  },
+  "hip_thrust_bench": {
+    "name": "Ягодичный мост со скамьи (Hip Thrust DB/блин)",
+    "equipment": "Скамья, гантель/блин, валик",
+    "muscles": [
+      "Ягодицы",
+      "Задняя поверхность бедра",
+      "Кор"
+    ],
+    "tempo": "2-2-1 (пауза 2с наверху)",
+    "painWatch": "Поясница 0/10: держите взгляд вперёд и рёбра прижатыми",
+    "checklist": [
+      "Опора на скамью строго нижним краем лопаток, подбородок слегка прижат к груди.",
+      "В верхней точке голени строго вертикальны (угол 90° в колене), корпус параллелен полу.",
+      "Фиксируйте верхнюю точку на 2 сек, сжимая ягодицы без прогиба в пояснице."
+    ],
+    "avoid": "Запрокидывание головы назад и «перелом» в поясничном отделе наверху.",
+    "alt": "Ягодичный мост с пола с блином на бёдрах 4×15",
+    "ytQuery": "dumbbell hip thrust bench proper form"
+  },
+  "b_stance_bridge": {
+    "name": "B-Stance ягодичный мост (акцент на одну ногу)",
+    "equipment": "Коврик или скамья, гантель",
+    "muscles": [
+      "Ягодицы (односторонне)",
+      "Средняя ягодичная",
+      "Кор"
+    ],
+    "tempo": "2-2-1",
+    "painWatch": "Поясница и правая ягодичная: следите за симметрией таза 0/10",
+    "checklist": [
+      "Рабочая стопа стоит полностью под коленом, вспомогательная — на полстопы дальше, упор только на пятку.",
+      "80% усилия приходится на рабочую ногу, вторая лишь страхует баланс.",
+      "Поднимайте таз строго горизонтально, не позволяя одной стороне заваливаться вниз."
+    ],
+    "avoid": "Скручивание таза в сторону опорной ноги и перенос веса на носок.",
+    "alt": "Двуногий ягодичный мост с пола 4×15 с паузой 2 сек",
+    "ytQuery": "b stance glute bridge hip thrust form"
+  },
+  "sl_bridge_march": {
+    "name": "Ягодичный мост с шагом (Bridge March)",
+    "equipment": "Коврик",
+    "muscles": [
+      "Ягодицы",
+      "Стабилизаторы таза",
+      "Задняя цепь"
+    ],
+    "tempo": "Контролируемо, пауза 1–2с",
+    "painWatch": "Поясница и таз: таз не должен «проваливаться» при отрыве ноги",
+    "checklist": [
+      "Выйдите в ровный ягодичный мост, зафиксируйте рёбра и таз.",
+      "Медленно оторвите одну стопу и подтяните колено к 90°, не опуская таз ни на сантиметр.",
+      "Плавно верните стопу и смените сторону, сохраняя давление пяткой опорной ноги."
+    ],
+    "avoid": "Быстрое перебирание ногами с раскачкой таза влево-вправо.",
+    "alt": "Классический ягодичный мост с паузой 2 сек 3×15",
+    "ytQuery": "glute bridge march exercise proper form"
+  },
+  "landmine_press_hk": {
+    "name": "Жим грифа в мине (Half-Kneeling Landmine Press)",
+    "equipment": "Гриф + мина (Landmine)",
+    "muscles": [
+      "Передняя и средняя дельта",
+      "Зубчатые",
+      "Кор",
+      "Трицепс"
+    ],
+    "tempo": "2-0-1 (контроль вниз)",
+    "painWatch": "Сгиб левой руки и кисть: держите гриф по оси предплечья, без скручивания",
+    "checklist": [
+      "Опуститесь на колено со стороны рабочей руки, напрягите ягодицу задней ноги.",
+      "Стартуйте от уровня плеча, локоть слегка впереди корпуса (под 30–45°).",
+      "Жмите вверх и слегка вперёд по дуге, в верхней точке мягко дотянитесь лопаткой."
+    ],
+    "avoid": "Отклонение корпуса назад с прогибом поясницы и залом кисти назад.",
+    "alt": "Жим гантели сидя нейтральным хватом с опорой спины 4×10",
+    "ytQuery": "half kneeling landmine press proper form"
+  },
+  "sled_push": {
+    "name": "Толкание саней (Sled Push)",
+    "equipment": "Сани (Prowler / Sled)",
+    "muscles": [
+      "Квадрицепсы",
+      "Ягодицы",
+      "Икры",
+      "Кор"
+    ],
+    "tempo": "Мощный ровный шаг",
+    "painWatch": "Поясница: ровная линия от головы до пятки; кисти: высокий или прямой хват",
+    "checklist": [
+      "Наклон корпуса около 45°, руки прямые или полусогнутые у корпуса (как комфортнее кисти).",
+      "Напрягите кор, не позволяйте пояснице прогибаться при толчке.",
+      "Делайте плотные короткие шаги с полным доталкиванием через переднюю часть стопы."
+    ],
+    "avoid": "Чрезмерно тяжёлый вес, при котором округляется спина и шаги превращаются в рывки.",
+    "alt": "Зашагивания на тумбу 40 см без веса 4×10/ногу",
+    "ytQuery": "sled push proper form technique"
+  },
+  "sled_drag": {
+    "name": "Обратная тяга саней (Backward Sled Drag)",
+    "equipment": "Сани + ремень/стропы",
+    "muscles": [
+      "Квадрицепсы",
+      "Коленный сустав (реабилитация)",
+      "Ягодицы"
+    ],
+    "tempo": "Непрерывный шаг",
+    "painWatch": "Поясница 0/10: полная разгрузка позвоночника; стропы можно держать на поясе",
+    "checklist": [
+      "Слегка отклонитесь назад на натянутых стропах, грудь поднята, руки прямые.",
+      "Шагайте назад с носка на пятку, каждый раз полностью разгибая колено.",
+      "Держите равномерное натяжение без подёргиваний руками."
+    ],
+    "avoid": "Тяга руками с рывками и сгибание корпуса вперёд.",
+    "alt": "BikeErg на повышенном сопротивлении 4×45с / 45с отдых",
+    "ytQuery": "backward sled drag knees over toes form"
+  },
+  "farmer_carry": {
+    "name": "Прогулка фермера (нейтральный хват)",
+    "equipment": "2 гири или гантели",
+    "muscles": [
+      "Хват и предплечья",
+      "Трапеции",
+      "Кор",
+      "Стабилизаторы таза"
+    ],
+    "tempo": "Уверенный ровный шаг",
+    "painWatch": "Левая кисть и сгиб руки 0/10: кисть строго прямая, без пронации; поясница нейтральна",
+    "checklist": [
+      "Поднимайте снаряды с прямой спиной (или с невысокой тумбы, чтобы беречь поясницу).",
+      "Опустите и раскройте плечи, соберите рёбра, держите гири чуть в стороне от бёдер.",
+      "Идите ровным коротким шагом без раскачивания корпуса из стороны в сторону."
+    ],
+    "avoid": "Подъём тяжёлых гирь с пола круглой спиной и скручивание запястья внутрь.",
+    "alt": "Удержание блинов щипковым хватом (Plate Pinch) 4×30 сек",
+    "ytQuery": "farmers carry proper form posture"
+  },
+  "suitcase_carry": {
+    "name": "Односторонняя прогулка (Suitcase Carry)",
+    "equipment": "1 гиря или гантель",
+    "muscles": [
+      "Косые мышцы (антилатеральный наклон)",
+      "Хват",
+      "Средняя ягодичная"
+    ],
+    "tempo": "Медленный контролируемый шаг",
+    "painWatch": "Поясница и кисть 0/10: не наклоняйтесь в сторону груза",
+    "checklist": [
+      "Держите одну гирю в руке нейтральным хватом, свободная рука слегка отведена для баланса.",
+      "Выровняйте линию плеч и таза строго параллельно полу — как будто несёте вес в обеих руках.",
+      "Дышите ровно, напрягая боковую стенку кора с противоположной стороны."
+    ],
+    "avoid": "Перекос плеча вниз к гире или компенсаторный наклон корпуса в противоположную сторону.",
+    "alt": "Симметричная прогулка фермера 3×30 м",
+    "ytQuery": "suitcase carry core exercise proper form"
+  },
+  "plate_pinch": {
+    "name": "Щипковое удержание блинов (Plate Pinch)",
+    "equipment": "Гладкие блины 5–10 кг",
+    "muscles": [
+      "Кисть",
+      "Большой палец",
+      "Предплечья"
+    ],
+    "tempo": "Статика 30–45 сек",
+    "painWatch": "Сгиб левой руки 0/10: рука прямая вдоль бедра, без сгибания локтя и супинации",
+    "checklist": [
+      "Сложите два блина гладкими сторонами наружу (или возьмите один тяжёлый блин щипком).",
+      "Держите запястье строго нейтрально по оси предплечья, плечи опущены.",
+      "Контролируйте ровное дыхание, заканчивайте подход за 3–5 сек до раскрытия пальцев."
+    ],
+    "avoid": "Сгибание руки в локте и «подкручивание» кисти внутрь, когда хват устаёт.",
+    "alt": "Нейтральное удержание гантелей в опущенных руках 4×35 сек",
+    "ytQuery": "plate pinch grip hold exercise form"
+  },
+  "band_pull_aparts": {
+    "name": "Разведение резины (Band Pull-Aparts)",
+    "equipment": "Лёгкая/средняя резина",
+    "muscles": [
+      "Задние дельты",
+      "Ромбовидные",
+      "Нижние трапеции"
+    ],
+    "tempo": "2-1-2",
+    "painWatch": "Кисти нейтрально/ладони вверх без напряжения в сгибе локтя",
+    "checklist": [
+      "Руки прямые на уровне груди, плечи опущены от ушей, рёбра не выпячивать.",
+      "Растягивайте резину к груди, сводя лопатки вместе и слегка вниз.",
+      "Задержитесь на 1 сек в точке касания груди и плавно верните руки обратно."
+    ],
+    "avoid": "Пожимание плечами к ушам и прогиб поясницы при растяжении резины.",
+    "alt": "Сведение лопаток стоя у стены 3×15",
+    "ytQuery": "band pull aparts proper form posture"
+  },
+  "pallof_press": {
+    "name": "Жим Паллофа (Pallof Press)",
+    "equipment": "Резина на стойке или блок",
+    "muscles": [
+      "Кор (антиротация)",
+      "Косые мышцы",
+      "Ягодицы"
+    ],
+    "tempo": "2-2-2 (пауза 2с спереди)",
+    "painWatch": "Поясница 0/10: абсолютная неподвижность таза и корпуса",
+    "checklist": [
+      "Встаньте боком к стойке, натяните резину у центра груди, колени слегка мягкие.",
+      "На выдохе выжмите руки строго прямо перед собой, не давая резине скрутить корпус.",
+      "Удерживайте прямые руки 2 сек впереди, затем плавно верните к груди."
+    ],
+    "avoid": "Смещение рук в сторону стойки и поворот таза вслед за резиной.",
+    "alt": "Боковая планка с колен 3×30 сек/стор",
+    "ytQuery": "pallof press anti rotation core form"
+  },
+  "chest_supported_row": {
+    "name": "Тяга гантелей с опорой груди на скамью",
+    "equipment": "Наклонная скамья 30–45°, гантели",
+    "muscles": [
+      "Широчайшие",
+      "Ромбовидные",
+      "Средняя трапеция",
+      "Задняя дельта"
+    ],
+    "tempo": "3-1-1 (пауза 1с наверху)",
+    "painWatch": "Поясница полностью разгружена; хват строго нейтральный (ладони друг к другу)",
+    "checklist": [
+      "Плотно прижмите грудь и верх живота к наклонной скамье, шея нейтральна.",
+      "Тяните гантели к нижним рёбрам/тазу, ведя локти вдоль корпуса (не разводя в стороны).",
+      "Зафиксируйте сведение лопаток на 1 сек, затем опускайте 3 сек до полного вытяжения."
+    ],
+    "avoid": "Отрыв груди от скамьи с рывком спиной и вращение кисти во время тяги.",
+    "alt": "Тяга резины сидя нейтральной рукоятью 4×15",
+    "ytQuery": "chest supported dumbbell row neutral grip form"
+  },
+  "db_floor_press": {
+    "name": "Жим гантелей с пола (нейтральный хват)",
+    "equipment": "Гантели, коврик",
+    "muscles": [
+      "Грудные",
+      "Трицепс",
+      "Передняя дельта"
+    ],
+    "tempo": "2-1-1 (касание локтями)",
+    "painWatch": "Кисти строго вертикально (нейтральный хват); поясница стабильна на полу",
+    "checklist": [
+      "Лягте на пол, колени согнуты, стопы плотно упираются в пол, ладони смотрят друг на друга.",
+      "Опускайте локти под углом ~45° к корпусу до лёгкого касания пола (пауза 1 сек).",
+      "Мощно выжмите вверх, не сводя плечи вперёд и не отрывая лопатки."
+    ],
+    "avoid": "Отбивание локтей от пола и разведение локтей строго под 90°.",
+    "alt": "Отжимания от высокой тумбы на параллетах (нейтральный хват) 4×10",
+    "ytQuery": "neutral grip dumbbell floor press proper form"
+  },
+  "split_squat": {
+    "name": "Сплит-присед (контроль таза)",
+    "equipment": "Собственный вес / 1 гантель",
+    "muscles": [
+      "Квадрицепсы",
+      "Ягодицы",
+      "Средняя ягодичная"
+    ],
+    "tempo": "3-1-1 (3с спуск)",
+    "painWatch": "Поясница 0/10 и правый таз: опора рукой о стойку допустима для идеального контроля",
+    "checklist": [
+      "Встаньте в разножку на ширине таза (как по рельсам, не по одной линии).",
+      "Опускайтесь вертикально вниз за 3 сек, удерживая корпус ровным и вес на всей передней стопе.",
+      "Толкнитесь передней пяткой вверх, не позволяя колену заваливаться внутрь."
+    ],
+    "avoid": "Завал переднего колена внутрь и сильный прогиб поясницы в нижней точке.",
+    "alt": "B-Stance ягодичный мост 3×10/ногу",
+    "ytQuery": "split squat proper form technique"
+  },
+  "step_up_low": {
+    "name": "Зашагивания на тумбу 40–50 см (Step-Ups)",
+    "equipment": "Тумба 40–50 см, опц. гантели",
+    "muscles": [
+      "Ягодицы",
+      "Квадрицепсы",
+      "Баланс таза"
+    ],
+    "tempo": "3-0-1 (медленный спуск 3с)",
+    "painWatch": "Поясница нейтральна; не отталкивайтесь нижней ногой с прыжком",
+    "checklist": [
+      "Поставьте рабочую стопу полностью на тумбу, слегка наклоните корпус вперёд от таза.",
+      "Поднимитесь строго усилием верхней ноги (нижнюю держите с носком на себя, без толчка).",
+      "Спускайтесь вниз максимально плавно за 3 сек, контролируя линию колена."
+    ],
+    "avoid": "Прыжковый толчок задней ногой и падение вниз без эксцентрического контроля.",
+    "alt": "Сплит-присед без веса с опорой рукой 3×10/ногу",
+    "ytQuery": "controlled box step up glute form"
+  },
+  "goblet_box_squat": {
+    "name": "Присед на тумбу с гантелью (Goblet Box Squat)",
+    "equipment": "Тумба (параллель), 1 гантель",
+    "muscles": [
+      "Квадрицепсы",
+      "Ягодицы",
+      "Кор"
+    ],
+    "tempo": "3-1-1 (касание тумбы)",
+    "painWatch": "Поясница 0/10: используйте умеренный вес и садитесь до контролируемого касания, без «плюха»",
+    "checklist": [
+      "Держите гантель вертикально у груди, локти вниз, рёбра собраны.",
+      "Отводите таз назад и вниз за 3 сек, разводя колени по линии носков.",
+      "Коснитесь тумбы (не расслабляя кор и спину), сделайте паузу 1 сек и встаньте."
+    ],
+    "avoid": "Плюханье на тумбу с расслаблением спины и «клевком» таза (butt wink).",
+    "alt": "Толкание саней (Sled Push) 4×20 м",
+    "ytQuery": "goblet box squat proper form"
+  },
+  "side_plank_clam": {
+    "name": "Боковая планка (с колен / прямая / + Clamshell)",
+    "equipment": "Коврик, опц. мини-лента",
+    "muscles": [
+      "Средняя ягодичная",
+      "Косые мышцы кора",
+      "Квадратная мышца поясницы"
+    ],
+    "tempo": "Статика 30–45с или 2-1-2",
+    "painWatch": "Поясница и плечо 0/10: локоть строго под плечевым суставом",
+    "checklist": [
+      "Выстройте тело в одну прямую линию от ушей через таз до коленей/стоп.",
+      "Оттолкнитесь предплечьем от пола, активно толкая таз вперёд и вверх.",
+      "В варианте Clamshell плавно поднимайте верхнее колено, не разворачивая таз назад."
+    ],
+    "avoid": "Провисание таза вниз и заваливание верхнего плеча вперёд.",
+    "alt": "Отведение бедра лёжа на боку (Clamshell) с лентой 3×15/стор",
+    "ytQuery": "side plank clamshell glute medius form"
+  },
+  "copenhagen_knee": {
+    "name": "Копенгагенская планка (с колена)",
+    "equipment": "Скамья или невысокая тумба",
+    "muscles": [
+      "Приводящие мышцы бедра",
+      "Кор",
+      "Стабилизаторы таза"
+    ],
+    "tempo": "Статика 20–25 сек/стор",
+    "painWatch": "Пах и внутренняя сторона колена 0/10: начинайте с короткого рычага (опора коленом)",
+    "checklist": [
+      "Верхнее колено и голень лежат на скамье, нижний локоть строго под плечом.",
+      "Поднимите таз в прямую линию и оторвите нижнюю ногу от пола на пару сантиметров.",
+      "Держите ровное дыхание и напряжённый кор 20–25 сек на каждую сторону."
+    ],
+    "avoid": "Слишком длинный рычаг (упор стопой) при неготовности приводящих и перекос таза.",
+    "alt": "Изометрическое сжатие мяча/подушки коленями лёжа на спине 3×30 сек",
+    "ytQuery": "short lever copenhagen plank proper form"
+  },
+  "bird_dog": {
+    "name": "Bird-Dog с паузой 3 сек",
+    "equipment": "Коврик",
+    "muscles": [
+      "Разгибатели спины (изометрия)",
+      "Ягодицы",
+      "Глубокий кор"
+    ],
+    "tempo": "2-3-2 (пауза 3с)",
+    "painWatch": "Поясница 0/10: ногу тянуть назад, а не вверх",
+    "checklist": [
+      "Встаньте на четвереньки: ладони (или кулаки для нейтральной кисти) под плечами, колени под тазом.",
+      "На выдохе вытяните противоположную руку вперёд и пятку назад до уровня таза.",
+      "Замрите на 3 сек, представляя стакан воды на пояснице, и плавно вернитесь."
+    ],
+    "avoid": "Задирание ноги выше горизонтали с прогибом поясницы и завалом таза.",
+    "alt": "Bird-Dog: вытягивать только ногу, обе руки остаются на полу",
+    "ytQuery": "bird dog exercise mcgill proper form"
+  },
+  "wall_slides": {
+    "name": "Скольжение руками по стене (Wall Slides)",
+    "equipment": "Стена",
+    "muscles": [
+      "Нижние трапеции",
+      "Передняя зубчатая",
+      "Мобильность плеч"
+    ],
+    "tempo": "3-1-3",
+    "painWatch": "Поясница: не отрывайте рёбра от стены, чтобы поднять руки выше",
+    "checklist": [
+      "Встаньте спиной к стене, стопы на полшага вперёд, поясница и затылок прижаты.",
+      "Прижмите предплечья и тыльную сторону кистей к стене (позиция «W»).",
+      "Медленно скользите руками вверх в «Y» ровно до той точки, где поясница ещё прижата."
+    ],
+    "avoid": "Отрыв поясницы и прогиб в спине при движении рук вверх.",
+    "alt": "Prone Y-T-W лёжа на животе с минимальной амплитудой 3×8",
+    "ytQuery": "wall slides shoulder mobility proper form"
+  },
+  "couch_stretch": {
+    "name": "Couch Stretch + дыхание 90/90",
+    "equipment": "Стена или тумба + коврик под колено",
+    "muscles": [
+      "Сгибатели бедра (подвздошно-поясничная)",
+      "Квадрицепс"
+    ],
+    "tempo": "Удержание 90–120 сек/ногу",
+    "painWatch": "Поясница 0/10: вытяжение создаётся подкручиванием таза, а не прогибом спины",
+    "checklist": [
+      "Заднее колено на мягком коврике у стены/тумбы, передняя стопа впереди под 90°.",
+      "Сожмите ягодицу задней ноги и подкрутите таз (задний наклон) — сразу почувствуете тягу спереди.",
+      "Дышите глубоко носом с длинным выдохом; не старайтесь сразу прижать спину к стене."
+    ],
+    "avoid": "Уход в сильный поясничный прогиб ради вертикального корпуса.",
+    "alt": "Растяжка сгибателей бедра в выпаде с колена (Half-Kneeling Hip Flexor Stretch) 2×60с",
+    "ytQuery": "couch stretch hip flexor proper form"
+  },
+  "face_pull": {
+    "name": "Face Pull + внешняя ротация с резиной",
+    "equipment": "Резина на стойке или трос",
+    "muscles": [
+      "Задние дельты",
+      "Вращательная манжета плеча",
+      "Средняя трапеция"
+    ],
+    "tempo": "2-2-2",
+    "painWatch": "Кисти и локти 0/10: тяните мягко, без избыточного веса",
+    "checklist": [
+      "Закрепите резину на уровне лба, возьмитесь нейтрально большими пальцами к себе.",
+      "Тяните руки ко лбу/ушам, разводя кисти шире локтей (внешняя ротация).",
+      "Удержите паузу 2 сек с раскрытой грудью и плавно верните руки вперёд."
+    ],
+    "avoid": "Отклонение корпуса назад и подъём плеч к ушам.",
+    "alt": "Band Pull-Aparts 4×15",
+    "ytQuery": "resistance band face pull external rotation form"
+  },
+  "kb_bottoms_up": {
+    "name": "Гиря дном вверх (Bottoms-Up Hold / Press)",
+    "equipment": "Лёгкая гиря (8–12 кг)",
+    "muscles": [
+      "Вращательная манжета",
+      "Стабилизаторы плеча",
+      "Хват"
+    ],
+    "tempo": "Статика 20с или медленный жим 3-1-2",
+    "painWatch": "КРИТИЧНО: выполнять ТОЛЬКО если левая кисть и сгиб руки строго 0/10!",
+    "checklist": [
+      "Сожмите рукоять максимально плотно, выстройте кулак строго вертикально над локтем.",
+      "Локоть под углом 90° слегка впереди корпуса, плечо «упаковано» вниз.",
+      "Удерживайте баланс гири 20 сек или выполните медленный контролируемый жим."
+    ],
+    "avoid": "Залом запястья назад и слишком тяжёлая гиря, заставляющая ловить баланс рывком.",
+    "alt": "Нейтральный жим гантели сидя 3×12/руку",
+    "ytQuery": "bottoms up kettlebell hold press proper form"
+  },
+  "stir_the_pot": {
+    "name": "Планка с предплечий (пол или фитбол)",
+    "equipment": "Коврик или фитбол",
+    "muscles": [
+      "Прямая и поперечная мышцы живота",
+      "Ягодицы",
+      "Зубчатые"
+    ],
+    "tempo": "Статика 35–45 сек",
+    "painWatch": "Поясница 0/10: при первом признаке провисания сразу завершите подход",
+    "checklist": [
+      "Локти строго под плечами, кисти нейтрально (без опоры на разогнутое запястье).",
+      "Сожмите ягодицы и слегка подкрутите таз, отталкиваясь предплечьями вверх.",
+      "На фитболе можно добавить микро-круги локтями, сохраняя корпус каменным."
+    ],
+    "avoid": "Провал поясницы вниз и поднятие таза «домиком».",
+    "alt": "Dead Bug медленный 3×10/стор",
+    "ytQuery": "stir the pot stability ball plank form"
+  },
+  "scap_pushup": {
+    "name": "Лопаточные отжимания от тумбы (Scapular Push-Ups)",
+    "equipment": "Тумба / параллеты",
+    "muscles": [
+      "Передняя зубчатая",
+      "Стабилизаторы лопаток",
+      "Кор"
+    ],
+    "tempo": "2-1-2",
+    "painWatch": "Кисть: держитесь за край тумбы или параллеты нейтральным хватом (0/10)",
+    "checklist": [
+      "Упор руками на высокую тумбу/параллеты, руки абсолютно прямые в локтях, кор собран.",
+      "Плавно сведите лопатки вместе, позволяя груди слегка провалиться вниз.",
+      "Мощно вытолкните себя вверх, разводя лопатки максимально широко."
+    ],
+    "avoid": "Сгибание локтей и провисание поясницы во время движения.",
+    "alt": "Band Pull-Aparts 2×15",
+    "ytQuery": "incline scapular push ups proper form"
+  },
+  "monster_walk": {
+    "name": "Боковая проходка с лентой (Monster / Lateral Walk)",
+    "equipment": "Мини-лента",
+    "muscles": [
+      "Средняя и малая ягодичные",
+      "Стабилизаторы колена"
+    ],
+    "tempo": "Медленный контролируемый шаг",
+    "painWatch": "Правая ягодичная 0/10: не используйте чрезмерно тугую ленту",
+    "checklist": [
+      "Наденьте ленту над коленями (проще) или на щиколотки (сложнее), примите лёгкий полуприсед.",
+      "Стопы строго параллельно вперёд, корпус стабильный без раскачки.",
+      "Делайте контролируемые шаги вбок, сохраняя постоянное натяжение ленты."
+    ],
+    "avoid": "Переваливание плечами из стороны в сторону и разворот носков наружу.",
+    "alt": "Ягодичный мост без веса 2×12",
+    "ytQuery": "mini band lateral monster walk proper form"
+  },
+  "erg_mix_wod": {
+    "name": "Безопасный Open Gym комплекс (Erg + Мост + Сани + Фермер)",
+    "equipment": "BikeErg, Сани, Гири/Гантели",
+    "muscles": [
+      "Всё тело",
+      "Выносливость",
+      "Кор",
+      "Хват"
+    ],
+    "tempo": "Устойчивый темп RPE 7.5–8",
+    "painWatch": "Правило 0/10 на каждом круге: при усталости сбавьте темп, не жертвуйте спиной",
+    "checklist": [
+      "Начните первые 2 круга с запасом (~75% усилия), чтобы удержать ровные сплиты.",
+      "На переходе от BikeErg к мосту и саням делайте 2 глубоких выдоха для контроля кора.",
+      "Запишите точное число раундов и повторений в дневник для оценки прогресса за 4 недели."
+    ],
+    "avoid": "Стартовый спринт на 1-м круге, после которого «плывёт» техника на санях и прогулке.",
+    "alt": "EMOM 16 мин: BikeErg / Ягодичный мост / Планка / Отдых",
+    "ytQuery": "crossfit pacing strategy amrap erg sled"
+  }
+};
+
     // ==================== 4-WEEK SAFE OPEN GYM PLAN (15 SESSIONS) ====================
-    // 22.12.2026 - 17.01.2027 | No heavy axial lumbar load, no kipping/hanging, no loaded wrist pronation.
     const DEFAULT_PLAN = [
-      // WEEK 1 (Holiday adapted: 2 Gym + 1 Home)
+  {
+    "id": "w1d1",
+    "week": 1,
+    "num": 1,
+    "date": "2026-12-22",
+    "dayName": "Вт",
+    "title": "Н1Д1 • Кор, Ягодицы и Таз + Аэробная база",
+    "type": "Open Gym",
+    "duration": "65 мин",
+    "muscles": "Кор, ягодицы, задняя поверхность бедра, плечи",
+    "exercises": [
       {
-        id: 'w1d1', week: 1, num: 1, date: '2026-12-22', dayName: 'Вт',
-        title: 'Н1Д1 • Кор, Ягодицы и Таз + Аэробная база',
-        type: 'Open Gym', duration: '65 мин',
-        muscles: 'Кор, ягодицы, задняя поверхность бедра, плечи',
-        exercises: [
-          { id: 'bike_wu', block: 'РАЗМИНКА', name: 'BikeErg в спокойном темпе + 90/90 таз', sets: 1, rx: '8 мин + 2×8/стор', rest: 45, demo: 'erg', cues: 'Плавный каденс 75–85 RPM, затем мягкая ротация таза без рывков.', alt: 'Легкий шаг на эллипсе / ходьба 8 мин + мягкие наклоны таза лежа' },
-          { id: 'dead_bug', block: 'КОР', name: 'Dead Bug с паузой и давлением в фитбол/руки', sets: 3, rx: '10/стор (пауза 2с)', rest: 60, demo: 'core', cues: 'Поясница плотно прижата к полу на всем выдохе. Движение медленное.', alt: 'Изометрический Dead Bug (только выпрямление ног по очереди)' },
-          { id: 'glute_bridge_band', block: 'ЯГОДИЦЫ', name: 'Ягодичный мост с лентой (пауза наверху)', sets: 4, rx: '12–15 повт (пауза 2с)', rest: 75, demo: 'bridge', cues: 'Ребра вниз, подкрутить таз, давить пятками в пол. Поясница нейтральна.', alt: 'Изометрический ягодичный мост 4×30 сек без дополнительного веса' },
-          { id: 'landmine_press_hk', block: 'ПЛЕЧИ', name: 'Жим грифа в мине (Half-Kneeling Landmine Press)', sets: 4, rx: '10/руку', rest: 75, demo: 'press', cues: 'Нейтральный хват без залома кисти. Ягодица задней ноги напряжена.', alt: 'Жим гантели нейтральным хватом сидя с опорой спины (легкий вес)' },
-          { id: 'sled_push', block: 'СИЛА / НОГИ', name: 'Толкание саней (Sled Push, умеренный вес)', sets: 5, rx: '20 м', rest: 90, demo: 'lunge', cues: 'Прямые руки или высокий хват, ровная спина, короткий мощный шаг.', alt: 'Зашагивания на невысокую тумбу 40 см без веса 4×10/ногу' },
-          { id: 'farmer_carry', block: 'ХВАТ / КОР', name: 'Прогулка фермера (нейтральный хват KB/DB)', sets: 4, rx: '30 м', rest: 75, demo: 'carry', cues: 'Плечи опущены и отведены назад, шаг ровный, кисть строго по оси предплечья.', alt: 'Статическое удержание блина щипковым хватом (Plate Pinch) 4×25 сек' }
-        ]
+        "id": "bike_wu",
+        "exKey": "bike_erg",
+        "block": "РАЗМИНКА",
+        "name": "BikeErg спокойный темп + 90/90 таз",
+        "sets": 1,
+        "rx": "8 мин + 2×8/стор",
+        "rest": 45
       },
       {
-        id: 'w1d2', week: 1, num: 2, date: '2026-12-23', dayName: 'Ср',
-        title: 'Н1Д2 • Плечи (нейтральный хват), Стабильность, BikeErg',
-        type: 'Open Gym', duration: '65 мин',
-        muscles: 'Плечи, верх спины, кор, квадрицепсы, хват',
-        exercises: [
-          { id: 'skierg_wu', block: 'РАЗМИНКА', name: 'SkiErg легкий темп + разведение резины (Band Pull-Aparts)', sets: 2, rx: '3 мин + 15 повт', rest: 45, demo: 'erg', cues: 'Без резкого сгибания поясницы, длинный плавный гребок.', alt: 'BikeErg 6 мин + круги плечами с ПВХ-трубкой' },
-          { id: 'pallof_press', block: 'КОР', name: 'Жим Паллофа с резиной (антиротация)', sets: 3, rx: '12/стор (пауза 2с)', rest: 60, demo: 'core', cues: 'Таз и плечи зафиксированы, сопротивляйтесь скручиванию корпуса.', alt: 'Боковая планка с колен 3×30 сек/стор' },
-          { id: 'chest_supported_row', block: 'СПИНА', name: 'Тяга гантелей с опорой груди на наклонную скамью', sets: 4, rx: '12 повт (нейтральный хват)', rest: 75, demo: 'press', cues: 'Полная разгрузка поясницы, кисть строго нейтральна (ладони друг к другу).', alt: 'Тяга резины к поясу сидя с нейтральной рукоятью 4×15' },
-          { id: 'split_squat_bw', block: 'НОГИ / ТАЗ', name: 'Сплит-присед с опорой рукой (контроль таза)', sets: 3, rx: '10/ногу', rest: 75, demo: 'lunge', cues: 'Вертикальный корпус, колено по линии стопы, плавный спуск 3 сек.', alt: 'Ягодичный мост на одной ноге (опора пяткой на пол) 3×8/ногу' },
-          { id: 'side_plank_clam', block: 'ЯГОДИЦЫ / КОР', name: 'Боковая планка с колен + отведение бедра (Clamshell)', sets: 3, rx: '10/стор', rest: 60, demo: 'core', cues: 'Фокус на среднюю ягодичную, без провала в пояснице.', alt: 'Отведение бедра лежа на боку (Clamshell) с мягкой лентой 3×15/стор' },
-          { id: 'bike_intervals_1', block: 'КОНДИЦИЯ', name: 'BikeErg интервалы Zone 2–3', sets: 5, rx: '2 мин работа / 1 мин легко', rest: 60, demo: 'erg', cues: 'Ровное дыхание, RPE 7/10, без закисления.', alt: 'Ровный BikeErg 15 мин в разговорном темпе' }
-        ]
+        "id": "dead_bug",
+        "exKey": "dead_bug",
+        "block": "КОР",
+        "name": "Dead Bug с паузой 2с",
+        "sets": 3,
+        "rx": "10/стор",
+        "rest": 60
       },
       {
-        id: 'w1d3', week: 1, num: 3, date: '2026-12-26', dayName: 'Сб/Вс',
-        title: 'Н1Д3 • Домашняя сессия: Мобильность таза + Кор',
-        type: 'Home Session', duration: '40 мин',
-        muscles: 'Мобильность таза, кор, ягодицы, осанка',
-        exercises: [
-          { id: 'cat_cow_9090', block: 'МОБИЛЬНОСТЬ', name: 'Кошка-корова + 90/90 перекаты таза', sets: 3, rx: '8 + 8/стор', rest: 45, demo: 'bridge', cues: 'Движение строго в безболезненной амплитуде 0/10.', alt: 'Мягкие наклоны таза лежа на спине 3×12' },
-          { id: 'bird_dog', block: 'КОР', name: 'Bird-Dog с паузой 3 сек', sets: 3, rx: '8/стор', rest: 60, demo: 'core', cues: 'Не задирайте ногу высоко, тяните пятку назад, поясница не прогибается.', alt: 'Bird-Dog: вытягивать только ногу, руки на полу 3×10/стор' },
-          { id: 'sl_bridge_iso', block: 'ЯГОДИЦЫ', name: 'Ягодичный мост с шагом (Bridge March)', sets: 3, rx: '10 шагов/ногу', rest: 60, demo: 'bridge', cues: 'Таз не опускается при отрыве стопы. Темп контролируемый.', alt: 'Классический ягодичный мост 3×15 с паузой 2 сек' },
-          { id: 'wall_slides', block: 'ПЛЕЧИ', name: 'Скольжение руками по стене (Wall Slides)', sets: 3, rx: '12 повт', rest: 45, demo: 'press', cues: 'Поясница прижата к стене, ребра опущены, лопатки двигаются вверх.', alt: 'Сведение лопаток лежа на животе (Prone Y-T-W) 3×8' },
-          { id: 'couch_stretch', block: 'ЗАМИНКА', name: 'Couch Stretch + дыхание 90/90', sets: 2, rx: '90с/ногу + 2 мин', rest: 30, demo: 'lunge', cues: 'Подкрутить таз, мягкое вытяжение передней поверхности бедра.', alt: 'Выпад на колене с мягким подкручиванием таза 2×60с/ногу' }
-        ]
-      },
-
-      // WEEK 2 (4 Gym sessions: Mon 28.12, Wed 30.12, Sat 02.01, Sun 03.01)
-      {
-        id: 'w2d1', week: 2, num: 4, date: '2026-12-28', dayName: 'Пн',
-        title: 'Н2Д1 • Ягодичный мост, Односторонние ноги и Хват',
-        type: 'Open Gym', duration: '70 мин',
-        muscles: 'Ягодицы, бедра, кор, хват',
-        exercises: [
-          { id: 'bike_wu_2', block: 'РАЗМИНКА', name: 'BikeErg + World’s Greatest Stretch (мягко)', sets: 1, rx: '8 мин + 5/стор', rest: 45, demo: 'erg', cues: 'Разогрев суставов до легкой испарины.', alt: 'BikeErg 8 мин + перекаты стоп и таза' },
-          { id: 'hip_thrust_bench', block: 'ЯГОДИЦЫ', name: 'Ягодичный мост с опорой спины на скамью (DB/блин)', sets: 4, rx: '12 повт (темп 2-2-1)', rest: 90, demo: 'bridge', cues: 'Подбородок слегка прижат, взгляд вперед, полное разгибание таза без прогиба поясницы.', alt: 'Ягодичный мост с пола с блином на бедрах 4×15' },
-          { id: 'step_up_low', block: 'НОГИ', name: 'Зашагивания на тумбу 40–50 см (контроль спуска)', sets: 4, rx: '10/ногу', rest: 75, demo: 'lunge', cues: 'Толчок рабочей пяткой, медленный спуск 3 сек. Вес — нейтральные гантели по бокам.', alt: 'Сплит-присед с собственным весом 3×10/ногу' },
-          { id: 'dead_bug_band', block: 'КОР', name: 'Dead Bug с натяжением резины руками', sets: 3, rx: '10/стор', rest: 60, demo: 'core', cues: 'Резина зацеплена за стойку — включает широчайшие и стабилизирует поясницу.', alt: 'Классический Dead Bug 3×10/стор' },
-          { id: 'plate_pinch', block: 'ХВАТ', name: 'Удержание блинов щипковым хватом (Plate Pinch)', sets: 4, rx: '30–40 сек', rest: 60, demo: 'carry', cues: 'Кисть прямая, без скручивания. Подберите вес под 30+ сек уверенного удержания.', alt: 'Прогулка фермера с нейтральной ручкой 4×30 м' },
-          { id: 'erg_emom_12', block: 'КОНДИЦИЯ', name: 'EMOM 12 мин: BikeErg (12–15 кал) / Пауза', sets: 6, rx: 'Чет: BikeErg • Нечет: Планк 30с', rest: 60, demo: 'erg', cues: 'Держите запас 15–20 сек внутри каждой минуты.', alt: 'Ровный BikeErg 12 мин (RPE 7)' }
-        ]
+        "id": "glute_bridge_band",
+        "exKey": "glute_bridge_band",
+        "block": "ЯГОДИЦЫ",
+        "name": "Ягодичный мост с лентой (пауза 2с)",
+        "sets": 4,
+        "rx": "12–15 повт",
+        "rest": 75
       },
       {
-        id: 'w2d2', week: 2, num: 5, date: '2026-12-30', dayName: 'Ср',
-        title: 'Н2Д2 • Плечи, Спина без осевой нагрузки, Антиротация',
-        type: 'Open Gym', duration: '70 мин',
-        muscles: 'Плечи, широчайшие, ромбовидные, кор',
-        exercises: [
-          { id: 'skierg_band_2', block: 'РАЗМИНКА', name: 'SkiErg + Face Pull с резиной', sets: 2, rx: '4 мин + 15 повт', rest: 45, demo: 'erg', cues: 'Локти на уровне плеч, контроль лопаток.', alt: 'BikeErg 6 мин + разведение резины 2×15' },
-          { id: 'db_neutral_floor_press', block: 'ЖИМ', name: 'Жим гантелей с пола (нейтральный хват)', sets: 4, rx: '10–12 повт', rest: 75, demo: 'press', cues: 'Локти под 45°, поясница на полу, запястье строго вертикально.', alt: 'Отжимания от высокой опоры / тумбы на параллетах (нейтральный хват) 4×10' },
-          { id: 'chest_row_2', block: 'ТЯГА', name: 'Тяга гантелей с опорой груди на скамью (пауза наверху)', sets: 4, rx: '10–12 повт', rest: 75, demo: 'press', cues: 'Пауза 1 сек в верхней точке, локти вдоль корпуса.', alt: 'Тяга резины сидя нейтральным хватом 4×15' },
-          { id: 'landmine_press_2', block: 'ПЛЕЧИ', name: 'Жим грифа в мине стоя на одном колене', sets: 3, rx: '10/руку', rest: 75, demo: 'press', cues: 'Плавный жим по дуге, вверху легкая протракция лопатки.', alt: 'Боковые подъемы рук с легкими гантелями сидя 3×15' },
-          { id: 'pallof_iso', block: 'КОР', name: 'Жим Паллофа + удержание 15 сек на последнем повторе', sets: 3, rx: '10/стор + 15с', rest: 60, demo: 'core', cues: 'Никакого смещения корпуса в сторону стойки.', alt: 'Боковая планка 3×35 сек/стор' },
-          { id: 'sled_drag', block: 'КОНДИЦИЯ / НОГИ', name: 'Обратная тяга саней (Backward Sled Drag)', sets: 4, rx: '25 м', rest: 75, demo: 'lunge', cues: 'Отлично грузит квадрицепсы и бережет поясницу. Шаг с носка на пятку.', alt: 'BikeErg тяжелая передача 4×45 сек / 45 сек отдых' }
-        ]
+        "id": "landmine_press_hk",
+        "exKey": "landmine_press_hk",
+        "block": "ПЛЕЧИ",
+        "name": "Жим грифа в мине (Half-Kneeling)",
+        "sets": 4,
+        "rx": "10/руку",
+        "rest": 75
       },
       {
-        id: 'w2d3', week: 2, num: 6, date: '2027-01-02', dayName: 'Сб',
-        title: 'Н2Д3 • Кардио-движок (Erg Mix) + Стабильность таза',
-        type: 'Open Gym', duration: '65 мин',
-        muscles: 'Сердечно-сосудистая система, ягодицы, кор',
-        exercises: [
-          { id: 'mob_hip_w2', block: 'РАЗМИНКА', name: '90/90 таз + активация средней ягодичной с лентой', sets: 2, rx: '10 шагов вбок + 10 приседов', rest: 45, demo: 'bridge', cues: 'Монстр-волк с лентой над коленями, корпус ровный.', alt: 'Ягодичный мост без веса 2×12' },
-          { id: 'erg_mix_24', block: 'КОНДИЦИЯ', name: '3 раунда: 4 мин BikeErg + 3 мин SkiErg + 2 мин отдых', sets: 3, rx: '7 мин работа / 2 мин отдых', rest: 120, demo: 'erg', cues: 'Устойчивый темп RPE 7.5, следим за ровной поясницей на SkiErg.', alt: 'BikeErg 3×7 мин / 2 мин отдых' },
-          { id: 'copenhagen_knee', block: 'ТАЗ / КОР', name: 'Копенгагенская планка (укороченный рычаг с колена)', sets: 3, rx: '20–25 сек/стор', rest: 60, demo: 'core', cues: 'Укрепляет приводящие и стабилизирует таз. При дискомфорте — сразу стоп.', alt: 'Сжатие мяча/подушки коленями лежа на спине 3×30 сек' },
-          { id: 'suitcase_carry', block: 'ХВАТ / КОР', name: 'Односторонняя прогулка (Suitcase Carry)', sets: 3, rx: '25 м/руку', rest: 60, demo: 'carry', cues: 'Не заваливайтесь в сторону гири, плечи строго горизонтальны.', alt: 'Симметричная прогулка фермера 3×30 м' }
-        ]
+        "id": "sled_push",
+        "exKey": "sled_push",
+        "block": "СИЛА / НОГИ",
+        "name": "Толкание саней (Sled Push, умеренный вес)",
+        "sets": 5,
+        "rx": "20 м",
+        "rest": 90
       },
       {
-        id: 'w2d4', week: 2, num: 7, date: '2027-01-03', dayName: 'Вс',
-        title: 'Н2Д4 • Силовой контроль: Мост, Сани, Плечи, Мобильность',
-        type: 'Open Gym', duration: '65 мин',
-        muscles: 'Ягодицы, квадрицепсы, плечи, кор, хват',
-        exercises: [
-          { id: 'wu_w2d4', block: 'РАЗМИНКА', name: 'BikeErg 6 мин + лопаточные отжимания от тумбы', sets: 2, rx: '12 повт', rest: 45, demo: 'press', cues: 'Прямые руки, движение только за счет сведения/разведения лопаток.', alt: 'Разведение резины 2×15' },
-          { id: 'b_stance_bridge', block: 'ЯГОДИЦЫ', name: 'B-Stance ягодичный мост (акцент на одну ногу)', sets: 4, rx: '10/ногу', rest: 75, demo: 'bridge', cues: 'Опорная нога близко, вторая на пятке чуть дальше для баланса.', alt: 'Двуногий ягодичный мост 4×15' },
-          { id: 'goblet_box_squat_light', block: 'НОГИ', name: 'Присед на тумбу с гантелью у груди (легкий/средний)', sets: 4, rx: '10 повт (до касания)', rest: 90, demo: 'lunge', cues: 'Удерживайте гантель вертикально (нейтральный хват), поясница строго 0/10.', alt: 'Толкание саней 4×20 м' },
-          { id: 'kb_bottoms_up_hold', block: 'ПЛЕЧИ / ХВАТ', name: 'Статика / медленный жим гири дном вверх (легкая гиря)', sets: 3, rx: '20с удержание или 6 жимов/руку', rest: 60, demo: 'press', cues: 'Только если левая кисть и сгиб строго 0/10! Идеально для стабильности плеча.', alt: 'Нейтральный жим гантели сидя 3×12/руку' },
-          { id: 'stir_the_pot', block: 'КОР', name: 'Планка с предплечий на фитболе (или классика)', sets: 3, rx: '35–45 сек', rest: 60, demo: 'core', cues: 'Ягодицы сжаты, таз не провисает.', alt: 'Dead Bug медленный 3×10/стор' }
-        ]
-      },
-
-      // WEEK 3 (Standard: Tue 05.01, Thu 07.01, Sat 09.01, Sun 10.01)
-      {
-        id: 'w3d1', week: 3, num: 8, date: '2027-01-05', dayName: 'Вт',
-        title: 'Н3Д1 • Прогрессия: Hip Thrust, Сани, Landmine, Фермер',
-        type: 'Open Gym', duration: '70 мин',
-        muscles: 'Ягодицы, бедра, плечи, кор, хват',
-        exercises: [
-          { id: 'wu_w3d1', block: 'РАЗМИНКА', name: 'BikeErg + 90/90 таз + Clamshell с лентой', sets: 2, rx: '6 мин + 12/стор', rest: 45, demo: 'bridge', cues: 'Активация ягодичных до начала силовой части.', alt: 'BikeErg 6 мин + легкий ягодичный мост 2×12' },
-          { id: 'hip_thrust_w3', block: 'ЯГОДИЦЫ', name: 'Ягодичный мост со скамьи (прогрессия веса)', sets: 4, rx: '10–12 повт (пауза 2с)', rest: 90, demo: 'bridge', cues: 'Плавно добавьте вес при 0/10 в пояснице.', alt: 'B-Stance ягодичный мост с пола 4×12/ногу' },
-          { id: 'landmine_press_w3', block: 'ПЛЕЧИ', name: 'Жим грифа в мине (Half-Kneeling, +2.5–5 кг)', sets: 4, rx: '8–10/руку', rest: 75, demo: 'press', cues: 'Контроль ребер, не отклоняйтесь назад.', alt: 'Жим гантелей с пола нейтральным хватом 4×10' },
-          { id: 'sled_push_heavy', block: 'СИЛА / НОГИ', name: 'Толкание саней (Sled Push, плотный вес)', sets: 6, rx: '20 м', rest: 90, demo: 'lunge', cues: 'Сильная опора ногами, без округления поясницы.', alt: 'Зашагивания на тумбу с гантелями 4×10/ногу' },
-          { id: 'farmer_carry_w3', block: 'ХВАТ / КОР', name: 'Прогулка фермера (увеличенная дистанция)', sets: 4, rx: '40 м', rest: 75, demo: 'carry', cues: 'Нейтральный хват, ровный темп, не раскачиваться.', alt: 'Plate Pinch 4×35 сек' },
-          { id: 'side_plank_w3', block: 'КОР', name: 'Боковая планка прямая (или с колен)', sets: 3, rx: '40 сек/стор', rest: 45, demo: 'core', cues: 'Одна линия от головы до стоп.', alt: 'Боковая планка с колен 3×40 сек/стор' }
-        ]
-      },
-      {
-        id: 'w3d2', week: 3, num: 9, date: '2027-01-07', dayName: 'Чт',
-        title: 'Н3Д2 • Верх спины, Плечи, Антиротация + Интервалы',
-        type: 'Open Gym', duration: '70 мин',
-        muscles: 'Спина, плечи, кор, выносливость',
-        exercises: [
-          { id: 'wu_w3d2', block: 'РАЗМИНКА', name: 'SkiErg + Band Pull-Aparts + Y-T-W', sets: 2, rx: '3 мин + 12 повт', rest: 45, demo: 'erg', cues: 'Разогреть заднюю дельту и стабилизаторы лопаток.', alt: 'BikeErg 5 мин + разведение резины' },
-          { id: 'chest_row_w3', block: 'СПИНА', name: 'Тяга гантелей на наклонной скамье (нейтральный хват)', sets: 4, rx: '10 повт (темп 3-1-1)', rest: 75, demo: 'press', cues: 'Медленное опускание 3 сек, грудь плотно прижата к скамье.', alt: 'Тяга резины сидя 4×15' },
-          { id: 'db_floor_press_w3', block: 'ЖИМ', name: 'Поочередный жим гантелей с пола (нейтральный хват)', sets: 4, rx: '10/руку', rest: 75, demo: 'press', cues: 'Пока одна рука жмет, вторая держит верхнюю точку — дополнительно включает кор.', alt: 'Обычный жим гантелей с пола двумя руками 4×10' },
-          { id: 'pallof_w3', block: 'КОР', name: 'Жим Паллофа стоя на одном колене', sets: 3, rx: '12/стор', rest: 60, demo: 'core', cues: 'Более узкая база опоры — сильнее работают ягодица и кор.', alt: 'Жим Паллофа стоя 3×12/стор' },
-          { id: 'bike_intervals_w3', block: 'КОНДИЦИЯ', name: 'BikeErg интервалы: 6 × (90с темп / 60с легко)', sets: 6, rx: '90с / 60с (RPE 8)', rest: 60, demo: 'erg', cues: 'Высокий каденс 85–95 RPM на рабочих отрезках.', alt: 'BikeErg 15 мин ровно Zone 2' }
-        ]
-      },
-      {
-        id: 'w3d3', week: 3, num: 10, date: '2027-01-09', dayName: 'Сб',
-        title: 'Н3Д3 • Длинный Erg-блок + Таз и Односторонняя сила',
-        type: 'Open Gym', duration: '70 мин',
-        muscles: 'Выносливость, ноги, ягодицы, кор',
-        exercises: [
-          { id: 'wu_w3d3', block: 'РАЗМИНКА', name: 'Ходьба с лентой + мобилизация голеностопа и таза', sets: 2, rx: '12 шагов + 8/стор', rest: 45, demo: 'lunge', cues: 'Мягкое включение стоп, коленей и таза.', alt: 'BikeErg 6 мин' },
-          { id: 'erg_30_block', block: 'КОНДИЦИЯ', name: 'EMOM 24 мин (4 круга × 6 мин): Bike / Ski / Carry / Отдых', sets: 4, rx: 'М1-2: Bike • М3-4: Ski • М5: Carry • М6: Отдых', rest: 60, demo: 'erg', cues: 'Дыхание ровное, смена темпа без рывков. На Carry нейтральный хват.', alt: '20 мин чередование: 2 мин BikeErg / 1 мин спокойный шаг' },
-          { id: 'split_squat_w3', block: 'НОГИ / ТАЗ', name: 'Сплит-присед с легкой гантелью в противоположной руке', sets: 3, rx: '10/ногу', rest: 75, demo: 'lunge', cues: 'Контралатеральная нагрузка отлично включает среднюю ягодичную.', alt: 'Зашагивания на тумбу 40 см 3×10/ногу' },
-          { id: 'dead_bug_w3', block: 'КОР', name: 'Dead Bug с паузой 3 сек в растяжении', sets: 3, rx: '8/стор', rest: 60, demo: 'core', cues: 'Выдох в нижней точке, поясница приклеена к полу.', alt: 'Bird-Dog 3×8/стор' }
-        ]
-      },
-      {
-        id: 'w3d4', week: 3, num: 11, date: '2027-01-10', dayName: 'Вс',
-        title: 'Н3Д4 • Ягодицы, Плечи, Хват + Восстановительная мобильность',
-        type: 'Open Gym', duration: '65 мин',
-        muscles: 'Ягодицы, плечи, хват, мобильность',
-        exercises: [
-          { id: 'wu_w3d4', block: 'РАЗМИНКА', name: 'BikeErg 5 мин + Wall Slides', sets: 2, rx: '12 повт', rest: 45, demo: 'press', cues: 'Спокойный вход в тренировку.', alt: 'Разведение резины 2×15' },
-          { id: 'sl_bridge_bench', block: 'ЯГОДИЦЫ', name: 'Ягодичный мост на одной ноге с опорой на скамью (или B-Stance)', sets: 4, rx: '10/ногу', rest: 75, demo: 'bridge', cues: 'Полный контроль таза без завала в сторону.', alt: 'Ягодичный мост двумя ногами 4×15' },
-          { id: 'sled_drag_w3', block: 'НОГИ', name: 'Обратная тяга саней (Backward Sled Drag)', sets: 5, rx: '25 м', rest: 75, demo: 'lunge', cues: 'Уверенный шаг, непрерывное напряжение квадрицепсов.', alt: 'Присед на тумбу с собственным весом 4×12' },
-          { id: 'face_pull_ext', block: 'ПЛЕЧИ', name: 'Face Pull + внешняя ротация плеча с резиной', sets: 4, rx: '15 повт', rest: 45, demo: 'press', cues: 'Здоровье вращательной манжеты, локти стабильны.', alt: 'Band Pull-Aparts 4×15' },
-          { id: 'towel_or_pinch', block: 'ХВАТ', name: 'Удержание гантелей нейтрально / Plate Pinch (суперсет)', sets: 3, rx: '35–45 сек', rest: 60, demo: 'carry', cues: 'Следите за сгибом левой руки: строго 0/10.', alt: 'Прогулка фермера с умеренным весом 3×30 м' },
-          { id: 'mob_cooldown_w3', block: 'ЗАМИНКА', name: 'Couch Stretch + 90/90 дыхание', sets: 2, rx: '2 мин/стор', rest: 30, demo: 'bridge', cues: 'Снижаем пульс и расслабляем сгибатели бедра.', alt: 'Спокойная ходьба 5 мин' }
-        ]
-      },
-
-      // WEEK 4 (Consolidation + Benchmark check without risky movements: Tue 12.01, Thu 14.01, Sat 16.01, Sun 17.01)
-      {
-        id: 'w4d1', week: 4, num: 12, date: '2027-01-12', dayName: 'Вт',
-        title: 'Н4Д1 • Пик силы (безопасный): Hip Thrust, Landmine, Сани',
-        type: 'Open Gym', duration: '70 мин',
-        muscles: 'Ягодицы, бедра, плечи, кор, хват',
-        exercises: [
-          { id: 'wu_w4d1', block: 'РАЗМИНКА', name: 'BikeErg 6 мин + активация таза и кора', sets: 2, rx: '8 Dead Bug + 10 мостов', rest: 45, demo: 'erg', cues: 'Подготовка ЦНС к плотным рабочим подходам.', alt: 'BikeErg 8 мин' },
-          { id: 'hip_thrust_peak', block: 'ЯГОДИЦЫ', name: 'Ягодичный мост со скамьи (рабочий пик 4 недели)', sets: 5, rx: '8–10 повт (пауза 2с)', rest: 90, demo: 'bridge', cues: 'Лучшая техника за цикл, поясница строго 0/10.', alt: 'Ягодичный мост с пола 4×15' },
-          { id: 'landmine_peak', block: 'ПЛЕЧИ', name: 'Жим грифа в мине (Half-Kneeling)', sets: 4, rx: '8/руку', rest: 90, demo: 'press', cues: 'Уверенный мощный жим, плавный возврат.', alt: 'Жим гантелей с пола нейтрально 4×10' },
-          { id: 'sled_push_peak', block: 'СИЛА / НОГИ', name: 'Толкание саней (Sled Push)', sets: 6, rx: '20 м', rest: 90, demo: 'lunge', cues: 'Ровный корпус, плотный упор.', alt: 'Зашагивания на тумбу 4×10/ногу' },
-          { id: 'farmer_peak', block: 'ХВАТ / КОР', name: 'Прогулка фермера (тяжелее на 1 шаг при 0/10)', sets: 4, rx: '35–40 м', rest: 75, demo: 'carry', cues: 'Кисть прямая, контроль дыхания под нагрузкой.', alt: 'Plate Pinch 4×40 сек' }
-        ]
-      },
-      {
-        id: 'w4d2', week: 4, num: 13, date: '2027-01-14', dayName: 'Чт',
-        title: 'Н4Д2 • Спина, Плечи, Кор + Скоростной BikeErg',
-        type: 'Open Gym', duration: '70 мин',
-        muscles: 'Спина, плечи, кор, аэробная мощность',
-        exercises: [
-          { id: 'wu_w4d2', block: 'РАЗМИНКА', name: 'SkiErg + Band Pull-Aparts', sets: 2, rx: '3 мин + 15 повт', rest: 45, demo: 'erg', cues: 'Разогреть верх спины и плечи.', alt: 'BikeErg 6 мин' },
-          { id: 'chest_row_w4', block: 'СПИНА', name: 'Тяга гантелей на наклонной скамье (нейтрально)', sets: 4, rx: '10 повт', rest: 75, demo: 'press', cues: 'Полное сведение лопаток без рывка.', alt: 'Тяга резины сидя 4×15' },
-          { id: 'floor_press_w4', block: 'ЖИМ', name: 'Жим гантелей с пола (нейтральный хват)', sets: 4, rx: '8–10 повт', rest: 75, demo: 'press', cues: 'Стабильный хват, локти под 45°.', alt: 'Отжимания на параллетах от тумбы 4×10' },
-          { id: 'pallof_w4', block: 'КОР', name: 'Жим Паллофа с удержанием 20 сек', sets: 3, rx: '8/стор + 20с', rest: 60, demo: 'core', cues: 'Жесткий кор на всем подходе.', alt: 'Боковая планка 3×45 сек/стор' },
-          { id: 'bike_test_w4', block: 'КОНДИЦИЯ', name: 'BikeErg 5 раундов: 2 мин темп / 1 мин легко', sets: 5, rx: 'Сравнить средний ватт с Н1', rest: 60, demo: 'erg', cues: 'Зафиксируйте средний Watt/RPM в поле «Результат» для сравнения прогресса.', alt: 'BikeErg 15 мин Zone 2' }
-        ]
-      },
-      {
-        id: 'w4d3', week: 4, num: 14, date: '2027-01-16', dayName: 'Сб',
-        title: 'Н4Д3 • Контрольный Open Gym Микс (без осевых рисков)',
-        type: 'Open Gym', duration: '65 мин',
-        muscles: 'Все тело, выносливость, кор, хват',
-        exercises: [
-          { id: 'wu_w4d3', block: 'РАЗМИНКА', name: 'BikeErg 6 мин + 90/90 таз + проходка с лентой', sets: 2, rx: '10/стор', rest: 45, demo: 'bridge', cues: 'Плавный разогрев.', alt: 'BikeErg 8 мин' },
-          { id: 'safe_wod_w4', block: 'КОНДИЦИЯ', name: 'AMRAP 20 мин (темп RPE 7.5–8): 18 кал BikeErg • 12 мостов • 20м Sled Push • 30м Farmer Carry', sets: 1, rx: '20 мин (записать раунды)', rest: 120, demo: 'erg', cues: 'Идеальный безопасный тест выносливости. Сохраняйте технику на каждом круге.', alt: 'EMOM 16 мин: BikeErg / Ягодичный мост / Планка / Отдых' },
-          { id: 'dead_bug_fin', block: 'КОР / ЗАМИНКА', name: 'Dead Bug медленный + дыхание 90/90', sets: 3, rx: '8/стор + 2 мин', rest: 45, demo: 'core', cues: 'Выровнять дыхание и разгрузить поясницу после работы.', alt: 'Дыхание 90/90 лежа на полу 3 мин' }
-        ]
-      },
-      {
-        id: 'w4d4', week: 4, num: 15, date: '2027-01-17', dayName: 'Вс',
-        title: 'Н4Д4 • Разгрузка, Мобильность таза и Итоги цикла',
-        type: 'Active Recovery', duration: '55 мин',
-        muscles: 'Мобильность, ягодицы, плечи, восстановление',
-        exercises: [
-          { id: 'bike_rec', block: 'АЭРОБИКА', name: 'BikeErg Zone 1–2 (восстановление)', sets: 1, rx: '18 мин (легкий каденс)', rest: 60, demo: 'erg', cues: 'Разговорный темп, пульс спокойный, RPE 4–5.', alt: 'Спокойная ходьба 20 мин' },
-          { id: 'bridge_ctrl', block: 'ЯГОДИЦЫ', name: 'Ягодичный мост (технический контроль)', sets: 3, rx: '12 повт (темп 3-2-2)', rest: 60, demo: 'bridge', cues: 'Без тяжелого веса — проверка симметрии и легкости движения.', alt: 'Изометрия моста 3×30 сек' },
-          { id: 'shoulder_health', block: 'ПЛЕЧИ', name: 'Wall Slides + Face Pull с легкой резиной', sets: 3, rx: '12 + 15 повт', rest: 45, demo: 'press', cues: 'Раскрытие грудного отдела и легкость лопаток.', alt: 'Band Pull-Aparts 3×15' },
-          { id: 'mob_final', block: 'МОБИЛЬНОСТЬ', name: '90/90 таз + Couch Stretch + подведение итогов цикла', sets: 2, rx: '2 мин/стор', rest: 30, demo: 'lunge', cues: 'Отметьте в дневнике итог 4 недель и динамику боли/самочувствия.', alt: 'Легкая растяжка 10 мин' }
-        ]
+        "id": "farmer_carry",
+        "exKey": "farmer_carry",
+        "block": "ХВАТ / КОР",
+        "name": "Прогулка фермера (нейтральный хват)",
+        "sets": 4,
+        "rx": "30 м",
+        "rest": 75
       }
-    ];
+    ]
+  },
+  {
+    "id": "w1d2",
+    "week": 1,
+    "num": 2,
+    "date": "2026-12-23",
+    "dayName": "Ср",
+    "title": "Н1Д2 • Плечи (нейтральный хват), Стабильность, BikeErg",
+    "type": "Open Gym",
+    "duration": "65 мин",
+    "muscles": "Плечи, верх спины, кор, квадрицепсы, хват",
+    "exercises": [
+      {
+        "id": "skierg_wu",
+        "exKey": "ski_erg",
+        "block": "РАЗМИНКА",
+        "name": "SkiErg лёгкий + Band Pull-Aparts",
+        "sets": 2,
+        "rx": "3 мин + 15 повт",
+        "rest": 45
+      },
+      {
+        "id": "pallof_press",
+        "exKey": "pallof_press",
+        "block": "КОР",
+        "name": "Жим Паллофа с резиной (пауза 2с)",
+        "sets": 3,
+        "rx": "12/стор",
+        "rest": 60
+      },
+      {
+        "id": "chest_supported_row",
+        "exKey": "chest_supported_row",
+        "block": "СПИНА",
+        "name": "Тяга гантелей с опорой груди (нейтрально)",
+        "sets": 4,
+        "rx": "12 повт",
+        "rest": 75
+      },
+      {
+        "id": "split_squat_bw",
+        "exKey": "split_squat",
+        "block": "НОГИ / ТАЗ",
+        "name": "Сплит-присед с опорой рукой",
+        "sets": 3,
+        "rx": "10/ногу",
+        "rest": 75
+      },
+      {
+        "id": "side_plank_clam",
+        "exKey": "side_plank_clam",
+        "block": "ЯГОДИЦЫ / КОР",
+        "name": "Боковая планка с колен + Clamshell",
+        "sets": 3,
+        "rx": "10/стор",
+        "rest": 60
+      },
+      {
+        "id": "bike_intervals_1",
+        "exKey": "bike_erg",
+        "block": "КОНДИЦИЯ",
+        "name": "BikeErg интервалы Zone 2–3",
+        "sets": 5,
+        "rx": "2м работа / 1м легко",
+        "rest": 60
+      }
+    ]
+  },
+  {
+    "id": "w1d3",
+    "week": 1,
+    "num": 3,
+    "date": "2026-12-26",
+    "dayName": "Сб/Вс",
+    "title": "Н1Д3 • Домашняя сессия: Мобильность таза + Кор",
+    "type": "Home Session",
+    "duration": "40 мин",
+    "muscles": "Мобильность таза, кор, ягодицы, осанка",
+    "exercises": [
+      {
+        "id": "cat_cow_9090",
+        "exKey": "hip_9090",
+        "block": "МОБИЛЬНОСТЬ",
+        "name": "Кошка-корова + 90/90 перекаты таза",
+        "sets": 3,
+        "rx": "8 + 8/стор",
+        "rest": 45
+      },
+      {
+        "id": "bird_dog",
+        "exKey": "bird_dog",
+        "block": "КОР",
+        "name": "Bird-Dog с паузой 3 сек",
+        "sets": 3,
+        "rx": "8/стор",
+        "rest": 60
+      },
+      {
+        "id": "sl_bridge_iso",
+        "exKey": "sl_bridge_march",
+        "block": "ЯГОДИЦЫ",
+        "name": "Ягодичный мост с шагом (Bridge March)",
+        "sets": 3,
+        "rx": "10 шагов/ногу",
+        "rest": 60
+      },
+      {
+        "id": "wall_slides",
+        "exKey": "wall_slides",
+        "block": "ПЛЕЧИ",
+        "name": "Скольжение руками по стене (Wall Slides)",
+        "sets": 3,
+        "rx": "12 повт",
+        "rest": 45
+      },
+      {
+        "id": "couch_stretch",
+        "exKey": "couch_stretch",
+        "block": "ЗАМИНКА",
+        "name": "Couch Stretch + дыхание 90/90",
+        "sets": 2,
+        "rx": "90с/ногу + 2 мин",
+        "rest": 30
+      }
+    ]
+  },
+  {
+    "id": "w2d1",
+    "week": 2,
+    "num": 4,
+    "date": "2026-12-28",
+    "dayName": "Пн",
+    "title": "Н2Д1 • Ягодичный мост, Односторонние ноги и Хват",
+    "type": "Open Gym",
+    "duration": "70 мин",
+    "muscles": "Ягодицы, бедра, кор, хват",
+    "exercises": [
+      {
+        "id": "bike_wu_2",
+        "exKey": "bike_erg",
+        "block": "РАЗМИНКА",
+        "name": "BikeErg + мягкая мобилизация таза",
+        "sets": 1,
+        "rx": "8 мин + 5/стор",
+        "rest": 45
+      },
+      {
+        "id": "hip_thrust_bench",
+        "exKey": "hip_thrust_bench",
+        "block": "ЯГОДИЦЫ",
+        "name": "Ягодичный мост со скамьи (DB/блин)",
+        "sets": 4,
+        "rx": "12 повт (2-2-1)",
+        "rest": 90
+      },
+      {
+        "id": "step_up_low",
+        "exKey": "step_up_low",
+        "block": "НОГИ",
+        "name": "Зашагивания на тумбу 40–50 см",
+        "sets": 4,
+        "rx": "10/ногу",
+        "rest": 75
+      },
+      {
+        "id": "dead_bug_band",
+        "exKey": "dead_bug",
+        "block": "КОР",
+        "name": "Dead Bug с натяжением резины руками",
+        "sets": 3,
+        "rx": "10/стор",
+        "rest": 60
+      },
+      {
+        "id": "plate_pinch",
+        "exKey": "plate_pinch",
+        "block": "ХВАТ",
+        "name": "Щипковое удержание блинов (Plate Pinch)",
+        "sets": 4,
+        "rx": "30–40 сек",
+        "rest": 60
+      },
+      {
+        "id": "erg_emom_12",
+        "exKey": "bike_erg",
+        "block": "КОНДИЦИЯ",
+        "name": "EMOM 12 мин: BikeErg / Планка 30с",
+        "sets": 6,
+        "rx": "12–15 кал / 30с",
+        "rest": 60
+      }
+    ]
+  },
+  {
+    "id": "w2d2",
+    "week": 2,
+    "num": 5,
+    "date": "2026-12-30",
+    "dayName": "Ср",
+    "title": "Н2Д2 • Плечи, Спина без осевой нагрузки, Антиротация",
+    "type": "Open Gym",
+    "duration": "70 мин",
+    "muscles": "Плечи, широчайшие, ромбовидные, кор",
+    "exercises": [
+      {
+        "id": "skierg_band_2",
+        "exKey": "face_pull",
+        "block": "РАЗМИНКА",
+        "name": "SkiErg + Face Pull с резиной",
+        "sets": 2,
+        "rx": "4 мин + 15 повт",
+        "rest": 45
+      },
+      {
+        "id": "db_neutral_floor_press",
+        "exKey": "db_floor_press",
+        "block": "ЖИМ",
+        "name": "Жим гантелей с пола (нейтральный хват)",
+        "sets": 4,
+        "rx": "10–12 повт",
+        "rest": 75
+      },
+      {
+        "id": "chest_row_2",
+        "exKey": "chest_supported_row",
+        "block": "ТЯГА",
+        "name": "Тяга гантелей с опорой груди (пауза 1с)",
+        "sets": 4,
+        "rx": "10–12 повт",
+        "rest": 75
+      },
+      {
+        "id": "landmine_press_2",
+        "exKey": "landmine_press_hk",
+        "block": "ПЛЕЧИ",
+        "name": "Жим грифа в мине на одном колене",
+        "sets": 3,
+        "rx": "10/руку",
+        "rest": 75
+      },
+      {
+        "id": "pallof_iso",
+        "exKey": "pallof_press",
+        "block": "КОР",
+        "name": "Жим Паллофа + удержание 15с в конце",
+        "sets": 3,
+        "rx": "10/стор + 15с",
+        "rest": 60
+      },
+      {
+        "id": "sled_drag",
+        "exKey": "sled_drag",
+        "block": "КОНДИЦИЯ / НОГИ",
+        "name": "Обратная тяга саней (Backward Sled Drag)",
+        "sets": 4,
+        "rx": "25 м",
+        "rest": 75
+      }
+    ]
+  },
+  {
+    "id": "w2d3",
+    "week": 2,
+    "num": 6,
+    "date": "2027-01-02",
+    "dayName": "Сб",
+    "title": "Н2Д3 • Кардио-движок (Erg Mix) + Стабильность таза",
+    "type": "Open Gym",
+    "duration": "65 мин",
+    "muscles": "Сердечно-сосудистая система, ягодицы, кор",
+    "exercises": [
+      {
+        "id": "mob_hip_w2",
+        "exKey": "monster_walk",
+        "block": "РАЗМИНКА",
+        "name": "90/90 таз + Monster Walk с лентой",
+        "sets": 2,
+        "rx": "10 шагов/стор",
+        "rest": 45
+      },
+      {
+        "id": "erg_mix_24",
+        "exKey": "ski_erg",
+        "block": "КОНДИЦИЯ",
+        "name": "3 раунда: 4м BikeErg + 3м SkiErg / 2м отдых",
+        "sets": 3,
+        "rx": "7м работа / 2м отдых",
+        "rest": 120
+      },
+      {
+        "id": "copenhagen_knee",
+        "exKey": "copenhagen_knee",
+        "block": "ТАЗ / КОР",
+        "name": "Копенгагенская планка (с колена)",
+        "sets": 3,
+        "rx": "20–25 сек/стор",
+        "rest": 60
+      },
+      {
+        "id": "suitcase_carry",
+        "exKey": "suitcase_carry",
+        "block": "ХВАТ / КОР",
+        "name": "Односторонняя прогулка (Suitcase Carry)",
+        "sets": 3,
+        "rx": "25 м/руку",
+        "rest": 60
+      }
+    ]
+  },
+  {
+    "id": "w2d4",
+    "week": 2,
+    "num": 7,
+    "date": "2027-01-03",
+    "dayName": "Вс",
+    "title": "Н2Д4 • Силовой контроль: Мост, Сани, Плечи, Мобильность",
+    "type": "Open Gym",
+    "duration": "65 мин",
+    "muscles": "Ягодицы, квадрицепсы, плечи, кор, хват",
+    "exercises": [
+      {
+        "id": "wu_w2d4",
+        "exKey": "scap_pushup",
+        "block": "РАЗМИНКА",
+        "name": "BikeErg 6м + лопаточные отжимания от тумбы",
+        "sets": 2,
+        "rx": "12 повт",
+        "rest": 45
+      },
+      {
+        "id": "b_stance_bridge",
+        "exKey": "b_stance_bridge",
+        "block": "ЯГОДИЦЫ",
+        "name": "B-Stance ягодичный мост",
+        "sets": 4,
+        "rx": "10/ногу",
+        "rest": 75
+      },
+      {
+        "id": "goblet_box_squat_light",
+        "exKey": "goblet_box_squat",
+        "block": "НОГИ",
+        "name": "Присед на тумбу с гантелью (Goblet Box)",
+        "sets": 4,
+        "rx": "10 повт",
+        "rest": 90
+      },
+      {
+        "id": "kb_bottoms_up_hold",
+        "exKey": "kb_bottoms_up",
+        "block": "ПЛЕЧИ / ХВАТ",
+        "name": "Гиря дном вверх (статика / медленный жим)",
+        "sets": 3,
+        "rx": "20с или 6/руку",
+        "rest": 60
+      },
+      {
+        "id": "stir_the_pot",
+        "exKey": "stir_the_pot",
+        "block": "КОР",
+        "name": "Планка с предплечий (фитбол или пол)",
+        "sets": 3,
+        "rx": "35–45 сек",
+        "rest": 60
+      }
+    ]
+  },
+  {
+    "id": "w3d1",
+    "week": 3,
+    "num": 8,
+    "date": "2027-01-05",
+    "dayName": "Вт",
+    "title": "Н3Д1 • Прогрессия: Hip Thrust, Сани, Landmine, Фермер",
+    "type": "Open Gym",
+    "duration": "70 мин",
+    "muscles": "Ягодицы, бедра, плечи, кор, хват",
+    "exercises": [
+      {
+        "id": "wu_w3d1",
+        "exKey": "hip_9090",
+        "block": "РАЗМИНКА",
+        "name": "BikeErg 6м + 90/90 таз + Clamshell",
+        "sets": 2,
+        "rx": "12/стор",
+        "rest": 45
+      },
+      {
+        "id": "hip_thrust_w3",
+        "exKey": "hip_thrust_bench",
+        "block": "ЯГОДИЦЫ",
+        "name": "Ягодичный мост со скамьи (прогрессия)",
+        "sets": 4,
+        "rx": "10–12 повт (пауза 2с)",
+        "rest": 90
+      },
+      {
+        "id": "landmine_press_w3",
+        "exKey": "landmine_press_hk",
+        "block": "ПЛЕЧИ",
+        "name": "Жим грифа в мине (+2.5–5 кг при 0/10)",
+        "sets": 4,
+        "rx": "8–10/руку",
+        "rest": 75
+      },
+      {
+        "id": "sled_push_heavy",
+        "exKey": "sled_push",
+        "block": "СИЛА / НОГИ",
+        "name": "Толкание саней (плотный вес)",
+        "sets": 6,
+        "rx": "20 м",
+        "rest": 90
+      },
+      {
+        "id": "farmer_carry_w3",
+        "exKey": "farmer_carry",
+        "block": "ХВАТ / КОР",
+        "name": "Прогулка фермера (увеличенная дистанция)",
+        "sets": 4,
+        "rx": "40 м",
+        "rest": 75
+      },
+      {
+        "id": "side_plank_w3",
+        "exKey": "side_plank_clam",
+        "block": "КОР",
+        "name": "Боковая планка прямая (или с колен)",
+        "sets": 3,
+        "rx": "40 сек/стор",
+        "rest": 45
+      }
+    ]
+  },
+  {
+    "id": "w3d2",
+    "week": 3,
+    "num": 9,
+    "date": "2027-01-07",
+    "dayName": "Чт",
+    "title": "Н3Д2 • Верх спины, Плечи, Антиротация + Интервалы",
+    "type": "Open Gym",
+    "duration": "70 мин",
+    "muscles": "Спина, плечи, кор, выносливость",
+    "exercises": [
+      {
+        "id": "wu_w3d2",
+        "exKey": "band_pull_aparts",
+        "block": "РАЗМИНКА",
+        "name": "SkiErg + Band Pull-Aparts",
+        "sets": 2,
+        "rx": "3 мин + 15 повт",
+        "rest": 45
+      },
+      {
+        "id": "chest_row_w3",
+        "exKey": "chest_supported_row",
+        "block": "СПИНА",
+        "name": "Тяга гантелей на наклонной скамье (3-1-1)",
+        "sets": 4,
+        "rx": "10 повт",
+        "rest": 75
+      },
+      {
+        "id": "db_floor_press_w3",
+        "exKey": "db_floor_press",
+        "block": "ЖИМ",
+        "name": "Поочерёдный жим гантелей с пола",
+        "sets": 4,
+        "rx": "10/руку",
+        "rest": 75
+      },
+      {
+        "id": "pallof_w3",
+        "exKey": "pallof_press",
+        "block": "КОР",
+        "name": "Жим Паллофа стоя на одном колене",
+        "sets": 3,
+        "rx": "12/стор",
+        "rest": 60
+      },
+      {
+        "id": "bike_intervals_w3",
+        "exKey": "bike_erg",
+        "block": "КОНДИЦИЯ",
+        "name": "BikeErg интервалы 6 × (90с темп / 60с легко)",
+        "sets": 6,
+        "rx": "90с / 60с (RPE 8)",
+        "rest": 60
+      }
+    ]
+  },
+  {
+    "id": "w3d3",
+    "week": 3,
+    "num": 10,
+    "date": "2027-01-09",
+    "dayName": "Сб",
+    "title": "Н3Д3 • Длинный Erg-блок + Таз и Односторонняя сила",
+    "type": "Open Gym",
+    "duration": "70 мин",
+    "muscles": "Выносливость, ноги, ягодицы, кор",
+    "exercises": [
+      {
+        "id": "wu_w3d3",
+        "exKey": "monster_walk",
+        "block": "РАЗМИНКА",
+        "name": "Monster Walk + мобилизация таза",
+        "sets": 2,
+        "rx": "12 шагов + 8/стор",
+        "rest": 45
+      },
+      {
+        "id": "erg_30_block",
+        "exKey": "erg_mix_wod",
+        "block": "КОНДИЦИЯ",
+        "name": "EMOM 24 мин (4 круга × 6м): Bike / Ski / Carry / Отдых",
+        "sets": 4,
+        "rx": "6 мин круг",
+        "rest": 60
+      },
+      {
+        "id": "split_squat_w3",
+        "exKey": "split_squat",
+        "block": "НОГИ / ТАЗ",
+        "name": "Сплит-присед с гантелью в противоположной руке",
+        "sets": 3,
+        "rx": "10/ногу",
+        "rest": 75
+      },
+      {
+        "id": "dead_bug_w3",
+        "exKey": "dead_bug",
+        "block": "КОР",
+        "name": "Dead Bug с паузой 3с в растяжении",
+        "sets": 3,
+        "rx": "8/стор",
+        "rest": 60
+      }
+    ]
+  },
+  {
+    "id": "w3d4",
+    "week": 3,
+    "num": 11,
+    "date": "2027-01-10",
+    "dayName": "Вс",
+    "title": "Н3Д4 • Ягодицы, Плечи, Хват + Восстановительная мобильность",
+    "type": "Open Gym",
+    "duration": "65 мин",
+    "muscles": "Ягодицы, плечи, хват, мобильность",
+    "exercises": [
+      {
+        "id": "wu_w3d4",
+        "exKey": "wall_slides",
+        "block": "РАЗМИНКА",
+        "name": "BikeErg 5м + Wall Slides",
+        "sets": 2,
+        "rx": "12 повт",
+        "rest": 45
+      },
+      {
+        "id": "sl_bridge_bench",
+        "exKey": "b_stance_bridge",
+        "block": "ЯГОДИЦЫ",
+        "name": "B-Stance / одноногий мост со скамьи",
+        "sets": 4,
+        "rx": "10/ногу",
+        "rest": 75
+      },
+      {
+        "id": "sled_drag_w3",
+        "exKey": "sled_drag",
+        "block": "НОГИ",
+        "name": "Обратная тяга саней (Backward Sled Drag)",
+        "sets": 5,
+        "rx": "25 м",
+        "rest": 75
+      },
+      {
+        "id": "face_pull_ext",
+        "exKey": "face_pull",
+        "block": "ПЛЕЧИ",
+        "name": "Face Pull + внешняя ротация с резиной",
+        "sets": 4,
+        "rx": "15 повт",
+        "rest": 45
+      },
+      {
+        "id": "towel_or_pinch",
+        "exKey": "plate_pinch",
+        "block": "ХВАТ",
+        "name": "Plate Pinch / нейтральное удержание",
+        "sets": 3,
+        "rx": "35–45 сек",
+        "rest": 60
+      },
+      {
+        "id": "mob_cooldown_w3",
+        "exKey": "couch_stretch",
+        "block": "ЗАМИНКА",
+        "name": "Couch Stretch + 90/90 дыхание",
+        "sets": 2,
+        "rx": "2 мин/стор",
+        "rest": 30
+      }
+    ]
+  },
+  {
+    "id": "w4d1",
+    "week": 4,
+    "num": 12,
+    "date": "2027-01-12",
+    "dayName": "Вт",
+    "title": "Н4Д1 • Пик силы (безопасный): Hip Thrust, Landmine, Сани",
+    "type": "Open Gym",
+    "duration": "70 мин",
+    "muscles": "Ягодицы, бедра, плечи, кор, хват",
+    "exercises": [
+      {
+        "id": "wu_w4d1",
+        "exKey": "dead_bug",
+        "block": "РАЗМИНКА",
+        "name": "BikeErg 6м + активация кора и моста",
+        "sets": 2,
+        "rx": "8 Dead Bug + 10 мостов",
+        "rest": 45
+      },
+      {
+        "id": "hip_thrust_peak",
+        "exKey": "hip_thrust_bench",
+        "block": "ЯГОДИЦЫ",
+        "name": "Ягодичный мост со скамьи (пик цикла)",
+        "sets": 5,
+        "rx": "8–10 повт (пауза 2с)",
+        "rest": 90
+      },
+      {
+        "id": "landmine_peak",
+        "exKey": "landmine_press_hk",
+        "block": "ПЛЕЧИ",
+        "name": "Жим грифа в мине (Half-Kneeling)",
+        "sets": 4,
+        "rx": "8/руку",
+        "rest": 90
+      },
+      {
+        "id": "sled_push_peak",
+        "exKey": "sled_push",
+        "block": "СИЛА / НОГИ",
+        "name": "Толкание саней (Sled Push)",
+        "sets": 6,
+        "rx": "20 м",
+        "rest": 90
+      },
+      {
+        "id": "farmer_peak",
+        "exKey": "farmer_carry",
+        "block": "ХВАТ / КОР",
+        "name": "Прогулка фермера (тяжелее при 0/10)",
+        "sets": 4,
+        "rx": "35–40 м",
+        "rest": 75
+      }
+    ]
+  },
+  {
+    "id": "w4d2",
+    "week": 4,
+    "num": 13,
+    "date": "2027-01-14",
+    "dayName": "Чт",
+    "title": "Н4Д2 • Спина, Плечи, Кор + Скоростной BikeErg",
+    "type": "Open Gym",
+    "duration": "70 мин",
+    "muscles": "Спина, плечи, кор, аэробная мощность",
+    "exercises": [
+      {
+        "id": "wu_w4d2",
+        "exKey": "band_pull_aparts",
+        "block": "РАЗМИНКА",
+        "name": "SkiErg + Band Pull-Aparts",
+        "sets": 2,
+        "rx": "3 мин + 15 повт",
+        "rest": 45
+      },
+      {
+        "id": "chest_row_w4",
+        "exKey": "chest_supported_row",
+        "block": "СПИНА",
+        "name": "Тяга гантелей на наклонной скамье",
+        "sets": 4,
+        "rx": "10 повт",
+        "rest": 75
+      },
+      {
+        "id": "floor_press_w4",
+        "exKey": "db_floor_press",
+        "block": "ЖИМ",
+        "name": "Жим гантелей с пола (нейтральный хват)",
+        "sets": 4,
+        "rx": "8–10 повт",
+        "rest": 75
+      },
+      {
+        "id": "pallof_w4",
+        "exKey": "pallof_press",
+        "block": "КОР",
+        "name": "Жим Паллофа с удержанием 20с",
+        "sets": 3,
+        "rx": "8/стор + 20с",
+        "rest": 60
+      },
+      {
+        "id": "bike_test_w4",
+        "exKey": "bike_erg",
+        "block": "КОНДИЦИЯ",
+        "name": "BikeErg тест: 5 × (2м темп / 1м легко)",
+        "sets": 5,
+        "rx": "Сравнить с Н1",
+        "rest": 60
+      }
+    ]
+  },
+  {
+    "id": "w4d3",
+    "week": 4,
+    "num": 14,
+    "date": "2027-01-16",
+    "dayName": "Сб",
+    "title": "Н4Д3 • Контрольный Open Gym Микс (без осевых рисков)",
+    "type": "Open Gym",
+    "duration": "65 мин",
+    "muscles": "Все тело, выносливость, кор, хват",
+    "exercises": [
+      {
+        "id": "wu_w4d3",
+        "exKey": "hip_9090",
+        "block": "РАЗМИНКА",
+        "name": "BikeErg 6м + 90/90 таз + Monster Walk",
+        "sets": 2,
+        "rx": "10/стор",
+        "rest": 45
+      },
+      {
+        "id": "safe_wod_w4",
+        "exKey": "erg_mix_wod",
+        "block": "КОНДИЦИЯ",
+        "name": "AMRAP 20м: 18 кал Bike • 12 мостов • 20м Sled • 30м Carry",
+        "sets": 1,
+        "rx": "20 мин (раунды)",
+        "rest": 120
+      },
+      {
+        "id": "dead_bug_fin",
+        "exKey": "dead_bug",
+        "block": "КОР / ЗАМИНКА",
+        "name": "Dead Bug медленный + дыхание 90/90",
+        "sets": 3,
+        "rx": "8/стор + 2 мин",
+        "rest": 45
+      }
+    ]
+  },
+  {
+    "id": "w4d4",
+    "week": 4,
+    "num": 15,
+    "date": "2027-01-17",
+    "dayName": "Вс",
+    "title": "Н4Д4 • Разгрузка, Мобильность таза и Итоги цикла",
+    "type": "Active Recovery",
+    "duration": "55 мин",
+    "muscles": "Мобильность, ягодицы, плечи, восстановление",
+    "exercises": [
+      {
+        "id": "bike_rec",
+        "exKey": "bike_erg",
+        "block": "АЭРОБИКА",
+        "name": "BikeErg Zone 1–2 (восстановление)",
+        "sets": 1,
+        "rx": "18 мин (легко)",
+        "rest": 60
+      },
+      {
+        "id": "bridge_ctrl",
+        "exKey": "glute_bridge_band",
+        "block": "ЯГОДИЦЫ",
+        "name": "Ягодичный мост (технический контроль 3-2-2)",
+        "sets": 3,
+        "rx": "12 повт",
+        "rest": 60
+      },
+      {
+        "id": "shoulder_health",
+        "exKey": "face_pull",
+        "block": "ПЛЕЧИ",
+        "name": "Wall Slides + Face Pull с лёгкой резиной",
+        "sets": 3,
+        "rx": "12 + 15 повт",
+        "rest": 45
+      },
+      {
+        "id": "mob_final",
+        "exKey": "couch_stretch",
+        "block": "МОБИЛЬНОСТЬ",
+        "name": "90/90 таз + Couch Stretch + итоги цикла",
+        "sets": 2,
+        "rx": "2 мин/стор",
+        "rest": 30
+      }
+    ]
+  }
+];
 
     const PAIN_CHIPS = ['Нет', 'Поясница', 'Сгиб левой руки', 'Запястье', 'Ягодица/таз', 'Плечо'];
 
@@ -1231,7 +2657,7 @@
     };
 
     let state = {
-      progress: loadJSON(KEYS.progress, {}), // { [sessionId]: { completed: bool, sets: { [exId]: [{done, weight}] }, pain: { [exId]: bool }, swapped: { [exId]: bool } } }
+      progress: loadJSON(KEYS.progress, {}),
       diary: loadJSON(KEYS.diary, []),
       queue: loadJSON(KEYS.queue, []),
       syncCfg: loadJSON(KEYS.syncCfg, { url: '', token: '' }),
@@ -1241,7 +2667,8 @@
       useSheetPlan: loadJSON(KEYS.useSheetPlan, false),
       currentSessionIdx: 0,
       diaryFilter: 'all',
-      diarySearch: ''
+      diarySearch: '',
+      libSearch: ''
     };
 
     // ==================== HELPERS ====================
@@ -1265,6 +2692,67 @@
       const box = $('syncLogBox');
       const t = new Date().toTimeString().slice(0, 8);
       box.textContent = `[${t}] ${msg}\n` + box.textContent;
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    const escapeAttr = escapeHtml;
+
+    function getExerciseMeta(ex) {
+      const key = ex.exKey || ex.id;
+      const builtIn = EXERCISE_LIBRARY[key];
+      const sheetRow = state.sheetExercises.find(
+        e => String(e.exercise_id) === key || String(e.exercise_id) === ex.id ||
+             (ex.name && String(e.name).toLowerCase() === ex.name.toLowerCase())
+      );
+
+      if (builtIn) {
+        return {
+          key,
+          name: ex.name || builtIn.name,
+          equipment: builtIn.equipment,
+          muscles: sheetRow && sheetRow.muscle_group
+            ? String(sheetRow.muscle_group).split(',').map(x => x.trim()).filter(Boolean)
+            : builtIn.muscles,
+          tempo: builtIn.tempo,
+          painWatch: builtIn.painWatch,
+          checklist: builtIn.checklist,
+          avoid: builtIn.avoid,
+          alt: (sheetRow && sheetRow.safe_alternative) ? String(sheetRow.safe_alternative) : builtIn.alt,
+          ytQuery: builtIn.ytQuery,
+          sheetMediaUrl: sheetRow && sheetRow.media_url ? String(sheetRow.media_url).trim() : ''
+        };
+      }
+
+      return {
+        key,
+        name: ex.name || 'Упражнение',
+        equipment: 'Open Gym',
+        muscles: sheetRow && sheetRow.muscle_group
+          ? String(sheetRow.muscle_group).split(',').map(x => x.trim()).filter(Boolean)
+          : ['Контроль техники'],
+        tempo: ex.tempo || 'Контроль',
+        painWatch: 'Поясница и сгиб левой руки строго 0/10',
+        checklist: [
+          ex.cues || (sheetRow && sheetRow.cues) || 'Соблюдайте нейтральное положение позвоночника и ровное дыхание.',
+          'Держите кисть нейтрально, без скручивания под нагрузкой.',
+          'При появлении дискомфорта выше 0/10 сразу остановите подход.'
+        ],
+        avoid: 'Рывки и потеря контроля поясницы на фоне усталости.',
+        alt: ex.alt || (sheetRow && sheetRow.safe_alternative) || 'Остановить упражнение или заменить на спокойный BikeErg / дыхание 90/90',
+        ytQuery: (ex.name || 'exercise') + ' proper form',
+        sheetMediaUrl: sheetRow && sheetRow.media_url ? String(sheetRow.media_url).trim() : ''
+      };
+    }
+
+    function getExerciseMediaUrl(ex) {
+      const key = ex.exKey || ex.id;
+      if (state.customMedia[key]) return state.customMedia[key];
+      if (ex.id && state.customMedia[ex.id]) return state.customMedia[ex.id];
+      const meta = getExerciseMeta(ex);
+      if (meta.sheetMediaUrl) return meta.sheetMediaUrl;
+      return '';
     }
 
     function getActivePlan() {
@@ -1294,19 +2782,16 @@
             exercises: []
           });
         }
-        const exId = String(r.exercise_id || ('ex_' + map.get(dayId).exercises.length));
-        const exMeta = state.sheetExercises.find(e => String(e.exercise_id) === exId || String(e.name) === String(r.exercise_name));
+        const exKey = String(r.exercise_id || ('ex_' + map.get(dayId).exercises.length));
         map.get(dayId).exercises.push({
-          id: exId,
+          id: dayId + '_' + map.get(dayId).exercises.length,
+          exKey,
           block: String(r.block || 'БЛОК'),
           name: String(r.exercise_name || 'Упражнение'),
           sets: Math.max(1, Number(r.sets) || 3),
           rx: String(r.reps_or_time || '') + (r.target_load ? ' • ' + r.target_load : ''),
           rest: Number(r.rest_sec) || 75,
-          demo: 'core',
-          cues: String(r.notes || (exMeta && exMeta.cues) || 'Правило боли: строго 0/10.'),
-          alt: String((exMeta && exMeta.safe_alternative) || 'Остановить упражнение или заменить на мягкий BikeErg / дыхание 90/90'),
-          mediaUrl: exMeta && exMeta.media_url ? String(exMeta.media_url) : ''
+          cues: String(r.notes || '')
         });
       });
       return Array.from(map.values());
@@ -1324,95 +2809,6 @@
         }
       });
       return st;
-    }
-
-    function getExerciseMediaUrl(ex) {
-      if (state.customMedia[ex.id]) return state.customMedia[ex.id];
-      if (ex.mediaUrl) return ex.mediaUrl;
-      const found = state.sheetExercises.find(e => String(e.exercise_id) === ex.id || String(e.name).toLowerCase() === ex.name.toLowerCase());
-      return found && found.media_url ? String(found.media_url) : '';
-    }
-
-    // ==================== SVG DEMOS ====================
-    function renderDemoSVG(kind) {
-      const common = 'viewBox="0 0 240 160" width="240" height="160" xmlns="http://www.w3.org/2000/svg"';
-      if (kind === 'bridge') {
-        return `<svg ${common}>
-          <line x1="20" y1="135" x2="220" y2="135" stroke="#F2EFE9" stroke-width="3"/>
-          <g class="anim-bridge">
-            <circle cx="52" cy="118" r="11" fill="#C8FF00"/>
-            <line x1="63" y1="122" x2="130" y2="96" stroke="#F2EFE9" stroke-width="8" stroke-linecap="round"/>
-            <line x1="130" y1="96" x2="168" y2="108" stroke="#FF3B00" stroke-width="8" stroke-linecap="round"/>
-            <line x1="168" y1="108" x2="176" y2="133" stroke="#F2EFE9" stroke-width="7" stroke-linecap="round"/>
-          </g>
-          <text x="120" y="24" fill="#C8FF00" font-family="monospace" font-size="11" text-anchor="middle">ТАЗ ВВЕРХ • ПАУЗА 2С • 0/10</text>
-        </svg>`;
-      }
-      if (kind === 'press') {
-        return `<svg ${common}>
-          <line x1="30" y1="140" x2="210" y2="140" stroke="#F2EFE9" stroke-width="3"/>
-          <circle cx="120" cy="64" r="11" fill="#F2EFE9"/>
-          <line x1="120" y1="76" x2="120" y2="124" stroke="#F2EFE9" stroke-width="8" stroke-linecap="round"/>
-          <g class="anim-press">
-            <line x1="86" y1="78" x2="154" y2="78" stroke="#C8FF00" stroke-width="7" stroke-linecap="round"/>
-            <rect x="74" y="68" width="14" height="20" fill="#FF3B00"/>
-            <rect x="152" y="68" width="14" height="20" fill="#FF3B00"/>
-          </g>
-          <text x="120" y="22" fill="#C8FF00" font-family="monospace" font-size="11" text-anchor="middle">НЕЙТРАЛЬНЫЙ ХВАТ • КОНТРОЛЬ</text>
-        </svg>`;
-      }
-      if (kind === 'carry') {
-        return `<svg ${common}>
-          <line x1="20" y1="142" x2="220" y2="142" stroke="#F2EFE9" stroke-width="3"/>
-          <g class="anim-carry">
-            <circle cx="120" cy="44" r="11" fill="#F2EFE9"/>
-            <line x1="120" y1="56" x2="120" y2="104" stroke="#F2EFE9" stroke-width="8" stroke-linecap="round"/>
-            <line x1="96" y1="62" x2="96" y2="104" stroke="#C8FF00" stroke-width="6" stroke-linecap="round"/>
-            <line x1="144" y1="62" x2="144" y2="104" stroke="#C8FF00" stroke-width="6" stroke-linecap="round"/>
-            <rect x="86" y="102" width="20" height="18" fill="#FF3B00"/>
-            <rect x="134" y="102" width="20" height="18" fill="#FF3B00"/>
-            <line x1="112" y1="104" x2="104" y2="138" stroke="#F2EFE9" stroke-width="7"/>
-            <line x1="128" y1="104" x2="136" y2="138" stroke="#F2EFE9" stroke-width="7"/>
-          </g>
-          <text x="120" y="22" fill="#C8FF00" font-family="monospace" font-size="11" text-anchor="middle">РОВНЫЕ ПЛЕЧИ • ПРЯМАЯ КИСТЬ</text>
-        </svg>`;
-      }
-      if (kind === 'erg') {
-        return `<svg ${common}>
-          <circle cx="120" cy="85" r="42" fill="none" stroke="#F2EFE9" stroke-width="4"/>
-          <g class="anim-erg">
-            <line x1="120" y1="45" x2="120" y2="125" stroke="#C8FF00" stroke-width="5"/>
-            <line x1="80" y1="85" x2="160" y2="85" stroke="#FF3B00" stroke-width="5"/>
-          </g>
-          <circle cx="120" cy="85" r="9" fill="#111111" stroke="#C8FF00" stroke-width="3"/>
-          <text x="120" y="22" fill="#C8FF00" font-family="monospace" font-size="11" text-anchor="middle">РОВНЫЙ КАДЕНС • РИТМ ДЫХАНИЯ</text>
-        </svg>`;
-      }
-      if (kind === 'lunge') {
-        return `<svg ${common}>
-          <line x1="20" y1="142" x2="220" y2="142" stroke="#F2EFE9" stroke-width="3"/>
-          <g class="anim-lunge">
-            <circle cx="118" cy="40" r="11" fill="#C8FF00"/>
-            <line x1="118" y1="52" x2="118" y2="92" stroke="#F2EFE9" stroke-width="8" stroke-linecap="round"/>
-            <line x1="118" y1="92" x2="154" y2="96" stroke="#FF3B00" stroke-width="7" stroke-linecap="round"/>
-            <line x1="154" y1="96" x2="154" y2="132" stroke="#F2EFE9" stroke-width="7" stroke-linecap="round"/>
-            <line x1="118" y1="92" x2="86" y2="118" stroke="#F2EFE9" stroke-width="7" stroke-linecap="round"/>
-            <line x1="86" y1="118" x2="64" y2="132" stroke="#F2EFE9" stroke-width="7" stroke-linecap="round"/>
-          </g>
-          <text x="120" y="20" fill="#C8FF00" font-family="monospace" font-size="11" text-anchor="middle">ВЕРТИКАЛЬНЫЙ КОРПУС • 3С ВНИЗ</text>
-        </svg>`;
-      }
-      // core default
-      return `<svg ${common}>
-        <line x1="20" y1="130" x2="220" y2="130" stroke="#F2EFE9" stroke-width="3"/>
-        <g class="anim-core">
-          <circle cx="62" cy="112" r="10" fill="#C8FF00"/>
-          <line x1="74" y1="114" x2="156" y2="114" stroke="#F2EFE9" stroke-width="9" stroke-linecap="round"/>
-          <line x1="156" y1="114" x2="196" y2="88" stroke="#FF3B00" stroke-width="7" stroke-linecap="round"/>
-          <line x1="100" y1="112" x2="100" y2="70" stroke="#C8FF00" stroke-width="6" stroke-linecap="round"/>
-        </g>
-        <text x="120" y="24" fill="#C8FF00" font-family="monospace" font-size="11" text-anchor="middle">ПОЯСНИЦА ПРИЖАТА • ВЫДОХ</text>
-      </svg>`;
     }
 
     // ==================== RENDER WORKOUT ====================
@@ -1438,9 +2834,9 @@
       $('heroDateLabel').textContent = `${session.dayName ? session.dayName + ' ' : ''}${session.date}`;
       $('heroTitle').textContent = session.title;
       $('heroMeta').innerHTML = `
-        <span class="tag tag-dark">${session.type}</span>
-        <span class="tag">${session.duration}</span>
-        <span class="tag">${session.muscles}</span>
+        <span class="tag tag-dark">${escapeHtml(session.type)}</span>
+        <span class="tag">${escapeHtml(session.duration)}</span>
+        <span class="tag">${escapeHtml(session.muscles)}</span>
         ${st.completed ? '<span class="tag tag-lime">ВЫПОЛНЕНО</span>' : ''}
       `;
 
@@ -1449,6 +2845,8 @@
       container.innerHTML = '';
 
       session.exercises.forEach((ex) => {
+        const meta = getExerciseMeta(ex);
+        const mediaUrl = getExerciseMediaUrl(ex);
         const exSets = st.sets[ex.id];
         const isPain = !!st.pain[ex.id];
         const isSwapped = !!st.swapped[ex.id];
@@ -1457,7 +2855,7 @@
         totalSets += exSets.length;
         doneSets += exSets.filter(x => x.done).length;
 
-        const displayName = isSwapped ? `ЗАМЕНА: ${ex.alt}` : ex.name;
+        const displayName = isSwapped ? `ЗАМЕНА: ${meta.alt}` : ex.name;
         const card = document.createElement('article');
         card.className = 'ex-card' + (isPain ? ' pain-active' : '');
 
@@ -1485,9 +2883,15 @@
               <h3>${escapeHtml(displayName)}</h3>
               <span class="ex-rx">${escapeHtml(ex.rx)}</span>
             </div>
-            <div class="ex-cues">${escapeHtml(ex.cues)}</div>
+            <div class="ex-quick-meta">
+              <span class="tag">ТЕМП: ${escapeHtml(meta.tempo)}</span>
+              ${mediaUrl ? '<span class="tag tag-lime">МЕДИА ✓</span>' : ''}
+            </div>
+            <div class="ex-cues">${escapeHtml(meta.checklist[0])}</div>
             <div class="ex-actions">
-              <button class="btn btn-sm" data-demo-ex="${ex.id}">ГИФКА / ДЕМО</button>
+              <button class="btn btn-sm ${mediaUrl ? 'btn-lime' : ''}" data-demo-ex="${ex.id}">
+                ${mediaUrl ? '▶ ВИДЕО / ТЕХНИКА' : 'ТЕХНИКА / YOUTUBE'}
+              </button>
               <button class="btn btn-sm ${isPain ? 'btn-orange' : ''}" data-pain-ex="${ex.id}">
                 ${isPain ? '⚠ БОЛЬ > 0/10' : 'БОЛЬ: 0/10'}
               </button>
@@ -1495,7 +2899,7 @@
             </div>
             <div class="pain-banner">
               <div class="pain-banner-title">СТОП! ПРАВИЛО БОЛИ 0/10</div>
-              <div class="pain-alt-text"><strong>Безопасная замена:</strong> ${escapeHtml(ex.alt)}</div>
+              <div class="pain-alt-text"><strong>Безопасная замена:</strong> ${escapeHtml(meta.alt)}</div>
               <button class="btn btn-sm btn-orange btn-block" data-swap-ex="${ex.id}">
                 ${isSwapped ? 'АЛЬТЕРНАТИВА АКТИВНА ✓' : 'ЗАМЕНИТЬ НА БЕЗОПАСНУЮ АЛЬТЕРНАТИВУ'}
               </button>
@@ -1512,7 +2916,6 @@
       $('sessionPainStatus').textContent = anyPain ? '⚠ ЗАФИКСИРОВАНА БОЛЬ' : 'БОЛЬ: 0/10 OK';
       $('sessionPainStatus').style.color = anyPain ? '#FF3B00' : '#111111';
 
-      // Bind exercise events
       container.querySelectorAll('.set-trigger').forEach(btn => {
         btn.addEventListener('click', () => {
           const exId = btn.dataset.ex;
@@ -1573,48 +2976,255 @@
       });
     }
 
-    // ==================== DEMO MODAL ====================
+    // ==================== UNIVERSAL MEDIA PLAYER + SWISS DOSSIER MODAL ====================
     let activeDemoEx = null;
+    let frameAnimTimer = null;
+    let frameAnimPaused = false;
+    let frameBwFilter = false;
+
+    function stopFrameAnim() {
+      if (frameAnimTimer) {
+        clearInterval(frameAnimTimer);
+        frameAnimTimer = null;
+      }
+    }
+
+    function parseYouTube(url) {
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      if (!m) return null;
+      return { id: m[1], isShorts: /\/shorts\//i.test(url) };
+    }
+
+    function renderMediaStage(rawUrl, exName) {
+      stopFrameAnim();
+      const stage = $('mediaStage');
+      const cleaned = (rawUrl || '').trim();
+
+      if (!cleaned) {
+        stage.innerHTML = '';
+        stage.classList.add('empty');
+        return;
+      }
+
+      stage.classList.remove('empty');
+
+      // 1. Two-frame animation: url1 | url2
+      if (cleaned.includes('|')) {
+        const parts = cleaned.split('|').map(s => s.trim()).filter(Boolean);
+        if (parts.length >= 2) {
+          let curFrame = 0;
+          frameAnimPaused = false;
+          stage.innerHTML = `
+            <div class="media-frame-box">
+              <img id="twoFrameImg" class="${frameBwFilter ? 'brut-bw' : ''}" src="${escapeAttr(parts[0])}" alt="${escapeAttr(exName)}" />
+              <div class="frame-toolbar">
+                <span class="pill pill-lime" id="frameIndicator">КАДР 01 / 02</span>
+                <div style="display:flex;gap:6px;">
+                  <button class="t-btn" id="framePlayPauseBtn" type="button">ПАУЗА</button>
+                  <button class="t-btn ${frameBwFilter ? 'active' : ''}" id="frameBwBtn" type="button">Ч/Б SWISS</button>
+                </div>
+              </div>
+            </div>
+          `;
+          const imgEl = $('twoFrameImg');
+          const indEl = $('frameIndicator');
+          imgEl.onerror = () => {
+            stage.innerHTML = `<div class="card-pad" style="color:#FFD400;font-family:var(--font-mono);font-size:12px;">⚠ Не удалось загрузить кадры (офлайн или неверная ссылка). Полная карточка техники ниже.</div>`;
+            stopFrameAnim();
+          };
+          frameAnimTimer = setInterval(() => {
+            if (frameAnimPaused) return;
+            curFrame = (curFrame + 1) % parts.length;
+            imgEl.src = parts[curFrame];
+            indEl.textContent = `КАДР 0${curFrame + 1} / 0${parts.length}`;
+          }, 950);
+
+          $('framePlayPauseBtn').addEventListener('click', () => {
+            frameAnimPaused = !frameAnimPaused;
+            $('framePlayPauseBtn').textContent = frameAnimPaused ? 'ПУСК' : 'ПАУЗА';
+          });
+          $('frameBwBtn').addEventListener('click', () => {
+            frameBwFilter = !frameBwFilter;
+            imgEl.classList.toggle('brut-bw', frameBwFilter);
+            $('frameBwBtn').classList.toggle('active', frameBwFilter);
+          });
+          return;
+        }
+      }
+
+      // 2. YouTube / YouTube Shorts
+      const yt = parseYouTube(cleaned);
+      if (yt) {
+        const embedUrl = `https://www.youtube-nocookie.com/embed/${yt.id}?rel=0&modestbranding=1&playsinline=1&loop=1&playlist=${yt.id}`;
+        stage.innerHTML = `
+          <div class="yt-wrap ${yt.isShorts ? 'shorts' : ''}">
+            <iframe src="${embedUrl}" title="${escapeAttr(exName)}"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+          </div>
+          <div style="padding:6px 10px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:var(--font-mono);font-size:10px;color:#CFCBC2;">YOUTUBE EMBED</span>
+            <a href="${escapeAttr(cleaned)}" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:10px;color:var(--lime);">ОТКРЫТЬ В YOUTUBE ↗</a>
+          </div>
+        `;
+        return;
+      }
+
+      // 3. Direct MP4 / WebM video loop
+      if (/\.(mp4|webm|mov)(\?|$)/i.test(cleaned)) {
+        stage.innerHTML = `
+          <div class="media-frame-box">
+            <video src="${escapeAttr(cleaned)}" autoplay loop muted playsinline controls></video>
+          </div>
+        `;
+        return;
+      }
+
+      // 4. GIF / WebP / PNG / JPG image
+      stage.innerHTML = `
+        <div class="media-frame-box">
+          <img id="singleMediaImg" src="${escapeAttr(cleaned)}" alt="${escapeAttr(exName)}" />
+        </div>
+      `;
+      const sImg = $('singleMediaImg');
+      sImg.onerror = () => {
+        stage.innerHTML = `<div class="card-pad" style="color:#FFD400;font-family:var(--font-mono);font-size:12px;">⚠ Не удалось загрузить изображение (офлайн или ссылка недоступна). Карточка техники работает офлайн ниже.</div>`;
+      };
+    }
+
     function openDemoModal(ex) {
       activeDemoEx = ex;
-      $('demoModalTitle').textContent = ex.name;
-      $('demoCues').innerHTML = `<strong>Техника:</strong> ${escapeHtml(ex.cues)}<br/><br/><strong>Замена при боли:</strong> ${escapeHtml(ex.alt)}`;
+      const meta = getExerciseMeta(ex);
       const mediaUrl = getExerciseMediaUrl(ex);
-      $('demoCustomUrl').value = state.customMedia[ex.id] || '';
 
-      const stage = $('demoStage');
-      if (mediaUrl) {
-        if (/\.(mp4|webm)(\?|$)/i.test(mediaUrl)) {
-          stage.innerHTML = `<video src="${escapeAttr(mediaUrl)}" autoplay loop muted playsinline controls></video>`;
-        } else {
-          stage.innerHTML = `<img src="${escapeAttr(mediaUrl)}" alt="${escapeAttr(ex.name)}" />`;
-        }
-      } else {
-        stage.innerHTML = renderDemoSVG(ex.demo);
-      }
+      $('demoModalTitle').textContent = meta.name;
+      $('dTempo').textContent = meta.tempo;
+      $('dEquip').textContent = meta.equipment;
+      $('dPainWatch').innerHTML = `<strong>КОНТРОЛЬ 0/10:</strong> ${escapeHtml(meta.painWatch)}`;
+
+      $('dMuscles').innerHTML = meta.muscles.map(m => `<span class="tag tag-dark">${escapeHtml(m)}</span>`).join('');
+
+      $('dChecklist').innerHTML = meta.checklist.map((step, i) => `
+        <div class="check-item">
+          <div class="check-num">0${i + 1}</div>
+          <div class="check-txt">${escapeHtml(step)}</div>
+        </div>
+      `).join('');
+
+      $('dAvoid').innerHTML = `<strong>НЕ ДЕЛАТЬ:</strong> ${escapeHtml(meta.avoid)}`;
+      $('dAlt').innerHTML = `<strong>ЗАМЕНА ПРИ БОЛИ &gt; 0/10:</strong> ${escapeHtml(meta.alt)}`;
+
+      const qEnc = encodeURIComponent(meta.ytQuery);
+      $('ytShortsLink').href = `https://www.youtube.com/results?search_query=${qEnc}+shorts`;
+      $('ytFullLink').href = `https://www.youtube.com/results?search_query=${qEnc}`;
+
+      $('demoCustomUrl').value = state.customMedia[meta.key] || mediaUrl || '';
+      renderMediaStage(mediaUrl, meta.name);
+
       $('demoModal').classList.add('open');
     }
 
-    $('closeDemoModal').addEventListener('click', () => $('demoModal').classList.remove('open'));
+    function closeDemoModal() {
+      stopFrameAnim();
+      $('mediaStage').innerHTML = '';
+      $('demoModal').classList.remove('open');
+    }
+
+    $('closeDemoModal').addEventListener('click', closeDemoModal);
     $('demoModal').addEventListener('click', (e) => {
-      if (e.target === $('demoModal')) $('demoModal').classList.remove('open');
+      if (e.target === $('demoModal')) closeDemoModal();
     });
+
     $('saveDemoUrlBtn').addEventListener('click', () => {
       if (!activeDemoEx) return;
+      const meta = getExerciseMeta(activeDemoEx);
       const url = $('demoCustomUrl').value.trim();
-      if (url) {
-        state.customMedia[activeDemoEx.id] = url;
-        saveJSON(KEYS.customMedia, state.customMedia);
-        openDemoModal(activeDemoEx);
-        showToast('Ссылка на гифку/видео сохранена');
+      if (!url) {
+        showToast('Вставьте ссылку YouTube, .gif, .mp4 или url1 | url2');
+        return;
       }
+      state.customMedia[meta.key] = url;
+      saveJSON(KEYS.customMedia, state.customMedia);
+      renderMediaStage(url, meta.name);
+      renderWorkout();
+      renderLibrary();
+      showToast('Медиа сохранено для этого упражнения ✓');
     });
+
     $('clearDemoUrlBtn').addEventListener('click', () => {
       if (!activeDemoEx) return;
-      delete state.customMedia[activeDemoEx.id];
+      const meta = getExerciseMeta(activeDemoEx);
+      delete state.customMedia[meta.key];
+      if (activeDemoEx.id) delete state.customMedia[activeDemoEx.id];
       saveJSON(KEYS.customMedia, state.customMedia);
-      openDemoModal(activeDemoEx);
-      showToast('Возвращена SVG-схема');
+      $('demoCustomUrl').value = '';
+      renderMediaStage(meta.sheetMediaUrl || '', meta.name);
+      renderWorkout();
+      renderLibrary();
+      showToast('Локальное медиа удалено');
+    });
+
+    // ==================== BUILT-IN EXERCISE LIBRARY (IN PLAN TAB) ====================
+    function renderLibrary() {
+      const keys = Object.keys(EXERCISE_LIBRARY);
+      const withMedia = keys.filter(k => Boolean(getExerciseMediaUrl({ id: k, exKey: k }))).length;
+      $('libHeaderTitle').textContent = `БАЗА УПРАЖНЕНИЙ (${keys.length}) • МЕДИА: ${withMedia}`;
+
+      const q = state.libSearch.trim().toLowerCase();
+      const filtered = keys.filter(k => {
+        const it = EXERCISE_LIBRARY[k];
+        if (!q) return true;
+        return (it.name + ' ' + it.equipment + ' ' + it.muscles.join(' ') + ' ' + k).toLowerCase().includes(q);
+      });
+
+      const box = $('libList');
+      box.innerHTML = filtered.map(k => {
+        const it = EXERCISE_LIBRARY[k];
+        const hasMed = Boolean(getExerciseMediaUrl({ id: k, exKey: k }));
+        return `
+          <div class="lib-row" data-lib-key="${k}">
+            <div>
+              <div style="font-weight:700;font-size:13.5px;">${escapeHtml(it.name)}</div>
+              <div style="font-size:11px;color:var(--muted);">${escapeHtml(it.tempo)} • ${escapeHtml(it.muscles.slice(0,2).join(', '))}</div>
+            </div>
+            <span class="tag ${hasMed ? 'tag-lime' : ''}">${hasMed ? 'МЕДИА ✓' : 'ТЕХНИКА'}</span>
+          </div>
+        `;
+      }).join('');
+
+      box.querySelectorAll('[data-lib-key]').forEach(row => {
+        row.addEventListener('click', () => {
+          const k = row.dataset.libKey;
+          openDemoModal({ id: k, exKey: k, name: EXERCISE_LIBRARY[k].name });
+        });
+      });
+    }
+
+    $('libToggle').addEventListener('click', () => {
+      const b = $('libBody');
+      const open = b.style.display === 'none';
+      b.style.display = open ? 'block' : 'none';
+      $('libArrow').textContent = open ? '▲' : '▼';
+    });
+    $('libSearch').addEventListener('input', (e) => {
+      state.libSearch = e.target.value;
+      renderLibrary();
+    });
+    $('copyAppExTsvBtn').addEventListener('click', async () => {
+      const clean = v => String(v ?? '').replace(/\t/g, ' ').replace(/\r?\n/g, ' ');
+      const lines = Object.keys(EXERCISE_LIBRARY).map(k => {
+        const it = EXERCISE_LIBRARY[k];
+        const media = getExerciseMediaUrl({ id: k, exKey: k });
+        const cues = `Темп: ${it.tempo}. ${it.checklist.join(' | ')} НЕ ДЕЛАТЬ: ${it.avoid}`;
+        return [k, it.name, media, cues, it.alt, it.muscles.join(', ')].map(clean).join('\t');
+      });
+      const tsv = lines.join('\n');
+      try {
+        await navigator.clipboard.writeText(tsv);
+        showToast('32 строки скопированы — вставляйте в A2 листа App_Exercises');
+      } catch {
+        prompt('Скопируйте строки для App_Exercises (начиная с ячейки A2):', tsv);
+      }
     });
 
     // ==================== FINISH WORKOUT -> DIARY ====================
@@ -1630,9 +3240,10 @@
       const painExNames = [];
 
       session.exercises.forEach(ex => {
+        const meta = getExerciseMeta(ex);
         const sets = st.sets[ex.id] || [];
         const doneCount = sets.filter(x => x.done).length;
-        const name = st.swapped[ex.id] ? `${ex.alt} (замена ${ex.name})` : ex.name;
+        const name = st.swapped[ex.id] ? `${meta.alt} (замена ${ex.name})` : ex.name;
         wodLines.push(`${ex.block}: ${name} — ${ex.sets}×${ex.rx}`);
         const weights = sets.map(x => x.weight.trim()).filter(Boolean);
         resLines.push(`${name}: ${doneCount}/${ex.sets} подх.${weights.length ? ' [' + weights.join(', ') + ']' : ''}`);
@@ -1743,6 +3354,8 @@
           switchView('workout');
         });
       });
+
+      renderLibrary();
     }
 
     $('rulesToggle').addEventListener('click', () => {
@@ -1763,7 +3376,7 @@
 
     // ==================== DIARY TAB ====================
     function initPainChips() {
-      const makeChips = (containerId, inputId, orangeClass) => {
+      const makeChips = (containerId, inputId) => {
         const box = $(containerId);
         box.innerHTML = PAIN_CHIPS.map(lbl => `<button type="button" class="chip" data-val="${lbl}">${lbl}</button>`).join('');
         box.querySelectorAll('.chip').forEach(btn => {
@@ -1782,8 +3395,8 @@
           });
         });
       };
-      makeChips('chipsPainBefore', 'fPainBefore', true);
-      makeChips('chipsPainAfter', 'fPainAfter', true);
+      makeChips('chipsPainBefore', 'fPainBefore');
+      makeChips('chipsPainAfter', 'fPainAfter');
       syncPainChipsFromInputs();
     }
 
@@ -1865,7 +3478,6 @@
         return;
       }
 
-      // Immediately save locally
       const entryRecord = { ...entry, synced: false };
       state.diary.unshift(entryRecord);
       saveJSON(KEYS.diary, state.diary);
@@ -1882,7 +3494,6 @@
         }
       }
 
-      // Fallback: push to offline queue
       state.queue.push(entryRecord);
       saveJSON(KEYS.queue, state.queue);
       renderDiary();
@@ -2027,14 +3638,8 @@
     }
 
     async function flushOfflineQueue() {
-      if (!state.queue.length) {
-        showToast('Офлайн-очередь пуста');
-        return;
-      }
-      if (!hasSyncConfig() || !navigator.onLine) {
-        showToast('Нет сети или настроек синхронизации');
-        return;
-      }
+      if (!state.queue.length) { showToast('Офлайн-очередь пуста'); return; }
+      if (!hasSyncConfig() || !navigator.onLine) { showToast('Нет сети или настроек синхронизации'); return; }
       try {
         addLog(`Отправка пакета sync_batch (${state.queue.length} шт.)...`);
         const res = await apiPost({ action: 'sync_batch', entries: state.queue });
@@ -2097,7 +3702,6 @@
     $('flushQueueBtn').addEventListener('click', flushOfflineQueue);
     $('clearLogBtn').addEventListener('click', () => { $('syncLogBox').textContent = '[LOG CLEARED]'; });
 
-    // JSON Backup Export / Import
     $('exportJsonBtn').addEventListener('click', () => {
       const dump = {
         exportedAt: new Date().toISOString(),
@@ -2141,13 +3745,7 @@
 
     // ==================== TIMER + AUDIO + WAKE LOCK ====================
     let timer = {
-      mode: 'rest', // rest | emom | stopwatch
-      running: false,
-      preset: 90,
-      seconds: 90,
-      emomRound: 1,
-      sound: true,
-      interval: null
+      mode: 'rest', running: false, preset: 90, seconds: 90, emomRound: 1, sound: true, interval: null
     };
 
     let audioCtx = null;
@@ -2168,16 +3766,12 @@
     }
 
     function vibrate(pattern) {
-      if (navigator.vibrate) {
-        try { navigator.vibrate(pattern); } catch {}
-      }
+      if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch {} }
     }
 
     function fmtTime(sec) {
       const s = Math.max(0, Math.floor(sec));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     }
 
     function renderTimer() {
@@ -2293,13 +3887,9 @@
       });
     });
 
-    // Wake Lock
     let wakeLock = null;
     $('wakeLockBtn').addEventListener('click', async () => {
-      if (!('wakeLock' in navigator)) {
-        showToast('Wake Lock не поддерживается этим браузером');
-        return;
-      }
+      if (!('wakeLock' in navigator)) { showToast('Wake Lock не поддерживается этим браузером'); return; }
       if (wakeLock) {
         await wakeLock.release();
         wakeLock = null;
@@ -2335,33 +3925,19 @@
 
     function updateNetBadge() {
       const b = $('netBadge');
-      if (navigator.onLine) {
-        b.textContent = 'ONLINE';
-        b.className = 'pill pill-lime';
-      } else {
-        b.textContent = 'OFFLINE';
-        b.className = 'pill pill-offline';
-      }
+      if (navigator.onLine) { b.textContent = 'ONLINE'; b.className = 'pill pill-lime'; }
+      else { b.textContent = 'OFFLINE'; b.className = 'pill pill-offline'; }
     }
 
     window.addEventListener('online', () => {
       updateNetBadge();
       addLog('Сеть восстановлена.');
-      if (state.queue.length && hasSyncConfig()) {
-        flushOfflineQueue();
-      }
+      if (state.queue.length && hasSyncConfig()) flushOfflineQueue();
     });
     window.addEventListener('offline', () => {
       updateNetBadge();
       addLog('Режим OFFLINE — записи попадут в локальную очередь.');
     });
-
-    function escapeHtml(s) {
-      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-    function escapeAttr(s) {
-      return escapeHtml(s);
-    }
 
     // ==================== INIT ====================
     $('fDate').value = todayISO();
