@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#111111"/>
+  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#C8FF00" stroke-width="18"/>
+  <rect x="28" y="28" width="146" height="76" fill="#FF3B00"/>
+  <text x="101" y="81" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="42" fill="#111111" text-anchor="middle">0/10</text>
+  <text x="256" y="328" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="220" letter-spacing="-8" fill="#F2EFE9" text-anchor="middle">CF</text>
+  <rect x="64" y="388" width="384" height="50" fill="#C8FF00"/>
+  <text x="256" y="424" font-family="monospace" font-weight="700" font-size="32" letter-spacing="6" fill="#111111" text-anchor="middle">OPEN GYM</text>
+</svg>

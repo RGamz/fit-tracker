@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CF TRACKER // OPEN GYM 4W</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#111111" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Oswald:wght@600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F2EFE9;
+      --card: #FFFFFF;
+      --ink: #111111;
+      --muted: #5A5751;
+      --lime: #C8FF00;
+      --orange: #FF3B00;
+      --sand: #E6E1D6;
+      --border: 2px solid #111111;
+      --shadow: 3px 3px 0 #111111;
+      --shadow-sm: 2px 2px 0 #111111;
+      --font-display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+      --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.4;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding-bottom: calc(164px + var(--safe-bottom));
+      border-left: 1px solid rgba(17,17,17,0.12);
+      border-right: 1px solid rgba(17,17,17,0.12);
+    }
+
+    /* TOP BAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--ink);
+      color: var(--bg);
+      border-bottom: 3px solid var(--ink);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--bg);
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--lime);
+      margin-top: 3px;
+      letter-spacing: 0.06em;
+    }
+    .topbar-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 7px;
+      border: 1.5px solid var(--bg);
+      letter-spacing: 0.04em;
+    }
+    .pill-orange { background: var(--orange); color: var(--ink); border-color: var(--orange); }
+    .pill-lime { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+    .pill-offline { background: #FFD400; color: var(--ink); border-color: #FFD400; }
+
+    /* MAIN VIEWS */
+    .view { display: none; padding: 14px; }
+    .view.active { display: block; }
+
+    /* CARDS & BRUTALIST PRIMITIVES */
+    .card {
+      background: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .card-pad { padding: 12px; }
+    .card-header {
+      background: var(--sand);
+      border-bottom: var(--border);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-header.dark { background: var(--ink); color: var(--bg); }
+    .card-header.lime { background: var(--lime); color: var(--ink); }
+    .card-header.orange { background: var(--orange); color: var(--ink); }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    h2, h3 {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+    h2 { font-size: 24px; line-height: 1.05; }
+    h3 { font-size: 18px; line-height: 1.1; }
+
+    /* BUTTONS */
+    .btn {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--card);
+      color: var(--ink);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 9px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+      min-height: 40px;
+    }
+    .btn:active { transform: translate(2px, 2px); box-shadow: none; }
+    .btn-dark { background: var(--ink); color: var(--bg); }
+    .btn-lime { background: var(--lime); color: var(--ink); }
+    .btn-orange { background: var(--orange); color: var(--ink); }
+    .btn-sm { font-size: 12px; padding: 6px 10px; min-height: 34px; }
+    .btn-block { width: 100%; }
+
+    /* SESSION SELECTOR */
+    .session-bar {
+      display: grid;
+      grid-template-columns: 44px 1fr 44px;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .select-box {
+      width: 100%;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 14px;
+      background: var(--card);
+      color: var(--ink);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 8px 10px;
+      min-height: 44px;
+    }
+
+    /* SESSION HERO */
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 6px;
+      border: 1.5px solid var(--ink);
+      background: var(--bg);
+    }
+    .tag-dark { background: var(--ink); color: var(--bg); }
+    .tag-lime { background: var(--lime); color: var(--ink); }
+    .tag-orange { background: var(--orange); color: var(--ink); }
+
+    .progress-track {
+      height: 14px;
+      background: var(--bg);
+      border: var(--border);
+      margin-top: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--lime);
+      border-right: var(--border);
+      transition: width 0.2s ease;
+    }
+
+    /* EXERCISE CARD */
+    .ex-card {
+      background: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .ex-card.pain-active {
+      border-color: var(--orange);
+      box-shadow: 4px 4px 0 var(--orange);
+    }
+    .ex-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      background: var(--sand);
+      border-bottom: var(--border);
+    }
+    .ex-card.pain-active .ex-top {
+      background: var(--orange);
+      color: var(--ink);
+    }
+    .ex-body { padding: 11px; }
+    .ex-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .ex-rx {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 3px 7px;
+      white-space: nowrap;
+    }
+    .ex-cues {
+      margin: 7px 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .ex-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    /* PAIN ALERT BANNER */
+    .pain-banner {
+      background: #FFF0EB;
+      border: 2px solid var(--orange);
+      padding: 10px;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .ex-card.pain-active .pain-banner { display: block; }
+    .pain-banner-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--orange);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .pain-alt-text { font-size: 13px; margin-bottom: 8px; }
+
+    /* SWISS POSTER SETS GRID */
+    .sets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 8px;
+    }
+    .set-box {
+      border: var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .set-box.done {
+      background: var(--lime);
+    }
+    .set-trigger {
+      border: none;
+      background: transparent;
+      padding: 8px 6px 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      width: 100%;
+      color: var(--ink);
+    }
+    .set-num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 0.95;
+      font-weight: 700;
+    }
+    .set-check {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 4px;
+      border: 1.5px solid var(--ink);
+      background: var(--card);
+    }
+    .set-box.done .set-check {
+      background: var(--ink);
+      color: var(--lime);
+    }
+    .set-weight {
+      width: 100%;
+      border: none;
+      border-top: 1.5px solid var(--ink);
+      background: rgba(255,255,255,0.85);
+      padding: 5px 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      outline: none;
+    }
+    .set-weight::placeholder { color: #8A867E; }
+
+    /* PLAN TAB */
+    .week-block { margin-bottom: 14px; }
+    .day-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: var(--border);
+      background: var(--card);
+      cursor: pointer;
+    }
+    .day-row:last-child { border-bottom: none; }
+    .day-row.active-day { background: #FAFFD6; }
+    .day-date {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .day-title { font-weight: 700; font-size: 14px; }
+    .day-meta { font-size: 12px; color: var(--muted); }
+
+    /* KPI GRID */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kpi-box {
+      background: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1.05;
+    }
+    .kpi-lbl {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* FORMS */
+    .form-row { margin-bottom: 10px; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      letter-spacing: 0.05em;
+    }
+    input[type="text"], input[type="date"], input[type="password"], input[type="url"], select, textarea {
+      width: 100%;
+      border: var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 14px;
+      padding: 8px 9px;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus { background: var(--card); }
+    textarea { min-height: 64px; resize: vertical; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border: 1.5px solid var(--ink);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .chip.selected { background: var(--ink); color: var(--lime); }
+    .chip.selected-orange { background: var(--orange); color: var(--ink); }
+
+    .rpe-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .rpe-badge {
+      font-family: var(--font-display);
+      font-size: 26px;
+      min-width: 44px;
+      text-align: center;
+      border: var(--border);
+      background: var(--lime);
+      padding: 2px 6px;
+    }
+    input[type="range"] { width: 100%; accent-color: #111111; }
+
+    /* DIARY ENTRY CARD */
+    .entry-card {
+      background: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 10px;
+      padding: 10px;
+    }
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+    .entry-line { font-size: 13px; margin: 4px 0; white-space: pre-wrap; word-break: break-word; }
+    .entry-line strong { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; }
+
+    /* SYNC CONSOLE */
+    .sync-log {
+      background: #111111;
+      color: var(--lime);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 10px;
+      border: var(--border);
+      max-height: 190px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* FLOATING TIMER BAR */
+    .timer-dock {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(62px + var(--safe-bottom));
+      width: 100%;
+      max-width: 560px;
+      background: var(--ink);
+      color: var(--bg);
+      border-top: 3px solid var(--orange);
+      border-bottom: 2px solid var(--ink);
+      z-index: 45;
+      padding: 8px 12px;
+    }
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .timer-digits {
+      font-family: var(--font-display);
+      font-size: 32px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: var(--lime);
+      min-width: 90px;
+    }
+    .timer-digits.warn { color: var(--orange); }
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .t-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      border: 1.5px solid var(--bg);
+      background: transparent;
+      color: var(--bg);
+      padding: 6px 8px;
+      cursor: pointer;
+      min-height: 34px;
+    }
+    .t-btn.active { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+    .t-btn.go { background: var(--orange); color: var(--ink); border-color: var(--orange); }
+    .timer-extra {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(242,239,233,0.3);
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .timer-dock.expanded .timer-extra { display: flex; }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border-top: 3px solid var(--ink);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 50;
+      padding-bottom: var(--safe-bottom);
+    }
+    .nav-btn {
+      border: none;
+      border-right: 2px solid var(--ink);
+      background: var(--card);
+      color: var(--ink);
+      padding: 10px 4px;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      min-height: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .nav-btn:last-child { border-right: none; }
+    .nav-btn.active { background: var(--lime); }
+    .nav-sub { font-family: var(--font-mono); font-size: 9px; font-weight: 700; }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17,17,17,0.72);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .demo-stage {
+      background: var(--ink);
+      border-bottom: var(--border);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+    }
+    .demo-stage img, .demo-stage video {
+      max-width: 100%;
+      max-height: 260px;
+      border: 2px solid var(--lime);
+    }
+
+    /* SVG ANIMATIONS */
+    @keyframes bridgeMove { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+    @keyframes pressMove { 0%,100% { transform: translateY(14px); } 50% { transform: translateY(-20px); } }
+    @keyframes corePulse { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(1.06); } }
+    @keyframes carryWalk { 0%,100% { transform: translateX(-8px); } 50% { transform: translateX(8px); } }
+    @keyframes ergSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes lungeDrop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(14px); } }
+    .anim-bridge { animation: bridgeMove 1.8s ease-in-out infinite; }
+    .anim-press { animation: pressMove 1.6s ease-in-out infinite; }
+    .anim-core { animation: corePulse 2s ease-in-out infinite; transform-origin: center; }
+    .anim-carry { animation: carryWalk 1.4s ease-in-out infinite; }
+    .anim-erg { animation: ergSpin 1.2s linear infinite; transform-origin: 120px 85px; }
+    .anim-lunge { animation: lungeDrop 1.7s ease-in-out infinite; }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--lime);
+      border: 2px solid var(--lime);
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 95;
+      display: none;
+      max-width: 92%;
+      text-align: center;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">CF TRACKER // 4W</div>
+      <div class="brand-sub">OPEN GYM • 22.12.26 – 17.01.27</div>
+    </div>
+    <div class="topbar-badges">
+      <span class="pill pill-orange">БОЛЬ 0/10</span>
+      <span id="netBadge" class="pill pill-lime">ONLINE</span>
+    </div>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- VIEW 1: WORKOUT -->
+  <main id="view-workout" class="view active">
+    <div class="session-bar">
+      <button class="btn" id="prevSessionBtn" aria-label="Предыдущая">◀</button>
+      <select id="sessionSelect" class="select-box"></select>
+      <button class="btn" id="nextSessionBtn" aria-label="Следующая">▶</button>
+    </div>
+
+    <section id="sessionHero" class="card">
+      <div class="card-header dark">
+        <span class="section-label" id="heroWeekLabel">НЕДЕЛЯ 1 • СЕССИЯ 01/15</span>
+        <span class="section-label" id="heroDateLabel">22.12.2026</span>
+      </div>
+      <div class="card-pad">
+        <h2 id="heroTitle">Загрузка...</h2>
+        <div class="hero-meta" id="heroMeta"></div>
+        <div class="progress-track">
+          <div id="sessionProgressFill" class="progress-fill" style="width:0%"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:5px;font-family:var(--font-mono);font-size:11px;">
+          <span id="sessionProgressText">0 / 0 подходов</span>
+          <span id="sessionPainStatus">БОЛЬ: 0/10 OK</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="exerciseList"></div>
+
+    <div class="card card-pad" style="display:flex;flex-direction:column;gap:8px;">
+      <button class="btn btn-lime btn-block" id="finishWorkoutBtn">ЗАВЕРШИТЬ ТРЕНИРОВКУ → В ДНЕВНИК</button>
+      <button class="btn btn-sm btn-block" id="resetSessionBtn">СБРОСИТЬ ОТМЕТКИ ЭТОЙ СЕССИИ</button>
+    </div>
+  </main>
+
+  <!-- VIEW 2: PLAN -->
+  <section id="view-plan" class="view">
+    <div class="card">
+      <div class="card-header lime">
+        <span class="section-label">ПРОГРЕСС ЦИКЛА (15 СЕССИЙ)</span>
+        <span class="section-label" id="cycleProgressPct">0%</span>
+      </div>
+      <div class="card-pad">
+        <div class="progress-track" style="margin-top:0;">
+          <div id="cycleProgressFill" class="progress-fill" style="width:0%"></div>
+        </div>
+        <div id="cycleProgressCounts" style="margin-top:6px;font-family:var(--font-mono);font-size:11px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header orange" id="rulesToggle" style="cursor:pointer;">
+        <span class="section-label">ПАМЯТКА ОГРАНИЧЕНИЙ И БЕЗОПАСНОСТИ (0/10)</span>
+        <span class="section-label" id="rulesArrow">▼</span>
+      </div>
+      <div id="rulesBody" class="card-pad" style="display:none;font-size:13px;">
+        <p style="margin:0 0 8px;"><strong>Цели:</strong> сила и выносливость, кор, ягодичный мост и мобильность таза, плечи, хват.</p>
+        <p style="margin:0 0 8px;"><strong>Исключено до осмотра врача/физиотерапевта:</strong> тяжелая осевая нагрузка на поясницу (становые с пола, тяжелые приседания со штангой, рывки/кластеры), висы и киппинг (подтягивания, T2B), пронация/скручивание кисти под нагрузкой.</p>
+        <p style="margin:0;"><strong>Правило боли:</strong> дискомфорт в пояснице и сгибе левой руки строго <strong>0/10</strong>. При малейшей боли — мгновенный стоп или замена на безопасную альтернативу.</p>
+      </div>
+    </div>
+
+    <div id="planSourceBar" class="card card-pad" style="display:none;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span class="section-label">СИНХРОНИЗИРОВАН ЛИСТ App_Plan</span>
+        <button class="btn btn-sm btn-lime" id="toggleSheetPlanBtn">Использовать App_Plan</button>
+      </div>
+    </div>
+
+    <div id="planWeeksContainer"></div>
+  </section>
+
+  <!-- VIEW 3: DIARY -->
+  <section id="view-diary" class="view">
+    <div class="kpi-grid">
+      <div class="kpi-box">
+        <div class="kpi-val" id="kpiTotal">0</div>
+        <div class="kpi-lbl">Всего</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val" id="kpiRpe">—</div>
+        <div class="kpi-lbl">Ср. RPE</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val" id="kpiPainFree">0</div>
+        <div class="kpi-lbl">Без боли</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val" id="kpiQueue">0</div>
+        <div class="kpi-lbl">В очереди</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header dark">
+        <span class="section-label">НОВАЯ ЗАПИСЬ В ДНЕВНИК (B:L)</span>
+        <button class="btn btn-sm btn-lime" id="clearFormBtn" style="min-height:26px;padding:3px 7px;">Очистить</button>
+      </div>
+      <div class="card-pad">
+        <div class="form-grid-2 form-row">
+          <div>
+            <label for="fDate">Дата (B)</label>
+            <input type="date" id="fDate" />
+          </div>
+          <div>
+            <label for="fType">Тип (C)</label>
+            <select id="fType">
+              <option value="Open Gym">Open Gym</option>
+              <option value="WOD">WOD</option>
+              <option value="Home Session">Home Session</option>
+              <option value="Active Recovery">Active Recovery</option>
+              <option value="Run / Cardio">Run / Cardio</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="fMuscles">Фокусные мышцы (D)</label>
+          <input type="text" id="fMuscles" placeholder="Кор, ягодицы, плечи, хват..." />
+        </div>
+
+        <div class="form-row">
+          <label for="fWod">Описание WOD / Задания (E)</label>
+          <textarea id="fWod" placeholder="Упражнения, подходы, таймкапы..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="fResult">Результат / Веса (F)</label>
+          <textarea id="fResult" placeholder="Рабочие веса, время, калории, заметки..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="fRpe">Усилие RPE 1–10 (G)</label>
+          <div class="rpe-wrap">
+            <input type="range" id="fRpe" min="1" max="10" step="0.5" value="7" />
+            <div class="rpe-badge" id="fRpeVal">7</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Дискомфорт ДО тренировки (H)</label>
+          <div class="chips" id="chipsPainBefore"></div>
+          <input type="text" id="fPainBefore" value="Нет" style="margin-top:6px;" />
+        </div>
+
+        <div class="form-row">
+          <label>Дискомфорт ПОСЛЕ тренировки (I)</label>
+          <div class="chips" id="chipsPainAfter"></div>
+          <input type="text" id="fPainAfter" value="Нет" style="margin-top:6px;" />
+        </div>
+
+        <div class="form-row">
+          <label for="fWins">Что получилось (J)</label>
+          <textarea id="fWins" placeholder="Уверенная техника, стабильный кор, боль 0/10..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="fFails">Что не получилось / Замечания (K)</label>
+          <textarea id="fFails" placeholder="Где просел пульс/хват или пришлось снизить вес..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="fAiNotes">Заметки / Восстановление (L)</label>
+          <input type="text" id="fAiNotes" placeholder="Растяжка, сон, коррекция на след. сессию..." />
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+          <button class="btn btn-lime btn-block" id="submitDiaryBtn">СОХРАНИТЬ И ОТПРАВИТЬ В ТАБЛИЦУ</button>
+          <button class="btn btn-dark btn-block" id="copyTsvBtn">КОПИРОВАТЬ СТРОКУ TSV (ВСТАВКА В B:L)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-pad">
+      <div class="form-row" style="margin-bottom:8px;">
+        <input type="text" id="diarySearch" placeholder="Поиск по упражнениям, мышцам, дате..." />
+      </div>
+      <div class="chips" id="diaryFilters">
+        <button class="chip selected" data-filter="all">ВСЕ</button>
+        <button class="chip" data-filter="painfree">БЕЗ БОЛИ</button>
+        <button class="chip" data-filter="pain">С БОЛЬЮ</button>
+        <button class="chip" data-filter="opengym">OPEN GYM</button>
+        <button class="chip" data-filter="queued">В ОЧЕРЕДИ</button>
+      </div>
+    </div>
+
+    <div id="diaryList"></div>
+  </section>
+
+  <!-- VIEW 4: SYNC -->
+  <section id="view-sync" class="view">
+    <div class="card">
+      <div class="card-header dark">
+        <span class="section-label">GOOGLE APPS SCRIPT API</span>
+        <span class="section-label" id="syncStatusTag">НЕ НАСТРОЕНО</span>
+      </div>
+      <div class="card-pad">
+        <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">
+          URL и токен хранятся <strong>только в памяти этого устройства</strong> (localStorage) и не вшиты в код. Запросы отправки идут через <code>POST</code> с <code>text/plain</code> без CORS-ошибок.
+        </p>
+        <div class="form-row">
+          <label for="cfgUrl">Web App URL (/exec)</label>
+          <input type="url" id="cfgUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+        </div>
+        <div class="form-row">
+          <label for="cfgToken">Секретный API_TOKEN</label>
+          <div style="display:flex;gap:6px;">
+            <input type="password" id="cfgToken" placeholder="Ваш API_TOKEN из Code.gs" autocomplete="off" />
+            <button class="btn btn-sm" id="toggleTokenBtn" type="button">👁</button>
+          </div>
+        </div>
+        <div style="display:grid;gap:8px;margin-top:10px;">
+          <button class="btn btn-dark btn-block" id="saveCfgBtn">СОХРАНИТЬ НАСТРОЙКИ НА УСТРОЙСТВЕ</button>
+          <button class="btn btn-lime btn-block" id="pingBtn">1. ПРОВЕРИТЬ СВЯЗЬ (PING)</button>
+          <button class="btn btn-block" id="pullBtn">2. ЗАГРУЗИТЬ ДНЕВНИК И БАЗУ (PULL)</button>
+          <button class="btn btn-orange btn-block" id="flushQueueBtn">3. ОТПРАВИТЬ ОФЛАЙН-ОЧЕРЕДЬ (SYNC BATCH)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="section-label">SYNC LOG</span>
+        <button class="btn btn-sm" id="clearLogBtn" style="min-height:26px;padding:2px 8px;">Очистить</button>
+      </div>
+      <div class="sync-log" id="syncLogBox">[INIT] Готов к работе. Настройте URL и API_TOKEN.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="section-label">ЛОКАЛЬНЫЙ БЭКАП JSON</span>
+      </div>
+      <div class="card-pad" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn btn-sm" id="exportJsonBtn">ЭКСПОРТ JSON</button>
+        <label class="btn btn-sm" style="margin:0;cursor:pointer;">
+          ИМПОРТ JSON
+          <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" />
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOATING TIMER -->
+  <div id="timerDock" class="timer-dock">
+    <div class="timer-row">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="t-btn" id="timerExpandBtn" title="Настройки таймера">▲</button>
+        <div>
+          <div id="timerDigits" class="timer-digits">01:30</div>
+          <div id="timerModeSub" style="font-family:var(--font-mono);font-size:9px;color:#CFCBC2;">ОТДЫХ • 90С</div>
+        </div>
+      </div>
+      <div class="timer-controls">
+        <button class="t-btn go" id="timerStartBtn">СТАРТ</button>
+        <button class="t-btn" id="timerResetBtn">СБРОС</button>
+        <button class="t-btn" id="wakeLockBtn" title="Не гасить экран">ЭКРАН</button>
+      </div>
+    </div>
+    <div class="timer-extra">
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button class="t-btn active" data-tmode="rest">ОТДЫХ</button>
+        <button class="t-btn" data-tmode="emom">EMOM</button>
+        <button class="t-btn" data-tmode="stopwatch">СЕК</button>
+        <button class="t-btn active" id="soundToggleBtn">ЗВУК ON</button>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button class="t-btn" data-preset="45">45с</button>
+        <button class="t-btn" data-preset="60">60с</button>
+        <button class="t-btn" data-preset="90">90с</button>
+        <button class="t-btn" data-preset="120">2м</button>
+        <button class="t-btn" data-delta="-15">-15</button>
+        <button class="t-btn" data-delta="15">+15</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="workout">
+      <span>ТРЕНИРОВКА</span>
+      <span class="nav-sub" id="navWorkoutSub">01/15</span>
+    </button>
+    <button class="nav-btn" data-view="plan">
+      <span>ПЛАН</span>
+      <span class="nav-sub">4 НЕДЕЛИ</span>
+    </button>
+    <button class="nav-btn" data-view="diary">
+      <span>ДНЕВНИК</span>
+      <span class="nav-sub" id="navDiarySub">0 ЗАП.</span>
+    </button>
+    <button class="nav-btn" data-view="sync">
+      <span>СИНХР.</span>
+      <span class="nav-sub" id="navSyncSub">OFF</span>
+    </button>
+  </nav>
+
+  <!-- DEMO / GIF MODAL -->
+  <div id="demoModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="card-header dark">
+        <span class="section-label" id="demoModalTitle">ДЕМО УПРАЖНЕНИЯ</span>
+        <button class="btn btn-sm btn-orange" id="closeDemoModal" style="min-height:28px;padding:2px 8px;">✕</button>
+      </div>
+      <div class="demo-stage" id="demoStage"></div>
+      <div class="card-pad">
+        <div id="demoCues" style="font-size:13px;margin-bottom:10px;"></div>
+        <div class="form-row">
+          <label for="demoCustomUrl">Своя ссылка на GIF / MP4 / WebP</label>
+          <div style="display:flex;gap:6px;">
+            <input type="url" id="demoCustomUrl" placeholder="https://.../exercise.mp4 или .gif" />
+            <button class="btn btn-sm btn-lime" id="saveDemoUrlBtn">OK</button>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-block" id="clearDemoUrlBtn">Вернуть встроенную SVG-схему</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // ==================== 4-WEEK SAFE OPEN GYM PLAN (15 SESSIONS) ====================
+    // 22.12.2026 - 17.01.2027 | No heavy axial lumbar load, no kipping/hanging, no loaded wrist pronation.
+    const DEFAULT_PLAN = [
+      // WEEK 1 (Holiday adapted: 2 Gym + 1 Home)
+      {
+        id: 'w1d1', week: 1, num: 1, date: '2026-12-22', dayName: 'Вт',
+        title: 'Н1Д1 • Кор, Ягодицы и Таз + Аэробная база',
+        type: 'Open Gym', duration: '65 мин',
+        muscles: 'Кор, ягодицы, задняя поверхность бедра, плечи',
+        exercises: [
+          { id: 'bike_wu', block: 'РАЗМИНКА', name: 'BikeErg в спокойном темпе + 90/90 таз', sets: 1, rx: '8 мин + 2×8/стор', rest: 45, demo: 'erg', cues: 'Плавный каденс 75–85 RPM, затем мягкая ротация таза без рывков.', alt: 'Легкий шаг на эллипсе / ходьба 8 мин + мягкие наклоны таза лежа' },
+          { id: 'dead_bug', block: 'КОР', name: 'Dead Bug с паузой и давлением в фитбол/руки', sets: 3, rx: '10/стор (пауза 2с)', rest: 60, demo: 'core', cues: 'Поясница плотно прижата к полу на всем выдохе. Движение медленное.', alt: 'Изометрический Dead Bug (только выпрямление ног по очереди)' },
+          { id: 'glute_bridge_band', block: 'ЯГОДИЦЫ', name: 'Ягодичный мост с лентой (пауза наверху)', sets: 4, rx: '12–15 повт (пауза 2с)', rest: 75, demo: 'bridge', cues: 'Ребра вниз, подкрутить таз, давить пятками в пол. Поясница нейтральна.', alt: 'Изометрический ягодичный мост 4×30 сек без дополнительного веса' },
+          { id: 'landmine_press_hk', block: 'ПЛЕЧИ', name: 'Жим грифа в мине (Half-Kneeling Landmine Press)', sets: 4, rx: '10/руку', rest: 75, demo: 'press', cues: 'Нейтральный хват без залома кисти. Ягодица задней ноги напряжена.', alt: 'Жим гантели нейтральным хватом сидя с опорой спины (легкий вес)' },
+          { id: 'sled_push', block: 'СИЛА / НОГИ', name: 'Толкание саней (Sled Push, умеренный вес)', sets: 5, rx: '20 м', rest: 90, demo: 'lunge', cues: 'Прямые руки или высокий хват, ровная спина, короткий мощный шаг.', alt: 'Зашагивания на невысокую тумбу 40 см без веса 4×10/ногу' },
+          { id: 'farmer_carry', block: 'ХВАТ / КОР', name: 'Прогулка фермера (нейтральный хват KB/DB)', sets: 4, rx: '30 м', rest: 75, demo: 'carry', cues: 'Плечи опущены и отведены назад, шаг ровный, кисть строго по оси предплечья.', alt: 'Статическое удержание блина щипковым хватом (Plate Pinch) 4×25 сек' }
+        ]
+      },
+      {
+        id: 'w1d2', week: 1, num: 2, date: '2026-12-23', dayName: 'Ср',
+        title: 'Н1Д2 • Плечи (нейтральный хват), Стабильность, BikeErg',
+        type: 'Open Gym', duration: '65 мин',
+        muscles: 'Плечи, верх спины, кор, квадрицепсы, хват',
+        exercises: [
+          { id: 'skierg_wu', block: 'РАЗМИНКА', name: 'SkiErg легкий темп + разведение резины (Band Pull-Aparts)', sets: 2, rx: '3 мин + 15 повт', rest: 45, demo: 'erg', cues: 'Без резкого сгибания поясницы, длинный плавный гребок.', alt: 'BikeErg 6 мин + круги плечами с ПВХ-трубкой' },
+          { id: 'pallof_press', block: 'КОР', name: 'Жим Паллофа с резиной (антиротация)', sets: 3, rx: '12/стор (пауза 2с)', rest: 60, demo: 'core', cues: 'Таз и плечи зафиксированы, сопротивляйтесь скручиванию корпуса.', alt: 'Боковая планка с колен 3×30 сек/стор' },
+          { id: 'chest_supported_row', block: 'СПИНА', name: 'Тяга гантелей с опорой груди на наклонную скамью', sets: 4, rx: '12 повт (нейтральный хват)', rest: 75, demo: 'press', cues: 'Полная разгрузка поясницы, кисть строго нейтральна (ладони друг к другу).', alt: 'Тяга резины к поясу сидя с нейтральной рукоятью 4×15' },
+          { id: 'split_squat_bw', block: 'НОГИ / ТАЗ', name: 'Сплит-присед с опорой рукой (контроль таза)', sets: 3, rx: '10/ногу', rest: 75, demo: 'lunge', cues: 'Вертикальный корпус, колено по линии стопы, плавный спуск 3 сек.', alt: 'Ягодичный мост на одной ноге (опора пяткой на пол) 3×8/ногу' },
+          { id: 'side_plank_clam', block: 'ЯГОДИЦЫ / КОР', name: 'Боковая планка с колен + отведение бедра (Clamshell)', sets: 3, rx: '10/стор', rest: 60, demo: 'core', cues: 'Фокус на среднюю ягодичную, без провала в пояснице.', alt: 'Отведение бедра лежа на боку (Clamshell) с мягкой лентой 3×15/стор' },
+          { id: 'bike_intervals_1', block: 'КОНДИЦИЯ', name: 'BikeErg интервалы Zone 2–3', sets: 5, rx: '2 мин работа / 1 мин легко', rest: 60, demo: 'erg', cues: 'Ровное дыхание, RPE 7/10, без закисления.', alt: 'Ровный BikeErg 15 мин в разговорном темпе' }
+        ]
+      },
+      {
+        id: 'w1d3', week: 1, num: 3, date: '2026-12-26', dayName: 'Сб/Вс',
+        title: 'Н1Д3 • Домашняя сессия: Мобильность таза + Кор',
+        type: 'Home Session', duration: '40 мин',
+        muscles: 'Мобильность таза, кор, ягодицы, осанка',
+        exercises: [
+          { id: 'cat_cow_9090', block: 'МОБИЛЬНОСТЬ', name: 'Кошка-корова + 90/90 перекаты таза', sets: 3, rx: '8 + 8/стор', rest: 45, demo: 'bridge', cues: 'Движение строго в безболезненной амплитуде 0/10.', alt: 'Мягкие наклоны таза лежа на спине 3×12' },
+          { id: 'bird_dog', block: 'КОР', name: 'Bird-Dog с паузой 3 сек', sets: 3, rx: '8/стор', rest: 60, demo: 'core', cues: 'Не задирайте ногу высоко, тяните пятку назад, поясница не прогибается.', alt: 'Bird-Dog: вытягивать только ногу, руки на полу 3×10/стор' },
+          { id: 'sl_bridge_iso', block: 'ЯГОДИЦЫ', name: 'Ягодичный мост с шагом (Bridge March)', sets: 3, rx: '10 шагов/ногу', rest: 60, demo: 'bridge', cues: 'Таз не опускается при отрыве стопы. Темп контролируемый.', alt: 'Классический ягодичный мост 3×15 с паузой 2 сек' },
+          { id: 'wall_slides', block: 'ПЛЕЧИ', name: 'Скольжение руками по стене (Wall Slides)', sets: 3, rx: '12 повт', rest: 45, demo: 'press', cues: 'Поясница прижата к стене, ребра опущены, лопатки двигаются вверх.', alt: 'Сведение лопаток лежа на животе (Prone Y-T-W) 3×8' },
+          { id: 'couch_stretch', block: 'ЗАМИНКА', name: 'Couch Stretch + дыхание 90/90', sets: 2, rx: '90с/ногу + 2 мин', rest: 30, demo: 'lunge', cues: 'Подкрутить таз, мягкое вытяжение передней поверхности бедра.', alt: 'Выпад на колене с мягким подкручиванием таза 2×60с/ногу' }
+        ]
+      },
+
+      // WEEK 2 (4 Gym sessions: Mon 28.12, Wed 30.12, Sat 02.01, Sun 03.01)
+      {
+        id: 'w2d1', week: 2, num: 4, date: '2026-12-28', dayName: 'Пн',
+        title: 'Н2Д1 • Ягодичный мост, Односторонние ноги и Хват',
+        type: 'Open Gym', duration: '70 мин',
+        muscles: 'Ягодицы, бедра, кор, хват',
+        exercises: [
+          { id: 'bike_wu_2', block: 'РАЗМИНКА', name: 'BikeErg + World’s Greatest Stretch (мягко)', sets: 1, rx: '8 мин + 5/стор', rest: 45, demo: 'erg', cues: 'Разогрев суставов до легкой испарины.', alt: 'BikeErg 8 мин + перекаты стоп и таза' },
+          { id: 'hip_thrust_bench', block: 'ЯГОДИЦЫ', name: 'Ягодичный мост с опорой спины на скамью (DB/блин)', sets: 4, rx: '12 повт (темп 2-2-1)', rest: 90, demo: 'bridge', cues: 'Подбородок слегка прижат, взгляд вперед, полное разгибание таза без прогиба поясницы.', alt: 'Ягодичный мост с пола с блином на бедрах 4×15' },
+          { id: 'step_up_low', block: 'НОГИ', name: 'Зашагивания на тумбу 40–50 см (контроль спуска)', sets: 4, rx: '10/ногу', rest: 75, demo: 'lunge', cues: 'Толчок рабочей пяткой, медленный спуск 3 сек. Вес — нейтральные гантели по бокам.', alt: 'Сплит-присед с собственным весом 3×10/ногу' },
+          { id: 'dead_bug_band', block: 'КОР', name: 'Dead Bug с натяжением резины руками', sets: 3, rx: '10/стор', rest: 60, demo: 'core', cues: 'Резина зацеплена за стойку — включает широчайшие и стабилизирует поясницу.', alt: 'Классический Dead Bug 3×10/стор' },
+          { id: 'plate_pinch', block: 'ХВАТ', name: 'Удержание блинов щипковым хватом (Plate Pinch)', sets: 4, rx: '30–40 сек', rest: 60, demo: 'carry', cues: 'Кисть прямая, без скручивания. Подберите вес под 30+ сек уверенного удержания.', alt: 'Прогулка фермера с нейтральной ручкой 4×30 м' },
+          { id: 'erg_emom_12', block: 'КОНДИЦИЯ', name: 'EMOM 12 мин: BikeErg (12–15 кал) / Пауза', sets: 6, rx: 'Чет: BikeErg • Нечет: Планк 30с', rest: 60, demo: 'erg', cues: 'Держите запас 15–20 сек внутри каждой минуты.', alt: 'Ровный BikeErg 12 мин (RPE 7)' }
+        ]
+      },
+      {
+        id: 'w2d2', week: 2, num: 5, date: '2026-12-30', dayName: 'Ср',
+        title: 'Н2Д2 • Плечи, Спина без осевой нагрузки, Антиротация',
+        type: 'Open Gym', duration: '70 мин',
+        muscles: 'Плечи, широчайшие, ромбовидные, кор',
+        exercises: [
+          { id: 'skierg_band_2', block: 'РАЗМИНКА', name: 'SkiErg + Face Pull с резиной', sets: 2, rx: '4 мин + 15 повт', rest: 45, demo: 'erg', cues: 'Локти на уровне плеч, контроль лопаток.', alt: 'BikeErg 6 мин + разведение резины 2×15' },
+          { id: 'db_neutral_floor_press', block: 'ЖИМ', name: 'Жим гантелей с пола (нейтральный хват)', sets: 4, rx: '10–12 повт', rest: 75, demo: 'press', cues: 'Локти под 45°, поясница на полу, запястье строго вертикально.', alt: 'Отжимания от высокой опоры / тумбы на параллетах (нейтральный хват) 4×10' },
+          { id: 'chest_row_2', block: 'ТЯГА', name: 'Тяга гантелей с опорой груди на скамью (пауза наверху)', sets: 4, rx: '10–12 повт', rest: 75, demo: 'press', cues: 'Пауза 1 сек в верхней точке, локти вдоль корпуса.', alt: 'Тяга резины сидя нейтральным хватом 4×15' },
+          { id: 'landmine_press_2', block: 'ПЛЕЧИ', name: 'Жим грифа в мине стоя на одном колене', sets: 3, rx: '10/руку', rest: 75, demo: 'press', cues: 'Плавный жим по дуге, вверху легкая протракция лопатки.', alt: 'Боковые подъемы рук с легкими гантелями сидя 3×15' },
+          { id: 'pallof_iso', block: 'КОР', name: 'Жим Паллофа + удержание 15 сек на последнем повторе', sets: 3, rx: '10/стор + 15с', rest: 60, demo: 'core', cues: 'Никакого смещения корпуса в сторону стойки.', alt: 'Боковая планка 3×35 сек/стор' },
+          { id: 'sled_drag', block: 'КОНДИЦИЯ / НОГИ', name: 'Обратная тяга саней (Backward Sled Drag)', sets: 4, rx: '25 м', rest: 75, demo: 'lunge', cues: 'Отлично грузит квадрицепсы и бережет поясницу. Шаг с носка на пятку.', alt: 'BikeErg тяжелая передача 4×45 сек / 45 сек отдых' }
+        ]
+      },
+      {
+        id: 'w2d3', week: 2, num: 6, date: '2027-01-02', dayName: 'Сб',
+        title: 'Н2Д3 • Кардио-движок (Erg Mix) + Стабильность таза',
+        type: 'Open Gym', duration: '65 мин',
+        muscles: 'Сердечно-сосудистая система, ягодицы, кор',
+        exercises: [
+          { id: 'mob_hip_w2', block: 'РАЗМИНКА', name: '90/90 таз + активация средней ягодичной с лентой', sets: 2, rx: '10 шагов вбок + 10 приседов', rest: 45, demo: 'bridge', cues: 'Монстр-волк с лентой над коленями, корпус ровный.', alt: 'Ягодичный мост без веса 2×12' },
+          { id: 'erg_mix_24', block: 'КОНДИЦИЯ', name: '3 раунда: 4 мин BikeErg + 3 мин SkiErg + 2 мин отдых', sets: 3, rx: '7 мин работа / 2 мин отдых', rest: 120, demo: 'erg', cues: 'Устойчивый темп RPE 7.5, следим за ровной поясницей на SkiErg.', alt: 'BikeErg 3×7 мин / 2 мин отдых' },
+          { id: 'copenhagen_knee', block: 'ТАЗ / КОР', name: 'Копенгагенская планка (укороченный рычаг с колена)', sets: 3, rx: '20–25 сек/стор', rest: 60, demo: 'core', cues: 'Укрепляет приводящие и стабилизирует таз. При дискомфорте — сразу стоп.', alt: 'Сжатие мяча/подушки коленями лежа на спине 3×30 сек' },
+          { id: 'suitcase_carry', block: 'ХВАТ / КОР', name: 'Односторонняя прогулка (Suitcase Carry)', sets: 3, rx: '25 м/руку', rest: 60, demo: 'carry', cues: 'Не заваливайтесь в сторону гири, плечи строго горизонтальны.', alt: 'Симметричная прогулка фермера 3×30 м' }
+        ]
+      },
+      {
+        id: 'w2d4', week: 2, num: 7, date: '2027-01-03', dayName: 'Вс',
+        title: 'Н2Д4 • Силовой контроль: Мост, Сани, Плечи, Мобильность',
+        type: 'Open Gym', duration: '65 мин',
+        muscles: 'Ягодицы, квадрицепсы, плечи, кор, хват',
+        exercises: [
+          { id: 'wu_w2d4', block: 'РАЗМИНКА', name: 'BikeErg 6 мин + лопаточные отжимания от тумбы', sets: 2, rx: '12 повт', rest: 45, demo: 'press', cues: 'Прямые руки, движение только за счет сведения/разведения лопаток.', alt: 'Разведение резины 2×15' },
+          { id: 'b_stance_bridge', block: 'ЯГОДИЦЫ', name: 'B-Stance ягодичный мост (акцент на одну ногу)', sets: 4, rx: '10/ногу', rest: 75, demo: 'bridge', cues: 'Опорная нога близко, вторая на пятке чуть дальше для баланса.', alt: 'Двуногий ягодичный мост 4×15' },
+          { id: 'goblet_box_squat_light', block: 'НОГИ', name: 'Присед на тумбу с гантелью у груди (легкий/средний)', sets: 4, rx: '10 повт (до касания)', rest: 90, demo: 'lunge', cues: 'Удерживайте гантель вертикально (нейтральный хват), поясница строго 0/10.', alt: 'Толкание саней 4×20 м' },
+          { id: 'kb_bottoms_up_hold', block: 'ПЛЕЧИ / ХВАТ', name: 'Статика / медленный жим гири дном вверх (легкая гиря)', sets: 3, rx: '20с удержание или 6 жимов/руку', rest: 60, demo: 'press', cues: 'Только если левая кисть и сгиб строго 0/10! Идеально для стабильности плеча.', alt: 'Нейтральный жим гантели сидя 3×12/руку' },
+          { id: 'stir_the_pot', block: 'КОР', name: 'Планка с предплечий на фитболе (или классика)', sets: 3, rx: '35–45 сек', rest: 60, demo: 'core', cues: 'Ягодицы сжаты, таз не провисает.', alt: 'Dead Bug медленный 3×10/стор' }
+        ]
+      },
+
+      // WEEK 3 (Standard: Tue 05.01, Thu 07.01, Sat 09.01, Sun 10.01)
+      {
+        id: 'w3d1', week: 3, num: 8, date: '2027-01-05', dayName: 'Вт',
+        title: 'Н3Д1 • Прогрессия: Hip Thrust, Сани, Landmine, Фермер',
+        type: 'Open Gym', duration: '70 мин',
+        muscles: 'Ягодицы, бедра, плечи, кор, хват',
+        exercises: [
+          { id: 'wu_w3d1', block: 'РАЗМИНКА', name: 'BikeErg + 90/90 таз + Clamshell с лентой', sets: 2, rx: '6 мин + 12/стор', rest: 45, demo: 'bridge', cues: 'Активация ягодичных до начала силовой части.', alt: 'BikeErg 6 мин + легкий ягодичный мост 2×12' },
+          { id: 'hip_thrust_w3', block: 'ЯГОДИЦЫ', name: 'Ягодичный мост со скамьи (прогрессия веса)', sets: 4, rx: '10–12 повт (пауза 2с)', rest: 90, demo: 'bridge', cues: 'Плавно добавьте вес при 0/10 в пояснице.', alt: 'B-Stance ягодичный мост с пола 4×12/ногу' },
+          { id: 'landmine_press_w3', block: 'ПЛЕЧИ', name: 'Жим грифа в мине (Half-Kneeling, +2.5–5 кг)', sets: 4, rx: '8–10/руку', rest: 75, demo: 'press', cues: 'Контроль ребер, не отклоняйтесь назад.', alt: 'Жим гантелей с пола нейтральным хватом 4×10' },
+          { id: 'sled_push_heavy', block: 'СИЛА / НОГИ', name: 'Толкание саней (Sled Push, плотный вес)', sets: 6, rx: '20 м', rest: 90, demo: 'lunge', cues: 'Сильная опора ногами, без округления поясницы.', alt: 'Зашагивания на тумбу с гантелями 4×10/ногу' },
+          { id: 'farmer_carry_w3', block: 'ХВАТ / КОР', name: 'Прогулка фермера (увеличенная дистанция)', sets: 4, rx: '40 м', rest: 75, demo: 'carry', cues: 'Нейтральный хват, ровный темп, не раскачиваться.', alt: 'Plate Pinch 4×35 сек' },
+          { id: 'side_plank_w3', block: 'КОР', name: 'Боковая планка прямая (или с колен)', sets: 3, rx: '40 сек/стор', rest: 45, demo: 'core', cues: 'Одна линия от головы до стоп.', alt: 'Боковая планка с колен 3×40 сек/стор' }
+        ]
+      },
+      {
+        id: 'w3d2', week: 3, num: 9, date: '2027-01-07', dayName: 'Чт',
+        title: 'Н3Д2 • Верх спины, Плечи, Антиротация + Интервалы',
+        type: 'Open Gym', duration: '70 мин',
+        muscles: 'Спина, плечи, кор, выносливость',
+        exercises: [
+          { id: 'wu_w3d2', block: 'РАЗМИНКА', name: 'SkiErg + Band Pull-Aparts + Y-T-W', sets: 2, rx: '3 мин + 12 повт', rest: 45, demo: 'erg', cues: 'Разогреть заднюю дельту и стабилизаторы лопаток.', alt: 'BikeErg 5 мин + разведение резины' },
+          { id: 'chest_row_w3', block: 'СПИНА', name: 'Тяга гантелей на наклонной скамье (нейтральный хват)', sets: 4, rx: '10 повт (темп 3-1-1)', rest: 75, demo: 'press', cues: 'Медленное опускание 3 сек, грудь плотно прижата к скамье.', alt: 'Тяга резины сидя 4×15' },
+          { id: 'db_floor_press_w3', block: 'ЖИМ', name: 'Поочередный жим гантелей с пола (нейтральный хват)', sets: 4, rx: '10/руку', rest: 75, demo: 'press', cues: 'Пока одна рука жмет, вторая держит верхнюю точку — дополнительно включает кор.', alt: 'Обычный жим гантелей с пола двумя руками 4×10' },
+          { id: 'pallof_w3', block: 'КОР', name: 'Жим Паллофа стоя на одном колене', sets: 3, rx: '12/стор', rest: 60, demo: 'core', cues: 'Более узкая база опоры — сильнее работают ягодица и кор.', alt: 'Жим Паллофа стоя 3×12/стор' },
+          { id: 'bike_intervals_w3', block: 'КОНДИЦИЯ', name: 'BikeErg интервалы: 6 × (90с темп / 60с легко)', sets: 6, rx: '90с / 60с (RPE 8)', rest: 60, demo: 'erg', cues: 'Высокий каденс 85–95 RPM на рабочих отрезках.', alt: 'BikeErg 15 мин ровно Zone 2' }
+        ]
+      },
+      {
+        id: 'w3d3', week: 3, num: 10, date: '2027-01-09', dayName: 'Сб',
+        title: 'Н3Д3 • Длинный Erg-блок + Таз и Односторонняя сила',
+        type: 'Open Gym', duration: '70 мин',
+        muscles: 'Выносливость, ноги, ягодицы, кор',
+        exercises: [
+          { id: 'wu_w3d3', block: 'РАЗМИНКА', name: 'Ходьба с лентой + мобилизация голеностопа и таза', sets: 2, rx: '12 шагов + 8/стор', rest: 45, demo: 'lunge', cues: 'Мягкое включение стоп, коленей и таза.', alt: 'BikeErg 6 мин' },
+          { id: 'erg_30_block', block: 'КОНДИЦИЯ', name: 'EMOM 24 мин (4 круга × 6 мин): Bike / Ski / Carry / Отдых', sets: 4, rx: 'М1-2: Bike • М3-4: Ski • М5: Carry • М6: Отдых', rest: 60, demo: 'erg', cues: 'Дыхание ровное, смена темпа без рывков. На Carry нейтральный хват.', alt: '20 мин чередование: 2 мин BikeErg / 1 мин спокойный шаг' },
+          { id: 'split_squat_w3', block: 'НОГИ / ТАЗ', name: 'Сплит-присед с легкой гантелью в противоположной руке', sets: 3, rx: '10/ногу', rest: 75, demo: 'lunge', cues: 'Контралатеральная нагрузка отлично включает среднюю ягодичную.', alt: 'Зашагивания на тумбу 40 см 3×10/ногу' },
+          { id: 'dead_bug_w3', block: 'КОР', name: 'Dead Bug с паузой 3 сек в растяжении', sets: 3, rx: '8/стор', rest: 60, demo: 'core', cues: 'Выдох в нижней точке, поясница приклеена к полу.', alt: 'Bird-Dog 3×8/стор' }
+        ]
+      },
+      {
+        id: 'w3d4', week: 3, num: 11, date: '2027-01-10', dayName: 'Вс',
+        title: 'Н3Д4 • Ягодицы, Плечи, Хват + Восстановительная мобильность',
+        type: 'Open Gym', duration: '65 мин',
+        muscles: 'Ягодицы, плечи, хват, мобильность',
+        exercises: [
+          { id: 'wu_w3d4', block: 'РАЗМИНКА', name: 'BikeErg 5 мин + Wall Slides', sets: 2, rx: '12 повт', rest: 45, demo: 'press', cues: 'Спокойный вход в тренировку.', alt: 'Разведение резины 2×15' },
+          { id: 'sl_bridge_bench', block: 'ЯГОДИЦЫ', name: 'Ягодичный мост на одной ноге с опорой на скамью (или B-Stance)', sets: 4, rx: '10/ногу', rest: 75, demo: 'bridge', cues: 'Полный контроль таза без завала в сторону.', alt: 'Ягодичный мост двумя ногами 4×15' },
+          { id: 'sled_drag_w3', block: 'НОГИ', name: 'Обратная тяга саней (Backward Sled Drag)', sets: 5, rx: '25 м', rest: 75, demo: 'lunge', cues: 'Уверенный шаг, непрерывное напряжение квадрицепсов.', alt: 'Присед на тумбу с собственным весом 4×12' },
+          { id: 'face_pull_ext', block: 'ПЛЕЧИ', name: 'Face Pull + внешняя ротация плеча с резиной', sets: 4, rx: '15 повт', rest: 45, demo: 'press', cues: 'Здоровье вращательной манжеты, локти стабильны.', alt: 'Band Pull-Aparts 4×15' },
+          { id: 'towel_or_pinch', block: 'ХВАТ', name: 'Удержание гантелей нейтрально / Plate Pinch (суперсет)', sets: 3, rx: '35–45 сек', rest: 60, demo: 'carry', cues: 'Следите за сгибом левой руки: строго 0/10.', alt: 'Прогулка фермера с умеренным весом 3×30 м' },
+          { id: 'mob_cooldown_w3', block: 'ЗАМИНКА', name: 'Couch Stretch + 90/90 дыхание', sets: 2, rx: '2 мин/стор', rest: 30, demo: 'bridge', cues: 'Снижаем пульс и расслабляем сгибатели бедра.', alt: 'Спокойная ходьба 5 мин' }
+        ]
+      },
+
+      // WEEK 4 (Consolidation + Benchmark check without risky movements: Tue 12.01, Thu 14.01, Sat 16.01, Sun 17.01)
+      {
+        id: 'w4d1', week: 4, num: 12, date: '2027-01-12', dayName: 'Вт',
+        title: 'Н4Д1 • Пик силы (безопасный): Hip Thrust, Landmine, Сани',
+        type: 'Open Gym', duration: '70 мин',
+        muscles: 'Ягодицы, бедра, плечи, кор, хват',
+        exercises: [
+          { id: 'wu_w4d1', block: 'РАЗМИНКА', name: 'BikeErg 6 мин + активация таза и кора', sets: 2, rx: '8 Dead Bug + 10 мостов', rest: 45, demo: 'erg', cues: 'Подготовка ЦНС к плотным рабочим подходам.', alt: 'BikeErg 8 мин' },
+          { id: 'hip_thrust_peak', block: 'ЯГОДИЦЫ', name: 'Ягодичный мост со скамьи (рабочий пик 4 недели)', sets: 5, rx: '8–10 повт (пауза 2с)', rest: 90, demo: 'bridge', cues: 'Лучшая техника за цикл, поясница строго 0/10.', alt: 'Ягодичный мост с пола 4×15' },
+          { id: 'landmine_peak', block: 'ПЛЕЧИ', name: 'Жим грифа в мине (Half-Kneeling)', sets: 4, rx: '8/руку', rest: 90, demo: 'press', cues: 'Уверенный мощный жим, плавный возврат.', alt: 'Жим гантелей с пола нейтрально 4×10' },
+          { id: 'sled_push_peak', block: 'СИЛА / НОГИ', name: 'Толкание саней (Sled Push)', sets: 6, rx: '20 м', rest: 90, demo: 'lunge', cues: 'Ровный корпус, плотный упор.', alt: 'Зашагивания на тумбу 4×10/ногу' },
+          { id: 'farmer_peak', block: 'ХВАТ / КОР', name: 'Прогулка фермера (тяжелее на 1 шаг при 0/10)', sets: 4, rx: '35–40 м', rest: 75, demo: 'carry', cues: 'Кисть прямая, контроль дыхания под нагрузкой.', alt: 'Plate Pinch 4×40 сек' }
+        ]
+      },
+      {
+        id: 'w4d2', week: 4, num: 13, date: '2027-01-14', dayName: 'Чт',
+        title: 'Н4Д2 • Спина, Плечи, Кор + Скоростной BikeErg',
+        type: 'Open Gym', duration: '70 мин',
+        muscles: 'Спина, плечи, кор, аэробная мощность',
+        exercises: [
+          { id: 'wu_w4d2', block: 'РАЗМИНКА', name: 'SkiErg + Band Pull-Aparts', sets: 2, rx: '3 мин + 15 повт', rest: 45, demo: 'erg', cues: 'Разогреть верх спины и плечи.', alt: 'BikeErg 6 мин' },
+          { id: 'chest_row_w4', block: 'СПИНА', name: 'Тяга гантелей на наклонной скамье (нейтрально)', sets: 4, rx: '10 повт', rest: 75, demo: 'press', cues: 'Полное сведение лопаток без рывка.', alt: 'Тяга резины сидя 4×15' },
+          { id: 'floor_press_w4', block: 'ЖИМ', name: 'Жим гантелей с пола (нейтральный хват)', sets: 4, rx: '8–10 повт', rest: 75, demo: 'press', cues: 'Стабильный хват, локти под 45°.', alt: 'Отжимания на параллетах от тумбы 4×10' },
+          { id: 'pallof_w4', block: 'КОР', name: 'Жим Паллофа с удержанием 20 сек', sets: 3, rx: '8/стор + 20с', rest: 60, demo: 'core', cues: 'Жесткий кор на всем подходе.', alt: 'Боковая планка 3×45 сек/стор' },
+          { id: 'bike_test_w4', block: 'КОНДИЦИЯ', name: 'BikeErg 5 раундов: 2 мин темп / 1 мин легко', sets: 5, rx: 'Сравнить средний ватт с Н1', rest: 60, demo: 'erg', cues: 'Зафиксируйте средний Watt/RPM в поле «Результат» для сравнения прогресса.', alt: 'BikeErg 15 мин Zone 2' }
+        ]
+      },
+      {
+        id: 'w4d3', week: 4, num: 14, date: '2027-01-16', dayName: 'Сб',
+        title: 'Н4Д3 • Контрольный Open Gym Микс (без осевых рисков)',
+        type: 'Open Gym', duration: '65 мин',
+        muscles: 'Все тело, выносливость, кор, хват',
+        exercises: [
+          { id: 'wu_w4d3', block: 'РАЗМИНКА', name: 'BikeErg 6 мин + 90/90 таз + проходка с лентой', sets: 2, rx: '10/стор', rest: 45, demo: 'bridge', cues: 'Плавный разогрев.', alt: 'BikeErg 8 мин' },
+          { id: 'safe_wod_w4', block: 'КОНДИЦИЯ', name: 'AMRAP 20 мин (темп RPE 7.5–8): 18 кал BikeErg • 12 мостов • 20м Sled Push • 30м Farmer Carry', sets: 1, rx: '20 мин (записать раунды)', rest: 120, demo: 'erg', cues: 'Идеальный безопасный тест выносливости. Сохраняйте технику на каждом круге.', alt: 'EMOM 16 мин: BikeErg / Ягодичный мост / Планка / Отдых' },
+          { id: 'dead_bug_fin', block: 'КОР / ЗАМИНКА', name: 'Dead Bug медленный + дыхание 90/90', sets: 3, rx: '8/стор + 2 мин', rest: 45, demo: 'core', cues: 'Выровнять дыхание и разгрузить поясницу после работы.', alt: 'Дыхание 90/90 лежа на полу 3 мин' }
+        ]
+      },
+      {
+        id: 'w4d4', week: 4, num: 15, date: '2027-01-17', dayName: 'Вс',
+        title: 'Н4Д4 • Разгрузка, Мобильность таза и Итоги цикла',
+        type: 'Active Recovery', duration: '55 мин',
+        muscles: 'Мобильность, ягодицы, плечи, восстановление',
+        exercises: [
+          { id: 'bike_rec', block: 'АЭРОБИКА', name: 'BikeErg Zone 1–2 (восстановление)', sets: 1, rx: '18 мин (легкий каденс)', rest: 60, demo: 'erg', cues: 'Разговорный темп, пульс спокойный, RPE 4–5.', alt: 'Спокойная ходьба 20 мин' },
+          { id: 'bridge_ctrl', block: 'ЯГОДИЦЫ', name: 'Ягодичный мост (технический контроль)', sets: 3, rx: '12 повт (темп 3-2-2)', rest: 60, demo: 'bridge', cues: 'Без тяжелого веса — проверка симметрии и легкости движения.', alt: 'Изометрия моста 3×30 сек' },
+          { id: 'shoulder_health', block: 'ПЛЕЧИ', name: 'Wall Slides + Face Pull с легкой резиной', sets: 3, rx: '12 + 15 повт', rest: 45, demo: 'press', cues: 'Раскрытие грудного отдела и легкость лопаток.', alt: 'Band Pull-Aparts 3×15' },
+          { id: 'mob_final', block: 'МОБИЛЬНОСТЬ', name: '90/90 таз + Couch Stretch + подведение итогов цикла', sets: 2, rx: '2 мин/стор', rest: 30, demo: 'lunge', cues: 'Отметьте в дневнике итог 4 недель и динамику боли/самочувствия.', alt: 'Легкая растяжка 10 мин' }
+        ]
+      }
+    ];
+
+    const PAIN_CHIPS = ['Нет', 'Поясница', 'Сгиб левой руки', 'Запястье', 'Ягодица/таз', 'Плечо'];
+
+    // ==================== STORAGE KEYS & STATE ====================
+    const KEYS = {
+      progress: 'cf_brut_progress_v1',
+      diary: 'cf_brut_diary_v1',
+      queue: 'cf_brut_queue_v1',
+      syncCfg: 'cf_sync_config',
+      customMedia: 'cf_brut_media_v1',
+      sheetPlan: 'cf_brut_sheet_plan_v1',
+      sheetExercises: 'cf_brut_sheet_ex_v1',
+      useSheetPlan: 'cf_brut_use_sheet_plan_v1',
+      lastSession: 'cf_brut_last_session_v1'
+    };
+
+    const loadJSON = (k, fallback) => {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; }
+      catch { return fallback; }
+    };
+    const saveJSON = (k, v) => {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { console.error(e); }
+    };
+
+    let state = {
+      progress: loadJSON(KEYS.progress, {}), // { [sessionId]: { completed: bool, sets: { [exId]: [{done, weight}] }, pain: { [exId]: bool }, swapped: { [exId]: bool } } }
+      diary: loadJSON(KEYS.diary, []),
+      queue: loadJSON(KEYS.queue, []),
+      syncCfg: loadJSON(KEYS.syncCfg, { url: '', token: '' }),
+      customMedia: loadJSON(KEYS.customMedia, {}),
+      sheetPlanRaw: loadJSON(KEYS.sheetPlan, []),
+      sheetExercises: loadJSON(KEYS.sheetExercises, []),
+      useSheetPlan: loadJSON(KEYS.useSheetPlan, false),
+      currentSessionIdx: 0,
+      diaryFilter: 'all',
+      diarySearch: ''
+    };
+
+    // ==================== HELPERS ====================
+    const $ = (id) => document.getElementById(id);
+    const todayISO = () => {
+      const d = new Date();
+      const off = d.getTimezoneOffset();
+      return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function addLog(msg) {
+      const box = $('syncLogBox');
+      const t = new Date().toTimeString().slice(0, 8);
+      box.textContent = `[${t}] ${msg}\n` + box.textContent;
+    }
+
+    function getActivePlan() {
+      if (state.useSheetPlan && Array.isArray(state.sheetPlanRaw) && state.sheetPlanRaw.length > 0) {
+        const built = buildPlanFromSheet(state.sheetPlanRaw);
+        if (built.length > 0) return built;
+      }
+      return DEFAULT_PLAN;
+    }
+
+    function buildPlanFromSheet(rows) {
+      const map = new Map();
+      let seq = 1;
+      rows.forEach((r) => {
+        const dayId = String(r.day_id || r.date || ('day_' + seq));
+        if (!map.has(dayId)) {
+          map.set(dayId, {
+            id: dayId,
+            week: Number(r.week) || 1,
+            num: seq++,
+            date: String(r.date || ''),
+            dayName: '',
+            title: String(r.title || ('Сессия ' + dayId)),
+            type: 'Open Gym',
+            duration: '65 мин',
+            muscles: 'Из App_Plan',
+            exercises: []
+          });
+        }
+        const exId = String(r.exercise_id || ('ex_' + map.get(dayId).exercises.length));
+        const exMeta = state.sheetExercises.find(e => String(e.exercise_id) === exId || String(e.name) === String(r.exercise_name));
+        map.get(dayId).exercises.push({
+          id: exId,
+          block: String(r.block || 'БЛОК'),
+          name: String(r.exercise_name || 'Упражнение'),
+          sets: Math.max(1, Number(r.sets) || 3),
+          rx: String(r.reps_or_time || '') + (r.target_load ? ' • ' + r.target_load : ''),
+          rest: Number(r.rest_sec) || 75,
+          demo: 'core',
+          cues: String(r.notes || (exMeta && exMeta.cues) || 'Правило боли: строго 0/10.'),
+          alt: String((exMeta && exMeta.safe_alternative) || 'Остановить упражнение или заменить на мягкий BikeErg / дыхание 90/90'),
+          mediaUrl: exMeta && exMeta.media_url ? String(exMeta.media_url) : ''
+        });
+      });
+      return Array.from(map.values());
+    }
+
+    function getSessionState(session) {
+      if (!state.progress[session.id]) {
+        state.progress[session.id] = { completed: false, sets: {}, pain: {}, swapped: {} };
+      }
+      const st = state.progress[session.id];
+      session.exercises.forEach(ex => {
+        if (!Array.isArray(st.sets[ex.id]) || st.sets[ex.id].length !== ex.sets) {
+          const prev = Array.isArray(st.sets[ex.id]) ? st.sets[ex.id] : [];
+          st.sets[ex.id] = Array.from({ length: ex.sets }, (_, i) => prev[i] || { done: false, weight: '' });
+        }
+      });
+      return st;
+    }
+
+    function getExerciseMediaUrl(ex) {
+      if (state.customMedia[ex.id]) return state.customMedia[ex.id];
+      if (ex.mediaUrl) return ex.mediaUrl;
+      const found = state.sheetExercises.find(e => String(e.exercise_id) === ex.id || String(e.name).toLowerCase() === ex.name.toLowerCase());
+      return found && found.media_url ? String(found.media_url) : '';
+    }
+
+    // ==================== SVG DEMOS ====================
+    function renderDemoSVG(kind) {
+      const common = 'viewBox="0 0 240 160" width="240" height="160" xmlns="http://www.w3.org/2000/svg"';
+      if (kind === 'bridge') {
+        return `<svg ${common}>
+          <line x1="20" y1="135" x2="220" y2="135" stroke="#F2EFE9" stroke-width="3"/>
+          <g class="anim-bridge">
+            <circle cx="52" cy="118" r="11" fill="#C8FF00"/>
+            <line x1="63" y1="122" x2="130" y2="96" stroke="#F2EFE9" stroke-width="8" stroke-linecap="round"/>
+            <line x1="130" y1="96" x2="168" y2="108" stroke="#FF3B00" stroke-width="8" stroke-linecap="round"/>
+            <line x1="168" y1="108" x2="176" y2="133" stroke="#F2EFE9" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <text x="120" y="24" fill="#C8FF00" font-family="monospace" font-size="11" text-anchor="middle">ТАЗ ВВЕРХ • ПАУЗА 2С • 0/10</text>
+        </svg>`;
+      }
+      if (kind === 'press') {
+        return `<svg ${common}>
+          <line x1="30" y1="140" x2="210" y2="140" stroke="#F2EFE9" stroke-width="3"/>
+          <circle cx="120" cy="64" r="11" fill="#F2EFE9"/>
+          <line x1="120" y1="76" x2="120" y2="124" stroke="#F2EFE9" stroke-width="8" stroke-linecap="round"/>
+          <g class="anim-press">
+            <line x1="86" y1="78" x2="154" y2="78" stroke="#C8FF00" stroke-width="7" stroke-linecap="round"/>
+            <rect x="74" y="68" width="14" height="20" fill="#FF3B00"/>
+            <rect x="152" y="68" width="14" height="20" fill="#FF3B00"/>
+          </g>
+          <text x="120" y="22" fill="#C8FF00" font-family="monospace" font-size="11" text-anchor="middle">НЕЙТРАЛЬНЫЙ ХВАТ • КОНТРОЛЬ</text>
+        </svg>`;
+      }
+      if (kind === 'carry') {
+        return `<svg ${common}>
+          <line x1="20" y1="142" x2="220" y2="142" stroke="#F2EFE9" stroke-width="3"/>
+          <g class="anim-carry">
+            <circle cx="120" cy="44" r="11" fill="#F2EFE9"/>
+            <line x1="120" y1="56" x2="120" y2="104" stroke="#F2EFE9" stroke-width="8" stroke-linecap="round"/>
+            <line x1="96" y1="62" x2="96" y2="104" stroke="#C8FF00" stroke-width="6" stroke-linecap="round"/>
+            <line x1="144" y1="62" x2="144" y2="104" stroke="#C8FF00" stroke-width="6" stroke-linecap="round"/>
+            <rect x="86" y="102" width="20" height="18" fill="#FF3B00"/>
+            <rect x="134" y="102" width="20" height="18" fill="#FF3B00"/>
+            <line x1="112" y1="104" x2="104" y2="138" stroke="#F2EFE9" stroke-width="7"/>
+            <line x1="128" y1="104" x2="136" y2="138" stroke="#F2EFE9" stroke-width="7"/>
+          </g>
+          <text x="120" y="22" fill="#C8FF00" font-family="monospace" font-size="11" text-anchor="middle">РОВНЫЕ ПЛЕЧИ • ПРЯМАЯ КИСТЬ</text>
+        </svg>`;
+      }
+      if (kind === 'erg') {
+        return `<svg ${common}>
+          <circle cx="120" cy="85" r="42" fill="none" stroke="#F2EFE9" stroke-width="4"/>
+          <g class="anim-erg">
+            <line x1="120" y1="45" x2="120" y2="125" stroke="#C8FF00" stroke-width="5"/>
+            <line x1="80" y1="85" x2="160" y2="85" stroke="#FF3B00" stroke-width="5"/>
+          </g>
+          <circle cx="120" cy="85" r="9" fill="#111111" stroke="#C8FF00" stroke-width="3"/>
+          <text x="120" y="22" fill="#C8FF00" font-family="monospace" font-size="11" text-anchor="middle">РОВНЫЙ КАДЕНС • РИТМ ДЫХАНИЯ</text>
+        </svg>`;
+      }
+      if (kind === 'lunge') {
+        return `<svg ${common}>
+          <line x1="20" y1="142" x2="220" y2="142" stroke="#F2EFE9" stroke-width="3"/>
+          <g class="anim-lunge">
+            <circle cx="118" cy="40" r="11" fill="#C8FF00"/>
+            <line x1="118" y1="52" x2="118" y2="92" stroke="#F2EFE9" stroke-width="8" stroke-linecap="round"/>
+            <line x1="118" y1="92" x2="154" y2="96" stroke="#FF3B00" stroke-width="7" stroke-linecap="round"/>
+            <line x1="154" y1="96" x2="154" y2="132" stroke="#F2EFE9" stroke-width="7" stroke-linecap="round"/>
+            <line x1="118" y1="92" x2="86" y2="118" stroke="#F2EFE9" stroke-width="7" stroke-linecap="round"/>
+            <line x1="86" y1="118" x2="64" y2="132" stroke="#F2EFE9" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <text x="120" y="20" fill="#C8FF00" font-family="monospace" font-size="11" text-anchor="middle">ВЕРТИКАЛЬНЫЙ КОРПУС • 3С ВНИЗ</text>
+        </svg>`;
+      }
+      // core default
+      return `<svg ${common}>
+        <line x1="20" y1="130" x2="220" y2="130" stroke="#F2EFE9" stroke-width="3"/>
+        <g class="anim-core">
+          <circle cx="62" cy="112" r="10" fill="#C8FF00"/>
+          <line x1="74" y1="114" x2="156" y2="114" stroke="#F2EFE9" stroke-width="9" stroke-linecap="round"/>
+          <line x1="156" y1="114" x2="196" y2="88" stroke="#FF3B00" stroke-width="7" stroke-linecap="round"/>
+          <line x1="100" y1="112" x2="100" y2="70" stroke="#C8FF00" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <text x="120" y="24" fill="#C8FF00" font-family="monospace" font-size="11" text-anchor="middle">ПОЯСНИЦА ПРИЖАТА • ВЫДОХ</text>
+      </svg>`;
+    }
+
+    // ==================== RENDER WORKOUT ====================
+    function renderSessionSelector() {
+      const plan = getActivePlan();
+      if (state.currentSessionIdx >= plan.length) state.currentSessionIdx = 0;
+      const sel = $('sessionSelect');
+      sel.innerHTML = plan.map((s, i) => {
+        const done = state.progress[s.id] && state.progress[s.id].completed ? '✓ ' : '';
+        return `<option value="${i}">${done}${s.date} • ${s.title}</option>`;
+      }).join('');
+      sel.value = String(state.currentSessionIdx);
+      $('navWorkoutSub').textContent = `${String(state.currentSessionIdx + 1).padStart(2, '0')}/${plan.length}`;
+    }
+
+    function renderWorkout() {
+      const plan = getActivePlan();
+      renderSessionSelector();
+      const session = plan[state.currentSessionIdx];
+      const st = getSessionState(session);
+
+      $('heroWeekLabel').textContent = `НЕДЕЛЯ ${session.week} • СЕССИЯ ${String(session.num).padStart(2, '0')}/${plan.length}`;
+      $('heroDateLabel').textContent = `${session.dayName ? session.dayName + ' ' : ''}${session.date}`;
+      $('heroTitle').textContent = session.title;
+      $('heroMeta').innerHTML = `
+        <span class="tag tag-dark">${session.type}</span>
+        <span class="tag">${session.duration}</span>
+        <span class="tag">${session.muscles}</span>
+        ${st.completed ? '<span class="tag tag-lime">ВЫПОЛНЕНО</span>' : ''}
+      `;
+
+      let totalSets = 0, doneSets = 0, anyPain = false;
+      const container = $('exerciseList');
+      container.innerHTML = '';
+
+      session.exercises.forEach((ex) => {
+        const exSets = st.sets[ex.id];
+        const isPain = !!st.pain[ex.id];
+        const isSwapped = !!st.swapped[ex.id];
+        if (isPain) anyPain = true;
+
+        totalSets += exSets.length;
+        doneSets += exSets.filter(x => x.done).length;
+
+        const displayName = isSwapped ? `ЗАМЕНА: ${ex.alt}` : ex.name;
+        const card = document.createElement('article');
+        card.className = 'ex-card' + (isPain ? ' pain-active' : '');
+
+        const setsHtml = exSets.map((s, idx) => {
+          const num = String(idx + 1).padStart(2, '0');
+          return `
+            <div class="set-box ${s.done ? 'done' : ''}">
+              <button class="set-trigger" data-ex="${ex.id}" data-set="${idx}">
+                <span class="set-num">${num}</span>
+                <span class="set-check">${s.done ? 'OK' : '—'}</span>
+              </button>
+              <input class="set-weight" type="text" data-wex="${ex.id}" data-wset="${idx}"
+                     value="${escapeAttr(s.weight || '')}" placeholder="вес / рез." />
+            </div>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="ex-top">
+            <span class="section-label">${escapeHtml(ex.block)}</span>
+            <span class="section-label">ОТДЫХ ${ex.rest}С</span>
+          </div>
+          <div class="ex-body">
+            <div class="ex-title-row">
+              <h3>${escapeHtml(displayName)}</h3>
+              <span class="ex-rx">${escapeHtml(ex.rx)}</span>
+            </div>
+            <div class="ex-cues">${escapeHtml(ex.cues)}</div>
+            <div class="ex-actions">
+              <button class="btn btn-sm" data-demo-ex="${ex.id}">ГИФКА / ДЕМО</button>
+              <button class="btn btn-sm ${isPain ? 'btn-orange' : ''}" data-pain-ex="${ex.id}">
+                ${isPain ? '⚠ БОЛЬ > 0/10' : 'БОЛЬ: 0/10'}
+              </button>
+              ${isSwapped ? `<button class="btn btn-sm btn-dark" data-unswap-ex="${ex.id}">ВЕРНУТЬ ОСНОВНОЕ</button>` : ''}
+            </div>
+            <div class="pain-banner">
+              <div class="pain-banner-title">СТОП! ПРАВИЛО БОЛИ 0/10</div>
+              <div class="pain-alt-text"><strong>Безопасная замена:</strong> ${escapeHtml(ex.alt)}</div>
+              <button class="btn btn-sm btn-orange btn-block" data-swap-ex="${ex.id}">
+                ${isSwapped ? 'АЛЬТЕРНАТИВА АКТИВНА ✓' : 'ЗАМЕНИТЬ НА БЕЗОПАСНУЮ АЛЬТЕРНАТИВУ'}
+              </button>
+            </div>
+            <div class="sets-grid">${setsHtml}</div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      const pct = totalSets ? Math.round((doneSets / totalSets) * 100) : 0;
+      $('sessionProgressFill').style.width = pct + '%';
+      $('sessionProgressText').textContent = `${doneSets} / ${totalSets} подходов (${pct}%)`;
+      $('sessionPainStatus').textContent = anyPain ? '⚠ ЗАФИКСИРОВАНА БОЛЬ' : 'БОЛЬ: 0/10 OK';
+      $('sessionPainStatus').style.color = anyPain ? '#FF3B00' : '#111111';
+
+      // Bind exercise events
+      container.querySelectorAll('.set-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const exId = btn.dataset.ex;
+          const idx = Number(btn.dataset.set);
+          const cur = st.sets[exId][idx];
+          cur.done = !cur.done;
+          saveJSON(KEYS.progress, state.progress);
+          if (cur.done) {
+            const ex = session.exercises.find(e => e.id === exId);
+            startRestFor(ex ? ex.rest : 75);
+            vibrate(35);
+          }
+          renderWorkout();
+        });
+      });
+
+      container.querySelectorAll('.set-weight').forEach(inp => {
+        inp.addEventListener('input', () => {
+          st.sets[inp.dataset.wex][Number(inp.dataset.wset)].weight = inp.value;
+          saveJSON(KEYS.progress, state.progress);
+        });
+      });
+
+      container.querySelectorAll('[data-pain-ex]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const exId = btn.dataset.painEx;
+          st.pain[exId] = !st.pain[exId];
+          saveJSON(KEYS.progress, state.progress);
+          vibrate(st.pain[exId] ? [80, 40, 80] : 25);
+          renderWorkout();
+        });
+      });
+
+      container.querySelectorAll('[data-swap-ex]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const exId = btn.dataset.swapEx;
+          st.swapped[exId] = true;
+          saveJSON(KEYS.progress, state.progress);
+          showToast('Упражнение заменено на безопасную альтернативу');
+          renderWorkout();
+        });
+      });
+
+      container.querySelectorAll('[data-unswap-ex]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const exId = btn.dataset.unswapEx;
+          st.swapped[exId] = false;
+          saveJSON(KEYS.progress, state.progress);
+          renderWorkout();
+        });
+      });
+
+      container.querySelectorAll('[data-demo-ex]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ex = session.exercises.find(e => e.id === btn.dataset.demoEx);
+          if (ex) openDemoModal(ex);
+        });
+      });
+    }
+
+    // ==================== DEMO MODAL ====================
+    let activeDemoEx = null;
+    function openDemoModal(ex) {
+      activeDemoEx = ex;
+      $('demoModalTitle').textContent = ex.name;
+      $('demoCues').innerHTML = `<strong>Техника:</strong> ${escapeHtml(ex.cues)}<br/><br/><strong>Замена при боли:</strong> ${escapeHtml(ex.alt)}`;
+      const mediaUrl = getExerciseMediaUrl(ex);
+      $('demoCustomUrl').value = state.customMedia[ex.id] || '';
+
+      const stage = $('demoStage');
+      if (mediaUrl) {
+        if (/\.(mp4|webm)(\?|$)/i.test(mediaUrl)) {
+          stage.innerHTML = `<video src="${escapeAttr(mediaUrl)}" autoplay loop muted playsinline controls></video>`;
+        } else {
+          stage.innerHTML = `<img src="${escapeAttr(mediaUrl)}" alt="${escapeAttr(ex.name)}" />`;
+        }
+      } else {
+        stage.innerHTML = renderDemoSVG(ex.demo);
+      }
+      $('demoModal').classList.add('open');
+    }
+
+    $('closeDemoModal').addEventListener('click', () => $('demoModal').classList.remove('open'));
+    $('demoModal').addEventListener('click', (e) => {
+      if (e.target === $('demoModal')) $('demoModal').classList.remove('open');
+    });
+    $('saveDemoUrlBtn').addEventListener('click', () => {
+      if (!activeDemoEx) return;
+      const url = $('demoCustomUrl').value.trim();
+      if (url) {
+        state.customMedia[activeDemoEx.id] = url;
+        saveJSON(KEYS.customMedia, state.customMedia);
+        openDemoModal(activeDemoEx);
+        showToast('Ссылка на гифку/видео сохранена');
+      }
+    });
+    $('clearDemoUrlBtn').addEventListener('click', () => {
+      if (!activeDemoEx) return;
+      delete state.customMedia[activeDemoEx.id];
+      saveJSON(KEYS.customMedia, state.customMedia);
+      openDemoModal(activeDemoEx);
+      showToast('Возвращена SVG-схема');
+    });
+
+    // ==================== FINISH WORKOUT -> DIARY ====================
+    $('finishWorkoutBtn').addEventListener('click', () => {
+      const plan = getActivePlan();
+      const session = plan[state.currentSessionIdx];
+      const st = getSessionState(session);
+      st.completed = true;
+      saveJSON(KEYS.progress, state.progress);
+
+      const wodLines = [];
+      const resLines = [];
+      const painExNames = [];
+
+      session.exercises.forEach(ex => {
+        const sets = st.sets[ex.id] || [];
+        const doneCount = sets.filter(x => x.done).length;
+        const name = st.swapped[ex.id] ? `${ex.alt} (замена ${ex.name})` : ex.name;
+        wodLines.push(`${ex.block}: ${name} — ${ex.sets}×${ex.rx}`);
+        const weights = sets.map(x => x.weight.trim()).filter(Boolean);
+        resLines.push(`${name}: ${doneCount}/${ex.sets} подх.${weights.length ? ' [' + weights.join(', ') + ']' : ''}`);
+        if (st.pain[ex.id]) painExNames.push(ex.name);
+      });
+
+      $('fDate').value = todayISO();
+      $('fType').value = session.type;
+      $('fMuscles').value = session.muscles;
+      $('fWod').value = `${session.title}\n` + wodLines.join('\n');
+      $('fResult').value = resLines.join('\n');
+      $('fPainAfter').value = painExNames.length ? `Дискомфорт на: ${painExNames.join(', ')}` : 'Нет';
+      $('fWins').value = painExNames.length ? 'Сработал контроль боли 0/10, использована замена.' : 'Сессия выполнена строго в правиле боли 0/10.';
+      $('fFails').value = painExNames.length ? `Появился дискомфорт на: ${painExNames.join(', ')}` : '';
+      syncPainChipsFromInputs();
+
+      switchView('diary');
+      renderPlan();
+      showToast('Отчёт заполнен! Проверьте RPE и отправьте в таблицу');
+    });
+
+    $('resetSessionBtn').addEventListener('click', () => {
+      const plan = getActivePlan();
+      const session = plan[state.currentSessionIdx];
+      if (!confirm('Сбросить отметки подходов для этой сессии?')) return;
+      delete state.progress[session.id];
+      saveJSON(KEYS.progress, state.progress);
+      renderWorkout();
+      renderPlan();
+      showToast('Отметки сессии сброшены');
+    });
+
+    $('prevSessionBtn').addEventListener('click', () => {
+      const plan = getActivePlan();
+      state.currentSessionIdx = (state.currentSessionIdx - 1 + plan.length) % plan.length;
+      saveJSON(KEYS.lastSession, state.currentSessionIdx);
+      renderWorkout();
+    });
+    $('nextSessionBtn').addEventListener('click', () => {
+      const plan = getActivePlan();
+      state.currentSessionIdx = (state.currentSessionIdx + 1) % plan.length;
+      saveJSON(KEYS.lastSession, state.currentSessionIdx);
+      renderWorkout();
+    });
+    $('sessionSelect').addEventListener('change', (e) => {
+      state.currentSessionIdx = Number(e.target.value);
+      saveJSON(KEYS.lastSession, state.currentSessionIdx);
+      renderWorkout();
+    });
+
+    // ==================== RENDER PLAN TAB ====================
+    function renderPlan() {
+      const plan = getActivePlan();
+      const completedCount = plan.filter(s => state.progress[s.id] && state.progress[s.id].completed).length;
+      const pct = plan.length ? Math.round((completedCount / plan.length) * 100) : 0;
+
+      $('cycleProgressPct').textContent = pct + '%';
+      $('cycleProgressFill').style.width = pct + '%';
+      $('cycleProgressCounts').textContent = `Завершено ${completedCount} из ${plan.length} тренировок цикла`;
+
+      if (state.sheetPlanRaw && state.sheetPlanRaw.length > 0) {
+        $('planSourceBar').style.display = 'block';
+        $('toggleSheetPlanBtn').textContent = state.useSheetPlan ? 'Вернуть встроенный план' : 'Использовать App_Plan';
+      }
+
+      const byWeek = {};
+      plan.forEach((s, idx) => {
+        if (!byWeek[s.week]) byWeek[s.week] = [];
+        byWeek[s.week].push({ s, idx });
+      });
+
+      const container = $('planWeeksContainer');
+      container.innerHTML = '';
+      Object.keys(byWeek).sort((a, b) => Number(a) - Number(b)).forEach(w => {
+        const card = document.createElement('div');
+        card.className = 'card week-block';
+        const rowsHtml = byWeek[w].map(({ s, idx }) => {
+          const isDone = state.progress[s.id] && state.progress[s.id].completed;
+          const isCurr = idx === state.currentSessionIdx;
+          return `
+            <div class="day-row ${isCurr ? 'active-day' : ''}" data-jump="${idx}">
+              <div>
+                <div class="day-date">${escapeHtml(s.dayName ? s.dayName + ' • ' : '')}${escapeHtml(s.date)} • ${escapeHtml(s.type)}</div>
+                <div class="day-title">${escapeHtml(s.title)}</div>
+                <div class="day-meta">${s.exercises.length} упр. • ${escapeHtml(s.duration)}</div>
+              </div>
+              <div>
+                ${isDone ? '<span class="tag tag-lime">OK</span>' : '<span class="tag">ОТКРЫТЬ</span>'}
+              </div>
+            </div>
+          `;
+        }).join('');
+        card.innerHTML = `
+          <div class="card-header dark">
+            <span class="section-label">НЕДЕЛЯ ${w}</span>
+            <span class="section-label">${byWeek[w].length} СЕСС.</span>
+          </div>
+          <div>${rowsHtml}</div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('[data-jump]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.currentSessionIdx = Number(el.dataset.jump);
+          saveJSON(KEYS.lastSession, state.currentSessionIdx);
+          renderWorkout();
+          switchView('workout');
+        });
+      });
+    }
+
+    $('rulesToggle').addEventListener('click', () => {
+      const b = $('rulesBody');
+      const open = b.style.display === 'none';
+      b.style.display = open ? 'block' : 'none';
+      $('rulesArrow').textContent = open ? '▲' : '▼';
+    });
+
+    $('toggleSheetPlanBtn').addEventListener('click', () => {
+      state.useSheetPlan = !state.useSheetPlan;
+      state.currentSessionIdx = 0;
+      saveJSON(KEYS.useSheetPlan, state.useSheetPlan);
+      renderPlan();
+      renderWorkout();
+      showToast(state.useSheetPlan ? 'Активен план из App_Plan' : 'Активен встроенный 4-недельный план');
+    });
+
+    // ==================== DIARY TAB ====================
+    function initPainChips() {
+      const makeChips = (containerId, inputId, orangeClass) => {
+        const box = $(containerId);
+        box.innerHTML = PAIN_CHIPS.map(lbl => `<button type="button" class="chip" data-val="${lbl}">${lbl}</button>`).join('');
+        box.querySelectorAll('.chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.val;
+            const inp = $(inputId);
+            if (val === 'Нет') {
+              inp.value = 'Нет';
+            } else {
+              const cur = inp.value.trim();
+              if (!cur || cur.toLowerCase() === 'нет') inp.value = val;
+              else if (!cur.includes(val)) inp.value = cur + ', ' + val;
+              else inp.value = cur.split(',').map(x => x.trim()).filter(x => x !== val).join(', ') || 'Нет';
+            }
+            syncPainChipsFromInputs();
+          });
+        });
+      };
+      makeChips('chipsPainBefore', 'fPainBefore', true);
+      makeChips('chipsPainAfter', 'fPainAfter', true);
+      syncPainChipsFromInputs();
+    }
+
+    function syncPainChipsFromInputs() {
+      const sync = (containerId, inputId) => {
+        const val = ($(inputId).value || '').toLowerCase();
+        $(containerId).querySelectorAll('.chip').forEach(btn => {
+          const v = btn.dataset.val.toLowerCase();
+          btn.classList.remove('selected', 'selected-orange');
+          if (v === 'нет' && (val === '' || val === 'нет')) btn.classList.add('selected');
+          else if (v !== 'нет' && val.includes(v)) btn.classList.add('selected-orange');
+        });
+      };
+      sync('chipsPainBefore', 'fPainBefore');
+      sync('chipsPainAfter', 'fPainAfter');
+    }
+
+    $('fRpe').addEventListener('input', () => { $('fRpeVal').textContent = $('fRpe').value; });
+    $('fPainBefore').addEventListener('input', syncPainChipsFromInputs);
+    $('fPainAfter').addEventListener('input', syncPainChipsFromInputs);
+
+    $('clearFormBtn').addEventListener('click', () => {
+      $('fDate').value = todayISO();
+      $('fType').value = 'Open Gym';
+      $('fMuscles').value = '';
+      $('fWod').value = '';
+      $('fResult').value = '';
+      $('fRpe').value = '7';
+      $('fRpeVal').textContent = '7';
+      $('fPainBefore').value = 'Нет';
+      $('fPainAfter').value = 'Нет';
+      $('fWins').value = '';
+      $('fFails').value = '';
+      $('fAiNotes').value = '';
+      syncPainChipsFromInputs();
+    });
+
+    function readDiaryForm() {
+      return {
+        localId: 'loc_' + Date.now(),
+        date: $('fDate').value || todayISO(),
+        type: $('fType').value || 'Open Gym',
+        muscles: $('fMuscles').value.trim(),
+        wod: $('fWod').value.trim(),
+        result: $('fResult').value.trim(),
+        rpe: Number($('fRpe').value),
+        painBefore: $('fPainBefore').value.trim() || 'Нет',
+        painAfter: $('fPainAfter').value.trim() || 'Нет',
+        wins: $('fWins').value.trim(),
+        fails: $('fFails').value.trim(),
+        aiNotes: $('fAiNotes').value.trim()
+      };
+    }
+
+    function isPainFree(entry) {
+      const b = String(entry.painBefore || 'нет').trim().toLowerCase();
+      const a = String(entry.painAfter || 'нет').trim().toLowerCase();
+      const clean = s => s === '' || s === 'нет' || s === '0' || s === '0/10' || s === 'no' || s === 'none' || s === '-';
+      return clean(b) && clean(a);
+    }
+
+    $('copyTsvBtn').addEventListener('click', async () => {
+      const e = readDiaryForm();
+      const cleanCell = v => String(v ?? '').replace(/\t/g, ' ').replace(/\r?\n/g, ' | ');
+      const tsv = [e.date, e.type, e.muscles, e.wod, e.result, e.rpe, e.painBefore, e.painAfter, e.wins, e.fails, e.aiNotes]
+        .map(cleanCell).join('\t');
+      try {
+        await navigator.clipboard.writeText(tsv);
+        showToast('TSV скопирован — вставляйте в столбец B таблицы');
+      } catch {
+        prompt('Скопируйте строку TSV (столбцы B:L):', tsv);
+      }
+    });
+
+    $('submitDiaryBtn').addEventListener('click', async () => {
+      const entry = readDiaryForm();
+      if (!entry.wod && !entry.result) {
+        showToast('Заполните хотя бы Описание WOD или Результат');
+        return;
+      }
+
+      // Immediately save locally
+      const entryRecord = { ...entry, synced: false };
+      state.diary.unshift(entryRecord);
+      saveJSON(KEYS.diary, state.diary);
+
+      if (hasSyncConfig() && navigator.onLine) {
+        showToast('Отправка в Google Таблицу...');
+        const ok = await pushSingleEntry(entryRecord);
+        if (ok) {
+          entryRecord.synced = true;
+          saveJSON(KEYS.diary, state.diary);
+          renderDiary();
+          showToast('Запись добавлена в Google Таблицу ✓');
+          return;
+        }
+      }
+
+      // Fallback: push to offline queue
+      state.queue.push(entryRecord);
+      saveJSON(KEYS.queue, state.queue);
+      renderDiary();
+      updateSyncUI();
+      showToast('Сохранено локально в офлайн-очередь (В ОЧЕРЕДИ)');
+    });
+
+    function renderDiary() {
+      const all = state.diary;
+      const total = all.length;
+      const rpeVals = all.map(e => Number(e.rpe)).filter(n => !isNaN(n) && n >= 1 && n <= 10);
+      const avgRpe = rpeVals.length ? (rpeVals.reduce((a, b) => a + b, 0) / rpeVals.length).toFixed(1) : '—';
+      const painFree = all.filter(isPainFree).length;
+
+      $('kpiTotal').textContent = total;
+      $('kpiRpe').textContent = avgRpe;
+      $('kpiPainFree').textContent = painFree;
+      $('kpiQueue').textContent = state.queue.length;
+      $('navDiarySub').textContent = `${total} ЗАП.`;
+
+      const q = state.diarySearch.toLowerCase();
+      const filtered = all.filter(e => {
+        if (state.diaryFilter === 'painfree' && !isPainFree(e)) return false;
+        if (state.diaryFilter === 'pain' && isPainFree(e)) return false;
+        if (state.diaryFilter === 'opengym' && !String(e.type).toLowerCase().includes('open')) return false;
+        if (state.diaryFilter === 'queued' && e.synced !== false) return false;
+        if (q) {
+          const hay = [e.date, e.type, e.muscles, e.wod, e.result, e.wins, e.fails, e.painBefore, e.painAfter].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const list = $('diaryList');
+      if (!filtered.length) {
+        list.innerHTML = `<div class="card card-pad" style="text-align:center;color:var(--muted);">Записей не найдено. Нажмите <strong>PULL</strong> во вкладке «Синхр.», чтобы загрузить историю из таблицы.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(e => {
+        const pf = isPainFree(e);
+        const queuedBadge = e.synced === false ? '<span class="tag tag-orange">В ОЧЕРЕДИ</span>' : '';
+        return `
+          <div class="entry-card">
+            <div class="entry-top">
+              <div>
+                <span class="tag tag-dark">${escapeHtml(e.date)}</span>
+                <span class="tag">${escapeHtml(e.type || 'Тренировка')}</span>
+                ${e.rpe !== null && e.rpe !== '' && !isNaN(Number(e.rpe)) ? `<span class="tag tag-lime">RPE ${escapeHtml(e.rpe)}</span>` : ''}
+                ${pf ? '<span class="tag">0/10 OK</span>' : '<span class="tag tag-orange">БОЛЬ</span>'}
+                ${queuedBadge}
+              </div>
+            </div>
+            ${e.muscles ? `<div class="entry-line"><strong>Мышцы:</strong> ${escapeHtml(e.muscles)}</div>` : ''}
+            ${e.wod ? `<div class="entry-line"><strong>Задание:</strong> ${escapeHtml(e.wod)}</div>` : ''}
+            ${e.result ? `<div class="entry-line"><strong>Результат:</strong> ${escapeHtml(e.result)}</div>` : ''}
+            ${(!pf) ? `<div class="entry-line" style="color:#C72E00;"><strong>Боль ДО/ПОСЛЕ:</strong> ${escapeHtml(e.painBefore || 'Нет')} → ${escapeHtml(e.painAfter || 'Нет')}</div>` : ''}
+            ${e.wins ? `<div class="entry-line"><strong>Получилось:</strong> ${escapeHtml(e.wins)}</div>` : ''}
+            ${e.fails ? `<div class="entry-line"><strong>Замечания:</strong> ${escapeHtml(e.fails)}</div>` : ''}
+            ${e.aiNotes ? `<div class="entry-line"><strong>ИИ / Заметки:</strong> ${escapeHtml(e.aiNotes)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    $('diarySearch').addEventListener('input', (e) => {
+      state.diarySearch = e.target.value;
+      renderDiary();
+    });
+    $('diaryFilters').querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $('diaryFilters').querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+        btn.classList.add('selected');
+        state.diaryFilter = btn.dataset.filter;
+        renderDiary();
+      });
+    });
+
+    // ==================== GOOGLE APPS SCRIPT SYNC ====================
+    function hasSyncConfig() {
+      return Boolean(state.syncCfg.url && state.syncCfg.token);
+    }
+
+    function updateSyncUI() {
+      $('cfgUrl').value = state.syncCfg.url || '';
+      $('cfgToken').value = state.syncCfg.token || '';
+      const configured = hasSyncConfig();
+      $('syncStatusTag').textContent = configured
+        ? (state.queue.length ? `ОЧЕРЕДЬ: ${state.queue.length}` : 'ГОТОВО')
+        : 'НЕ НАСТРОЕНО';
+      $('navSyncSub').textContent = state.queue.length ? `Q:${state.queue.length}` : (configured ? 'READY' : 'OFF');
+      $('flushQueueBtn').textContent = `3. ОТПРАВИТЬ ОФЛАЙН-ОЧЕРЕДЬ (${state.queue.length})`;
+    }
+
+    $('toggleTokenBtn').addEventListener('click', () => {
+      const inp = $('cfgToken');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+
+    $('saveCfgBtn').addEventListener('click', () => {
+      const url = $('cfgUrl').value.trim();
+      const token = $('cfgToken').value.trim();
+      state.syncCfg = { url, token };
+      saveJSON(KEYS.syncCfg, state.syncCfg);
+      updateSyncUI();
+      addLog('Настройки URL и API_TOKEN сохранены локально.');
+      showToast('Настройки сохранены в памяти устройства');
+    });
+
+    async function apiGet(action) {
+      if (!hasSyncConfig()) throw new Error('Сначала сохраните URL и API_TOKEN');
+      const sep = state.syncCfg.url.includes('?') ? '&' : '?';
+      const url = `${state.syncCfg.url}${sep}action=${encodeURIComponent(action)}&token=${encodeURIComponent(state.syncCfg.token)}`;
+      const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Ошибка ответа сервера');
+      return data;
+    }
+
+    async function apiPost(payload) {
+      if (!hasSyncConfig()) throw new Error('Сначала сохраните URL и API_TOKEN');
+      const res = await fetch(state.syncCfg.url, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...payload, token: state.syncCfg.token })
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Ошибка POST');
+      return data;
+    }
+
+    async function pushSingleEntry(entry) {
+      try {
+        const res = await apiPost({ action: 'add_entry', entry });
+        addLog(`POST add_entry OK → строка #${res.row}`);
+        return true;
+      } catch (err) {
+        addLog(`POST add_entry ERROR: ${err.message}`);
+        return false;
+      }
+    }
+
+    async function flushOfflineQueue() {
+      if (!state.queue.length) {
+        showToast('Офлайн-очередь пуста');
+        return;
+      }
+      if (!hasSyncConfig() || !navigator.onLine) {
+        showToast('Нет сети или настроек синхронизации');
+        return;
+      }
+      try {
+        addLog(`Отправка пакета sync_batch (${state.queue.length} шт.)...`);
+        const res = await apiPost({ action: 'sync_batch', entries: state.queue });
+        const sentIds = new Set(state.queue.map(q => q.localId));
+        state.diary.forEach(d => { if (sentIds.has(d.localId)) d.synced = true; });
+        state.queue = [];
+        saveJSON(KEYS.diary, state.diary);
+        saveJSON(KEYS.queue, state.queue);
+        renderDiary();
+        updateSyncUI();
+        addLog(`sync_batch OK → добавлено ${res.addedCount} строк (${(res.rows || []).join(', ')})`);
+        showToast(`Отправлено ${res.addedCount} записей в таблицу ✓`);
+      } catch (err) {
+        addLog(`sync_batch ERROR: ${err.message}`);
+        showToast('Ошибка отправки очереди: ' + err.message);
+      }
+    }
+
+    $('pingBtn').addEventListener('click', async () => {
+      try {
+        addLog('PING → запрос к серверу...');
+        const data = await apiGet('ping');
+        addLog(`PING OK → лист «${data.sheetName}», записей: ${data.totalEntries}`);
+        showToast(`Подключено! Записей в таблице: ${data.totalEntries}`);
+      } catch (err) {
+        addLog(`PING ERROR: ${err.message}`);
+        showToast('Ошибка PING: ' + err.message);
+      }
+    });
+
+    $('pullBtn').addEventListener('click', async () => {
+      try {
+        addLog('PULL → загрузка дневника, App_Plan и App_Exercises...');
+        const data = await apiGet('all');
+        const remoteDiary = (data.diary || []).map(d => ({ ...d, synced: true })).reverse();
+        const unsyncedLocal = state.queue.map(q => ({ ...q, synced: false }));
+        state.diary = [...unsyncedLocal, ...remoteDiary];
+        saveJSON(KEYS.diary, state.diary);
+
+        if (Array.isArray(data.plan) && data.plan.length) {
+          state.sheetPlanRaw = data.plan;
+          saveJSON(KEYS.sheetPlan, data.plan);
+        }
+        if (Array.isArray(data.exercises) && data.exercises.length) {
+          state.sheetExercises = data.exercises;
+          saveJSON(KEYS.sheetExercises, data.exercises);
+        }
+
+        renderDiary();
+        renderPlan();
+        renderWorkout();
+        addLog(`PULL OK → дневник: ${remoteDiary.length}, App_Plan: ${(data.plan || []).length}, App_Exercises: ${(data.exercises || []).length}`);
+        showToast(`Загружено ${remoteDiary.length} записей из таблицы ✓`);
+      } catch (err) {
+        addLog(`PULL ERROR: ${err.message}`);
+        showToast('Ошибка PULL: ' + err.message);
+      }
+    });
+
+    $('flushQueueBtn').addEventListener('click', flushOfflineQueue);
+    $('clearLogBtn').addEventListener('click', () => { $('syncLogBox').textContent = '[LOG CLEARED]'; });
+
+    // JSON Backup Export / Import
+    $('exportJsonBtn').addEventListener('click', () => {
+      const dump = {
+        exportedAt: new Date().toISOString(),
+        progress: state.progress,
+        diary: state.diary,
+        queue: state.queue,
+        customMedia: state.customMedia
+      };
+      const blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `cf-tracker-backup-${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('JSON бэкап скачан');
+    });
+
+    $('importJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.progress) state.progress = parsed.progress;
+          if (Array.isArray(parsed.diary)) state.diary = parsed.diary;
+          if (Array.isArray(parsed.queue)) state.queue = parsed.queue;
+          if (parsed.customMedia) state.customMedia = parsed.customMedia;
+          saveJSON(KEYS.progress, state.progress);
+          saveJSON(KEYS.diary, state.diary);
+          saveJSON(KEYS.queue, state.queue);
+          saveJSON(KEYS.customMedia, state.customMedia);
+          renderWorkout(); renderPlan(); renderDiary(); updateSyncUI();
+          showToast('Бэкап восстановлен ✓');
+        } catch {
+          showToast('Неверный JSON файл');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // ==================== TIMER + AUDIO + WAKE LOCK ====================
+    let timer = {
+      mode: 'rest', // rest | emom | stopwatch
+      running: false,
+      preset: 90,
+      seconds: 90,
+      emomRound: 1,
+      sound: true,
+      interval: null
+    };
+
+    let audioCtx = null;
+    function beep(freq = 880, dur = 0.12) {
+      if (!timer.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.value = freq;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch {}
+    }
+
+    function vibrate(pattern) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(pattern); } catch {}
+      }
+    }
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function renderTimer() {
+      const dig = $('timerDigits');
+      dig.textContent = fmtTime(timer.seconds);
+      dig.classList.toggle('warn', timer.running && timer.mode !== 'stopwatch' && timer.seconds <= 5);
+      $('timerStartBtn').textContent = timer.running ? 'ПАУЗА' : 'СТАРТ';
+      if (timer.mode === 'rest') $('timerModeSub').textContent = `ОТДЫХ • ${timer.preset}С`;
+      else if (timer.mode === 'emom') $('timerModeSub').textContent = `EMOM • РАУНД ${timer.emomRound}`;
+      else $('timerModeSub').textContent = 'СЕКУНДОМЕР';
+    }
+
+    function startTimer() {
+      if (timer.running) return;
+      timer.running = true;
+      timer.interval = setInterval(() => {
+        if (timer.mode === 'stopwatch') {
+          timer.seconds++;
+        } else if (timer.mode === 'rest') {
+          timer.seconds--;
+          if (timer.seconds > 0 && timer.seconds <= 3) beep(660, 0.09);
+          if (timer.seconds <= 0) {
+            beep(1100, 0.35);
+            vibrate([120, 60, 120]);
+            stopTimer();
+            timer.seconds = timer.preset;
+            showToast('Отдых завершён — к подходу!');
+          }
+        } else if (timer.mode === 'emom') {
+          timer.seconds--;
+          if (timer.seconds > 0 && timer.seconds <= 3) beep(660, 0.09);
+          if (timer.seconds <= 0) {
+            timer.emomRound++;
+            timer.seconds = 60;
+            beep(1040, 0.25);
+            vibrate(100);
+          }
+        }
+        renderTimer();
+      }, 1000);
+      renderTimer();
+    }
+
+    function stopTimer() {
+      timer.running = false;
+      clearInterval(timer.interval);
+      renderTimer();
+    }
+
+    function startRestFor(sec) {
+      stopTimer();
+      timer.mode = 'rest';
+      timer.preset = sec || 90;
+      timer.seconds = timer.preset;
+      updateTimerModeBtns();
+      startTimer();
+    }
+
+    function updateTimerModeBtns() {
+      document.querySelectorAll('[data-tmode]').forEach(b => {
+        b.classList.toggle('active', b.dataset.tmode === timer.mode);
+      });
+    }
+
+    $('timerStartBtn').addEventListener('click', () => timer.running ? stopTimer() : startTimer());
+    $('timerResetBtn').addEventListener('click', () => {
+      stopTimer();
+      if (timer.mode === 'rest') timer.seconds = timer.preset;
+      else if (timer.mode === 'emom') { timer.seconds = 60; timer.emomRound = 1; }
+      else timer.seconds = 0;
+      renderTimer();
+    });
+    $('timerExpandBtn').addEventListener('click', () => {
+      const dock = $('timerDock');
+      const exp = dock.classList.toggle('expanded');
+      $('timerExpandBtn').textContent = exp ? '▼' : '▲';
+    });
+    $('soundToggleBtn').addEventListener('click', () => {
+      timer.sound = !timer.sound;
+      $('soundToggleBtn').textContent = timer.sound ? 'ЗВУК ON' : 'ЗВУК OFF';
+      $('soundToggleBtn').classList.toggle('active', timer.sound);
+    });
+
+    document.querySelectorAll('[data-tmode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopTimer();
+        timer.mode = btn.dataset.tmode;
+        if (timer.mode === 'rest') timer.seconds = timer.preset;
+        else if (timer.mode === 'emom') { timer.seconds = 60; timer.emomRound = 1; }
+        else timer.seconds = 0;
+        updateTimerModeBtns();
+        renderTimer();
+      });
+    });
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopTimer();
+        timer.mode = 'rest';
+        timer.preset = Number(btn.dataset.preset);
+        timer.seconds = timer.preset;
+        updateTimerModeBtns();
+        renderTimer();
+      });
+    });
+
+    document.querySelectorAll('[data-delta]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const d = Number(btn.dataset.delta);
+        timer.seconds = Math.max(5, timer.seconds + d);
+        if (timer.mode === 'rest' && !timer.running) timer.preset = timer.seconds;
+        renderTimer();
+      });
+    });
+
+    // Wake Lock
+    let wakeLock = null;
+    $('wakeLockBtn').addEventListener('click', async () => {
+      if (!('wakeLock' in navigator)) {
+        showToast('Wake Lock не поддерживается этим браузером');
+        return;
+      }
+      if (wakeLock) {
+        await wakeLock.release();
+        wakeLock = null;
+        $('wakeLockBtn').classList.remove('active');
+        showToast('Автоотключение экрана возвращено');
+      } else {
+        try {
+          wakeLock = await navigator.wakeLock.request('screen');
+          $('wakeLockBtn').classList.add('active');
+          showToast('Экран не будет гаснуть во время тренировки');
+          wakeLock.addEventListener('release', () => {
+            wakeLock = null;
+            $('wakeLockBtn').classList.remove('active');
+          });
+        } catch {
+          showToast('Не удалось активировать Wake Lock');
+        }
+      }
+    });
+
+    // ==================== NAVIGATION & NETWORK ====================
+    function switchView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      $('view-' + name).classList.add('active');
+      document.querySelector(`.nav-btn[data-view="${name}"]`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    function updateNetBadge() {
+      const b = $('netBadge');
+      if (navigator.onLine) {
+        b.textContent = 'ONLINE';
+        b.className = 'pill pill-lime';
+      } else {
+        b.textContent = 'OFFLINE';
+        b.className = 'pill pill-offline';
+      }
+    }
+
+    window.addEventListener('online', () => {
+      updateNetBadge();
+      addLog('Сеть восстановлена.');
+      if (state.queue.length && hasSyncConfig()) {
+        flushOfflineQueue();
+      }
+    });
+    window.addEventListener('offline', () => {
+      updateNetBadge();
+      addLog('Режим OFFLINE — записи попадут в локальную очередь.');
+    });
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function escapeAttr(s) {
+      return escapeHtml(s);
+    }
+
+    // ==================== INIT ====================
+    $('fDate').value = todayISO();
+    const savedIdx = loadJSON(KEYS.lastSession, 0);
+    state.currentSessionIdx = typeof savedIdx === 'number' ? savedIdx : 0;
+
+    initPainChips();
+    updateNetBadge();
+    updateSyncUI();
+    renderWorkout();
+    renderPlan();
+    renderDiary();
+    renderTimer();
+  })();
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>
